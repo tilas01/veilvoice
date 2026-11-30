@@ -283,7 +283,7 @@ def home():
     is what publishing the wiki as pages of this site found.
     """
     out = [BANNER, "# VeilVoice", ""]
-    out.append("![VeilVoice](%s/raw/main/assets/banner.png)" % REPO)
+    out.append("![VeilVoice](%s/raw/main/shared-assets/banner.png)" % REPO)
     out.append("")
     out.append("Irreversible voice de-identification, fully offline. It destroys "
                "the biometric voiceprint, pitch, formants, timbre and accent, "
@@ -321,7 +321,7 @@ def home():
                "file in it.")
     out.append("")
     out.append("The same pages are on "
-               "[the website](https://tilas01.github.io/veilvoice/wiki.html), "
+               "[the website](https://tilas01.github.io/veilvoice-website/wiki.html), "
                "which additionally shows the syntax-highlighted source beside "
                "each one.")
     out.append("")

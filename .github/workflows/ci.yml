@@ -347,18 +347,6 @@ jobs:
       - name: Committed artwork must match the generator
         run: python assets/generate.py --check
 
-      # The search index is committed for the same reason and carries the same
-      # risk in a sharper form: a stale index does not look broken, it answers
-      # questions confidently about code that no longer looks like that. The
-      # generator is deterministic, so this is a byte comparison.
-      #
-      # `fetch-depth` matters here -- the generator walks `git ls-files`, so a
-      # checkout missing files would produce a smaller index and "fail" for a
-      # reason that has nothing to do with the index. actions/checkout@v7 gives
-      # a complete working tree, which is what this needs.
-      - name: Committed search index must match the repository
-        run: python tools/search-index/generate.py --check
-
       # The per-crate and per-file documentation is generated from the doc
       # comments in the source, so a comment edited without regenerating leaves
       # 287 files describing code that has moved on. That is finding F-41 --
@@ -368,21 +356,6 @@ jobs:
       # module cannot leave its page behind describing something that is gone.
       - name: Committed documentation must match the source
         run: python tools/docs/generate.py --check
-
-      # The per-section pages are derived from website/index.html, so editing
-      # a section without regenerating leaves five pages describing a front
-      # page that has moved on -- the F-41 shape again, in a fifth place.
-      - name: Committed section pages must match the front page
-        run: python tools/site/split.py --check
-
-      # The roadmap page and its picture are generated from ROADMAP.md, so a
-      # roadmap item whose status changes without regenerating leaves the published
-      # roadmap disagreeing with the roadmap -- the F-41 shape a sixth time, and
-      # the one place it is a claim about what is finished. `tools/verify.py`
-      # has run this check since the page existed; CI did not, so a stale
-      # roadmap was the one generated output that could pass here.
-      - name: Committed roadmap must match ROADMAP.md
-        run: python tools/site/roadmap.py --check
 
       # The functional line count appears in README.md, in docs/MEASURED.md and
       # in 28 crate documents, all of them written by one counter. A counter is
@@ -394,37 +367,22 @@ jobs:
       - name: The line counter must be right about what a line is
         run: python tools/loc/count.py --self-test
 
-      # Ten more guards that existed and did not fail a build.
-      #
-      # Every one of these has a `--check`, every one was run by hand before a
-      # release, and none of them was here. That is the F-41 shape again, one
-      # level up: not a generated file drifting, but the *check for* a drifting
-      # file being advisory. Three of them caught real staleness in the round
-      # that added this block, which is how the gap was noticed at all:
-      #
-      #   * `demo.py` found two new tabs with no screenshot and no caption,
-      #   * `sources.py` found generated source pages behind their source,
-      #   * `terminal.py` found drawings disagreeing with the text they came
-      #     from.
-      #
-      # A run that catches drift only when somebody remembers to look is a run
-      # that catches drift eventually. None of these needs a built binary, so
-      # they belong in this job rather than one that waits on a compile.
-      - name: Generated source pages must match the source
-        run: python tools/docs/sources.py --check
-
       # Roadmap item 183. A card is a release's own entry drawn as a picture,
       # so it goes stale the moment the entry is edited.
       - name: The release cards must match CHANGELOG.md
         run: python tools/release/card.py --check
+      # The roadmap's two pictures, which the README shows. The roadmap page
+      # itself is built and checked in tilas01/veilvoice-website.
+      - name: The roadmap pictures must match ROADMAP.md
+        run: python tools/docs/roadmap_pictures.py --check
+      # The README's one picture for newcomers, and its Mermaid twin.
+      - name: The How it works picture must be current
+        run: python tools/docs/how_it_works.py --check
 
       # The captures are pictures of a version of the window, and every other
       # check about them is about the pictures rather than the window.
       - name: The window captures must be of this version
         run: python tools/shots/taken.py --check
-
-      - name: The releases page must match CHANGELOG.md
-        run: python tools/site/releases.py --check
 
       # The same document, read by the other thing that reads it. A release's
       # notes were built by shell inside the release workflow and were
@@ -435,24 +393,6 @@ jobs:
       # before there is a release. Roadmap item 180.
       - name: The newest release notes must be buildable
         run: python tools/release/notes.py --check
-
-      - name: The walkthrough must match the tabs and commands that exist
-        run: python tools/site/demo.py --check
-
-      # Roadmap item 177's bundle. Passes while there is no bundle and no page
-      # asking for one, fails the moment those two disagree or the bundle is of
-      # a window this tree no longer has.
-      - name: The window bundle must be of this window
-        run: |
-          python tools/site/window.py --check
-          python tools/site/window.py --self-test
-
-      - name: Screenshots must be trimmed, fitted and rounded
-        run: |
-          python tools/shots/crop.py --check
-          python tools/shots/fit.py --check
-          python tools/shots/round.py --check
-          python tools/shots/attrs.py --check
 
       - name: Terminal drawings must match their captured text
         run: |
@@ -488,12 +428,6 @@ jobs:
       # description of what this project contains.
       - name: Every crate must appear in every table that lists the crates
         run: python tools/audit/crate_tables.py
-
-      # The canonical address, the preview picture and the sitemap entry each
-      # page carries. They used to be typed into each page, which is how the
-      # preview picture came to be a relative URL that no crawler resolves.
-      - name: Every page must say where it lives
-        run: python tools/site/seo.py --check
 
       # F-185. `.gitignore` matches `target/` at any depth, which is right and
       # also means a build directory inside the repository never appears in
@@ -711,9 +645,6 @@ jobs:
       - name: The wiki must match the documents, and every link must resolve
         run: python tools/docs/wiki.py --check
 
-      - name: The questions page must match docs/FAQ.md
-        run: python tools/site/faq.py --check
-
       - name: The app-manifest generator must still verify what it writes
         run: python tools/sign/selftest.py
 
@@ -787,10 +718,10 @@ jobs:
   # like one. No framework and no package.json: a test suite that pulls a
   # hundred packages off a registry is a supply chain nobody has read, which is
   # the same argument the site itself makes for not loading a CDN.
-  site:
-    name: website tests
+  redirect:
+    name: the old website address redirects
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -798,24 +729,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
-      - name: Characters, structure, rendering, hostile input, scroll reveal
-        run: node tools/site-tests/run.js
-      # The whole GitHub wiki, published as pages of this site. It is in this
-      # job rather than beside the other documentation checks because it
-      # renders its Markdown with `website/js/markdown.js`, the renderer the
-      # front page already uses, and node is set up here.
-      - name: The website's wiki must match the wiki
-        run: python tools/site/wiki_site.py --check
-      # The local host script, which is the site's fallback if GitHub Pages is
-      # not there. It starts the server, fetches every page and stops. It was
-      # in `tools/verify.py` and not here, so the fallback was checked only by
-      # the person who ran it.
-      - name: The local site must serve every page
-        run: python tools/site/serve.py --check
-      # A longer randomised campaign than the per-commit default. Still not a
-      # coverage-guided fuzzer, and `docs/AUDIT.md` does not pretend otherwise.
-      - name: Extended hostile-markdown campaign
-        run: MD_FUZZ_ROUNDS=200000 node tools/site-tests/markdown.hostile.test.js
+      # The website lives in tilas01/veilvoice-website, with its own tests.
+      # What stays here is the redirect for the old address.
+      - name: Every old address lands on the same page at the new one
+        run: node website/redirect.test.js
 
   # The container header, the app-lock file and the RIFF chunk walker all parse
   # input an attacker chooses. The per-commit `cargo test` runs a short campaign

@@ -42,7 +42,7 @@ correct, and a check that fails on correct prose gets deleted.
 
 # Where each list comes from
 
-The program's list is read out of `assets/screenshots/cli-help.txt`, which
+The program's list is read out of `shared-assets/screenshots/cli-help.txt`, which
 `tools/shots/terminal.py` captures from the built program and compares against it
 on every run. So this is reading what the program prints, at one remove, rather
 than a copy of it: a sentence edited in `main.rs` without recapturing fails that
@@ -71,7 +71,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-HELP_REL = "assets/screenshots/cli-help.txt"
+HELP_REL = "shared-assets/screenshots/cli-help.txt"
 
 # Every document that makes this claim to a reader, and how much of it the claim
 # covers. "section" means the whole section under the heading that contains

@@ -741,41 +741,6 @@ mod tests {
         crate::pace::Pace::new(crate::pace::Target::Display);
     }
 
-    #[test]
-    fn the_delays_match_the_website_markup() {
-        let _statics = crate::pace::statics_held();
-        let html = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/index.html"),
-        )
-        .expect("index.html should be readable");
-        let start = html
-            .find("class=\"veil\"")
-            .expect("no veil mark on the page");
-        let end = html[start..].find("</div>").expect("unterminated veil") + start;
-        let block = &html[start..end];
-
-        let mut found: Vec<f32> = Vec::new();
-        for piece in block.split("animation-delay:").skip(1) {
-            let ms: String = piece.chars().take_while(|c| c.is_ascii_digit()).collect();
-            if let Ok(v) = ms.parse::<f32>() {
-                found.push(v / 1000.0);
-            }
-        }
-        assert_eq!(
-            found.len(),
-            DELAYS.len(),
-            "the website has {} bars, the app has {}",
-            found.len(),
-            DELAYS.len()
-        );
-        for (i, (site, app)) in found.iter().zip(DELAYS.iter()).enumerate() {
-            assert!(
-                (site - app).abs() < 1e-4,
-                "bar {i}: website {site}s, app {app}s"
-            );
-        }
-    }
-
     /// Render once and read the bar heights back out of the paint list.
     fn render_heights(ctx: &egui::Context, motion: Motion, time: f32) -> Vec<u32> {
         let output = crate::headless_frame(ctx, Default::default(), |ui| {

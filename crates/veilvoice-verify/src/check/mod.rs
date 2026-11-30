@@ -73,7 +73,7 @@ use sha2::{Digest, Sha256};
 /// file, the build fails rather than a verifier trusting a new key.
 pub const PUBLIC_KEY: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../../website/assets/veilvoice-signing-key.asc"
+    "/../../shared-assets/veilvoice-signing-key.asc"
 ));
 
 /// The fingerprint, written out rather than derived.

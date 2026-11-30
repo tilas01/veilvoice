@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-core/examples-spectrum_report.svg" alt="spectrum_report.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-core/examples-spectrum_report.svg" alt="spectrum_report.rs" width="62%">
 </p>
 
 # `crates/veilvoice-core/examples/spectrum_report.rs`
@@ -57,7 +57,7 @@ will not appear.
 _Colour key: **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-core/examples-spectrum_report.svg" alt="what calls what in spectrum_report.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-core/examples-spectrum_report.svg" alt="what calls what in spectrum_report.rs" width="640">
 </p>
 
 <details>
@@ -95,6 +95,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-core/examples/spectrum_report.rs`. On the website: [`website/reference/veilvoice-core/examples-spectrum_report.html`](../../../website/reference/veilvoice-core/examples-spectrum_report.html).
+Generated from `crates/veilvoice-core/examples/spectrum_report.rs`. On the website: [veilvoice-core/examples-spectrum_report](https://tilas01.github.io/veilvoice-website/reference/veilvoice-core/examples-spectrum_report.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

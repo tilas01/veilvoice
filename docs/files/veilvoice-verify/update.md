@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-verify/update.svg" alt="update.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-verify/update.svg" alt="update.rs" width="62%">
 </p>
 
 # `crates/veilvoice-verify/src/update.rs`
@@ -173,7 +173,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-verify/update.svg" alt="what calls what in update.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-verify/update.svg" alt="what calls what in update.rs" width="640">
 </p>
 
 <details>
@@ -300,6 +300,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-verify/src/update.rs`. On the website: [`website/reference/veilvoice-verify/update.html`](../../../website/reference/veilvoice-verify/update.html).
+Generated from `crates/veilvoice-verify/src/update.rs`. On the website: [veilvoice-verify/update](https://tilas01.github.io/veilvoice-website/reference/veilvoice-verify/update.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

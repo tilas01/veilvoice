@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-gui/storage.svg" alt="storage.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-gui/storage.svg" alt="storage.rs" width="62%">
 </p>
 
 # `crates/veilvoice-gui/src/storage.rs`
@@ -114,7 +114,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-gui/storage.svg" alt="what calls what in storage.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-gui/storage.svg" alt="what calls what in storage.rs" width="640">
 </p>
 
 <details>
@@ -218,6 +218,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/storage.rs`. On the website: [`website/reference/veilvoice-gui/storage.html`](../../../website/reference/veilvoice-gui/storage.html).
+Generated from `crates/veilvoice-gui/src/storage.rs`. On the website: [veilvoice-gui/storage](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/storage.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

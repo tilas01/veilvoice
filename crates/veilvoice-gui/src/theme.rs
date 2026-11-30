@@ -4,7 +4,7 @@
 //! # One palette, three front-ends
 //!
 //! Every theme here is the same set of twelve tokens the website defines in
-//! `website/css/themes.css`, with the same names and the same hex values, and
+//! `shared-assets/palette.css`, with the same names and the same hex values, and
 //! Tokyo Night additionally matches the escape codes the CLI emits. The three
 //! front-ends are meant to read as one program rather than as three tools that
 //! happen to share a name, and the way that is kept true is by copying the
@@ -606,7 +606,7 @@ mod tests {
     #[test]
     fn the_website_has_no_theme_the_app_is_missing() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/css/themes.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
@@ -629,7 +629,7 @@ mod tests {
             assert!(
                 THEMES.iter().any(|t| t.id == id),
                 "the website defines the '{id}' theme and the app does not. \
-                 Add it to THEMES, or remove it from website/css/themes.css."
+                 Add it to THEMES, or remove it from shared-assets/palette.css."
             );
         }
     }
@@ -640,7 +640,7 @@ mod tests {
     #[test]
     fn every_theme_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/css/themes.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
@@ -703,23 +703,6 @@ mod tests {
                 rgb(u32::from_str_radix(&hex, 16).unwrap()),
                 theme.accent,
                 "{} --accent differs between the app and the website",
-                theme.id
-            );
-        }
-    }
-
-    /// The website offers exactly these themes, in this order. A theme added to
-    /// one and not the other is the kind of drift nobody notices.
-    #[test]
-    fn the_app_offers_the_same_themes_as_the_website() {
-        let js = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/js/theme.js"),
-        )
-        .expect("theme.js should be readable");
-        for theme in THEMES {
-            assert!(
-                js.contains(&format!("\"{}\"", theme.id)),
-                "the website does not offer {}",
                 theme.id
             );
         }

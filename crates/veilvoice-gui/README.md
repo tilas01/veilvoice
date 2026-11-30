@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../assets/banners/veilvoice-gui.svg" alt="veilvoice-gui" width="62%">
+  <img src="../../shared-assets/banners/veilvoice-gui.svg" alt="veilvoice-gui" width="62%">
 </p>
 
 # veilvoice-gui
@@ -85,7 +85,7 @@ hand. A dependency that goes away loses its arrow the next time this
 file is written.
 
 <p align="center">
-  <img src="../../assets/diagrams/veilvoice-gui.svg" alt="how veilvoice-gui fits together" width="640">
+  <img src="../../shared-assets/diagrams/veilvoice-gui.svg" alt="how veilvoice-gui fits together" width="640">
 </p>
 
 <details>
@@ -124,10 +124,10 @@ flowchart TD
     n_security["security.rs<br/>3261 lines"]
     n_settings["settings.rs<br/>1686 lines"]
     n_setup["setup.rs<br/>1144 lines"]
-    n_soundbar["soundbar.rs<br/>796 lines"]
+    n_soundbar["soundbar.rs<br/>761 lines"]
     n_storage["storage.rs<br/>661 lines"]
     n_studio["studio.rs<br/>2845 lines"]
-    n_theme["theme.rs<br/>813 lines"]
+    n_theme["theme.rs<br/>796 lines"]
     n_tour["tour.rs<br/>1339 lines"]
     n_updates["updates.rs<br/>276 lines"]
     n_vault_store["vault_store.rs<br/>945 lines"]
@@ -359,10 +359,10 @@ flowchart TD
 | [`security.rs`](../../docs/files/veilvoice-gui/security.md) | 3261 | The application lock, and the at-rest encryption of what VeilVoice writes. |
 | [`settings.rs`](../../docs/files/veilvoice-gui/settings.md) | 1686 | The settings panel: a menu of pages, each a titled group of choices. |
 | [`setup.rs`](../../docs/files/veilvoice-gui/setup.md) | 1144 | The setup tab: install this copy, undo that, and the optional companions. |
-| [`soundbar.rs`](../../docs/files/veilvoice-gui/soundbar.md) | 796 | The animated mark: a row of bars that rise and fall. |
+| [`soundbar.rs`](../../docs/files/veilvoice-gui/soundbar.md) | 761 | The animated mark: a row of bars that rise and fall. |
 | [`storage.rs`](../../docs/files/veilvoice-gui/storage.md) | 661 | Where veiled recordings are written, and the encrypted volume that may hold them. |
 | [`studio.rs`](../../docs/files/veilvoice-gui/studio.md) | 2845 | The Recording Studio and the Recording Browser. |
-| [`theme.rs`](../../docs/files/veilvoice-gui/theme.md) | 813 | Colour schemes for the desktop app. |
+| [`theme.rs`](../../docs/files/veilvoice-gui/theme.md) | 796 | Colour schemes for the desktop app. |
 | [`tour.rs`](../../docs/files/veilvoice-gui/tour.md) | 1339 | The short walkthrough on a first run, and after an upgrade. |
 | [`updates.rs`](../../docs/files/veilvoice-gui/updates.md) | 276 | The manual update check, as the window shows it. |
 | [`vault_store.rs`](../../docs/files/veilvoice-gui/vault_store.md) | 945 | Where the desktop application keeps its own files, and what the app lock buys for them. |
@@ -370,7 +370,7 @@ flowchart TD
 | [`watchfeed.rs`](../../docs/files/veilvoice-gui/watchfeed.md) | 412 | The device monitor, moved off the thread that paints. |
 | [`window.rs`](../../docs/files/veilvoice-gui/window.md) | 249 | How big the window opens, and why it is not a constant. |
 
-**24,657 functional lines of Rust** in this crate. A functional line is a line
+**24,610 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,
 and a line with code and a trailing comment counts once. That is a different
 measure from the **Lines** column above, which is the length of each file and
@@ -571,7 +571,7 @@ counts blank lines and comments too. Both are produced by
 
 ## Reading it elsewhere
 
-- On the website: [`website/reference/veilvoice-gui.html`](../../website/reference/veilvoice-gui.html)
+- On the website: [the veilvoice-gui reference](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui.html)
 - The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)
 - The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)
 - Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)

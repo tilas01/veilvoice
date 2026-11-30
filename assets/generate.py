@@ -1152,8 +1152,27 @@ WEB_COPIES = ("icon.png", "icon-32.png", "banner.png",
               "banner-animated.png", "banner.gif")
 
 
+
+# The pictures the README, the documentation and the website all show live in
+# shared-assets/. What only builds the program (the .ico, the .icns, the raw
+# icon the GUI embeds and the Linux desktop files) stays here, beside this script.
+SHARED_PICTURES = ("icon.png", "icon-32.png", "banner.png", "banner-animated.png", "banner.gif")
+
+
+def place_of(here, name):
+    """Where one output of this script belongs."""
+    if name in SHARED_PICTURES:
+        return os.path.join(os.path.dirname(here), "shared-assets", name)
+    return os.path.join(here, name)
+
+
 def website_assets(here):
-    return os.path.join(os.path.dirname(here), "website", "assets")
+    """The website's copy of the artwork, or None when the site is not in this
+    tree. tilas01/veilvoice-website builds against a checkout that has it."""
+    root = os.path.dirname(here)
+    if not os.path.isfile(os.path.join(root, "website", "css", "main.css")):
+        return None
+    return os.path.join(root, "website", "assets")
 
 
 def check(here):
@@ -1195,15 +1214,16 @@ def check(here):
                 return
 
     for name, pixels in expected.items():
-        check_png(os.path.join(here, name), name, pixels)
-        if name in WEB_COPIES:
+        check_png(place_of(here, name), name, pixels)
+        if name in WEB_COPIES and web:
             check_png(os.path.join(web, name), "website/assets/" + name, pixels)
 
     frames = banner_frames()
-    check_apng(os.path.join(here, "banner-animated.png"),
+    check_apng(place_of(here, "banner-animated.png"),
                "banner-animated.png", frames)
-    check_apng(os.path.join(web, "banner-animated.png"),
-               "website/assets/banner-animated.png", frames)
+    if web:
+        check_apng(os.path.join(web, "banner-animated.png"),
+                   "website/assets/banner-animated.png", frames)
 
     # The GIF: byte comparison rather than decoded pixels. The APNG above is
     # compared decoded because zlib's output differs between Python builds and
@@ -1215,9 +1235,10 @@ def check(here):
         os.remove(os.path.join(here, ".gif-check"))
     except OSError:
         pass
-    for label, path in (("banner.gif", os.path.join(here, "banner.gif")),
-                        ("website/assets/banner.gif",
-                         os.path.join(web, "banner.gif"))):
+    gifs = [("banner.gif", place_of(here, "banner.gif"))]
+    if web:
+        gifs.append(("website/assets/banner.gif", os.path.join(web, "banner.gif")))
+    for label, path in gifs:
         try:
             with open(path, "rb") as handle:
                 if handle.read() != want_gif:
@@ -1281,8 +1302,8 @@ def main():
         return check(here)
     mark = icon_32()
 
-    write_png(os.path.join(here, "icon.png"), scale(mark, 8))       # 256x256
-    write_png(os.path.join(here, "icon-32.png"), mark)              # 1:1 source
+    write_png(place_of(here, "icon.png"), scale(mark, 8))       # 256x256
+    write_png(place_of(here, "icon-32.png"), mark)              # 1:1 source
 
     # Raw RGBA for the window icon. The GUI embeds this with `include_bytes!`,
     # so the application needs no PNG decoder just to draw its own title bar.
@@ -1293,35 +1314,37 @@ def main():
     write_ico(os.path.join(here, "icon.ico"), [16, 32, 48, 64, 128, 256], mark)
     write_icns(os.path.join(here, "icon.icns"), mark)
     write_freedesktop(os.path.join(here, "linux"), mark)
-    write_png(os.path.join(here, "banner.png"), banner())
+    write_png(place_of(here, "banner.png"), banner())
 
     # The animated banner. Frame 0 is byte-for-byte the picture above, so a
     # viewer with no APNG support shows the static banner rather than nothing.
     write_apng(
-        os.path.join(here, "banner-animated.png"),
+        place_of(here, "banner-animated.png"),
         banner_frames(),
         BANNER_DELAY_NUM,
         BANNER_DELAY_DEN,
     )
 
     # And the GIF, for the README and for anything that will not draw an APNG.
-    write_gif(os.path.join(here, "banner.gif"), gif_frames(), GIF_DELAY)
+    write_gif(place_of(here, "banner.gif"), gif_frames(), GIF_DELAY)
 
     # And the website's own copies, from the same run rather than by hand.
     web = website_assets(here)
-    os.makedirs(web, exist_ok=True)
-    for name in WEB_COPIES:
-        with open(os.path.join(here, name), "rb") as source:
-            blob = source.read()
-        with open(os.path.join(web, name), "wb") as target:
-            target.write(blob)
+    if web:
+        os.makedirs(web, exist_ok=True)
+        for name in WEB_COPIES:
+            with open(place_of(here, name), "rb") as source:
+                blob = source.read()
+            with open(os.path.join(web, name), "wb") as target:
+                target.write(blob)
 
     for name in ("icon.png", "icon-32.png", "icon-32.rgba", "icon.ico",
                  "icon.icns", "banner.png", "banner-animated.png",
                  "banner.gif"):
-        size = os.path.getsize(os.path.join(here, name))
+        size = os.path.getsize(place_of(here, name))
         print(f"  {name:<20} {size:>9,} bytes")
-    print(f"  copied {len(WEB_COPIES)} of them into website/assets/")
+    if web:
+        print(f"  copied {len(WEB_COPIES)} of them into website/assets/")
     return 0
 
 

@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-verify/tests-release_manifest.svg" alt="release_manifest.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-verify/tests-release_manifest.svg" alt="release_manifest.rs" width="62%">
 </p>
 
 # `crates/veilvoice-verify/tests/release_manifest.rs`
@@ -68,7 +68,7 @@ will not appear.
 _Colour key: **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-verify/tests-release_manifest.svg" alt="what calls what in release_manifest.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-verify/tests-release_manifest.svg" alt="what calls what in release_manifest.rs" width="640">
 </p>
 
 <details>
@@ -118,6 +118,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-verify/tests/release_manifest.rs`. On the website: [`website/reference/veilvoice-verify/tests-release_manifest.html`](../../../website/reference/veilvoice-verify/tests-release_manifest.html).
+Generated from `crates/veilvoice-verify/tests/release_manifest.rs`. On the website: [veilvoice-verify/tests-release_manifest](https://tilas01.github.io/veilvoice-website/reference/veilvoice-verify/tests-release_manifest.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

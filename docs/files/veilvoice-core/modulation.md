@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-core/modulation.svg" alt="modulation.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-core/modulation.svg" alt="modulation.rs" width="62%">
 </p>
 
 # `crates/veilvoice-core/src/modulation.rs`
@@ -77,7 +77,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-core/modulation.svg" alt="what calls what in modulation.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-core/modulation.svg" alt="what calls what in modulation.rs" width="640">
 </p>
 
 <details>
@@ -139,6 +139,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-core/src/modulation.rs`. On the website: [`website/reference/veilvoice-core/modulation.html`](../../../website/reference/veilvoice-core/modulation.html).
+Generated from `crates/veilvoice-core/src/modulation.rs`. On the website: [veilvoice-core/modulation](https://tilas01.github.io/veilvoice-website/reference/veilvoice-core/modulation.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

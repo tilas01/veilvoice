@@ -118,6 +118,7 @@ SKIP_TREES = (
     "target",
     ".git",
     "assets",
+    "shared-assets",
     "install",
 )
 

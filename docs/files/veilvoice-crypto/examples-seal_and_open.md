@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-crypto/examples-seal_and_open.svg" alt="seal_and_open.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-crypto/examples-seal_and_open.svg" alt="seal_and_open.rs" width="62%">
 </p>
 
 # `crates/veilvoice-crypto/examples/seal_and_open.rs`
@@ -38,7 +38,7 @@ will not appear.
 _Colour key: **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-crypto/examples-seal_and_open.svg" alt="what calls what in seal_and_open.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-crypto/examples-seal_and_open.svg" alt="what calls what in seal_and_open.rs" width="640">
 </p>
 
 <details>
@@ -68,6 +68,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/examples/seal_and_open.rs`. On the website: [`website/reference/veilvoice-crypto/examples-seal_and_open.html`](../../../website/reference/veilvoice-crypto/examples-seal_and_open.html).
+Generated from `crates/veilvoice-crypto/examples/seal_and_open.rs`. On the website: [veilvoice-crypto/examples-seal_and_open](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/examples-seal_and_open.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

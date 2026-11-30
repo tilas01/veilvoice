@@ -151,7 +151,7 @@ gpg --with-colons --fingerprint "$FINGERPRINT" >/dev/null 2>&1 \
     || die "the signing key is not in your keyring.
     Import it:  gpg --import veilvoice-signing-key.asc
     It is published beside every release, and is also in the repository at
-    website/assets/veilvoice-signing-key.asc"
+    shared-assets/veilvoice-signing-key.asc"
 
 say "key         $FINGERPRINT is in your keyring"
 

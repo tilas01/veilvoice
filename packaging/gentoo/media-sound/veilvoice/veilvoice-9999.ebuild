@@ -17,7 +17,7 @@ CRATES=""
 inherit cargo git-r3
 
 DESCRIPTION="Irreversible voice de-identification, fully offline"
-HOMEPAGE="https://tilas01.github.io/veilvoice/"
+HOMEPAGE="https://tilas01.github.io/veilvoice-website/"
 EGIT_REPO_URI="https://github.com/tilas01/veilvoice.git"
 EGIT_BRANCH="main"
 
@@ -75,7 +75,7 @@ src_install() {
 	fi
 	if use gui; then
 		dobin "$(cargo_target_dir)/veilvoice-gui"
-		newicon -s 256 assets/icon.png veilvoice.png
+		newicon -s 256 shared-assets/icon.png veilvoice.png
 		domenu packaging/veilvoice.desktop
 	fi
 

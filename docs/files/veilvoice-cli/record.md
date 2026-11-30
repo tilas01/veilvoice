@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-cli/record.svg" alt="record.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-cli/record.svg" alt="record.rs" width="62%">
 </p>
 
 # `crates/veilvoice-cli/src/record.rs`
@@ -91,7 +91,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-cli/record.svg" alt="what calls what in record.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-cli/record.svg" alt="what calls what in record.rs" width="640">
 </p>
 
 <details>
@@ -142,6 +142,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-cli/src/record.rs`. On the website: [`website/reference/veilvoice-cli/record.html`](../../../website/reference/veilvoice-cli/record.html).
+Generated from `crates/veilvoice-cli/src/record.rs`. On the website: [veilvoice-cli/record](https://tilas01.github.io/veilvoice-website/reference/veilvoice-cli/record.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

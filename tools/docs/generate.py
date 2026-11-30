@@ -162,11 +162,18 @@ def crates_missing_from_the_lists(root):
 
 
 # The canonical address, preview picture and sitemap entry every page of the
-# website carries. One implementation, called by every generator that writes
-# a page, so a page cannot be produced without them.
+# website carries come from tools/site/seo.py, which is part of the website and
+# is only here when tilas01/veilvoice-website builds against this repository.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "..", "site"))
-import seo  # noqa: E402
+
+
+def finished(files):
+    """The website's pages with their address block, when the site is here."""
+    if not any(name.startswith("website/") for name in files):
+        return files
+    import seo  # noqa: PLC0415  (only present beside the website's own files)
+    return seo.finished(files)
 
 REPO = "tilas01/veilvoice"
 REF = "main"
@@ -184,18 +191,29 @@ MAX_LABEL = 30
 WRAP_WIDTH = 38
 
 
+# --- the website, when it is here -------------------------------------------
+
+# The website's pages are built in tilas01/veilvoice-website, which runs these
+# generators against a checkout of this repository with its own website/ in
+# place. Here, website/ holds only the redirect for the old address, so the
+# pages for the site are written only when the site's own files are present.
+def site_present(root):
+    """Whether the website's own files are in this tree."""
+    return os.path.isfile(os.path.join(root, "website", "css", "main.css"))
+
+
 # --- palette ----------------------------------------------------------------
 
 def palette(root):
-    """The Tokyo Night tokens, read from the stylesheet that defines them.
+    """The palette tokens, read from the stylesheet that defines them.
 
     Hardcoding the hexes here would give the documentation its own copy of the
-    site's palette, and a copy is a thing that drifts. `website/css/themes.css`
+    site's palette, and a copy is a thing that drifts. `shared-assets/palette.css`
     is where a colour is decided; this reads the `:root` block so that changing
     a colour there changes it in every banner and every diagram, and so that a
     token being renamed fails loudly here rather than silently rendering black.
     """
-    path = os.path.join(root, "website", "css", "themes.css")
+    path = os.path.join(root, "shared-assets", "palette.css")
     with io.open(path, encoding="utf-8") as handle:
         text = handle.read()
     start = text.index(":root,")
@@ -206,7 +224,7 @@ def palette(root):
     missing = [name for name in needed if name not in found]
     if missing:
         raise SystemExit(
-            "website/css/themes.css no longer defines: %s\n"
+            "shared-assets/palette.css no longer defines: %s\n"
             "The documentation palette is read from that file on purpose; "
             "update this list rather than hardcoding a colour."
             % ", ".join(missing)
@@ -1424,7 +1442,7 @@ def banner_size(relative):
     above it. Read from the drawing rather than written down here, because a
     banner whose subtitle runs to a third line is taller than the rest.
     """
-    path = os.path.join(repo_root(), "website", "assets", "banners", relative)
+    path = os.path.join(repo_root(), "shared-assets", "banners", relative)
     try:
         with io.open(path, encoding="utf-8") as handle:
             head = handle.read(400)
@@ -2259,7 +2277,7 @@ def markdown_crate(colours, model, links):
 
     out = [BANNER_NOTE]
     out.append('<p align="center">\n'
-               '  <img src="../../assets/banners/%s.svg" alt="%s" width="%s">\n'
+               '  <img src="../../shared-assets/banners/%s.svg" alt="%s" width="%s">\n'
                '</p>\n' % (crate, crate, BANNER_WIDTH))
     out.append("# %s\n" % crate)
     if model["description"]:
@@ -2280,7 +2298,7 @@ def markdown_crate(colours, model, links):
 
     out.append("## How the crate fits together\n")
     out.extend(diagram_markdown(
-        "../../assets/diagrams/%s.svg" % crate,
+        "../../shared-assets/diagrams/%s.svg" % crate,
         "how %s fits together" % crate,
         "Every arrow below is a `crate::` or `super::` path one module actually\n"
         "uses, read out of the source by the generator rather than drawn by\n"
@@ -2319,7 +2337,7 @@ def markdown_crate(colours, model, links):
 
     out.append("## Reading it elsewhere\n")
     out.append(
-        "- On the website: [`website/reference/%s.html`](../../website/reference/%s.html)\n"
+        "- On the website: [the %s reference](https://tilas01.github.io/veilvoice-website/reference/%s.html)\n"
         "- The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)\n"
         "- The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)\n"
         "- Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)\n"
@@ -2338,7 +2356,7 @@ def markdown_file(colours, model, entry, links):
 
     out = [BANNER_NOTE]
     out.append('<p align="center">\n'
-               '  <img src="../../../assets/banners/%s/%s.svg" alt="%s" width="%s">\n'
+               '  <img src="../../../shared-assets/banners/%s/%s.svg" alt="%s" width="%s">\n'
                '</p>\n' % (crate, entry["stem"], entry["name"], BANNER_WIDTH))
     out.append("# `%s`\n" % entry["rel"])
     out.append("[`%s`](../../../%s/README.md) &middot; %d lines &middot; "
@@ -2380,7 +2398,7 @@ def markdown_file(colours, model, entry, links):
                 "stays readable. The full list is in the table below._\n"
                 % (len(nodes), total, MAX_DIAGRAM_NODES))
         out.extend(diagram_markdown(
-            "../../../assets/diagrams/%s/%s.svg" % (crate, entry["stem"]),
+            "../../../shared-assets/diagrams/%s/%s.svg" % (crate, entry["stem"]),
             "what calls what in %s" % entry["name"],
             None,
             mermaid(colours, nodes, edges),
@@ -2405,7 +2423,7 @@ def markdown_file(colours, model, entry, links):
 
     out.append("---\n")
     out.append("Generated from `%s`. On the website: "
-               "[`website/reference/%s/%s.html`](../../../website/reference/%s/%s.html).\n"
+               "[%s/%s](https://tilas01.github.io/veilvoice-website/reference/%s/%s.html).\n"
                % (entry["rel"], crate, entry["stem"], crate, entry["stem"]))
     out.append("Signing key fingerprint `%s`.\n" % FINGERPRINT_PLACEHOLDER)
     return tidy("\n".join(out))
@@ -2992,7 +3010,7 @@ def wiki_crate(colours, model, links):
 
     out = []
     out.append("<!-- GENERATED by tools/docs/generate.py from the doc comments in the source. Do not edit: edit the .rs file and run the generator. -->")
-    out.append("![%s](%sassets/banners/%s.svg)\n" % (crate, RAW, crate))
+    out.append("![%s](%sshared-assets/banners/%s.svg)\n" % (crate, RAW, crate))
     out.append("# %s\n" % crate)
     if model["description"]:
         out.append("> %s\n" % model["description"])
@@ -3011,7 +3029,7 @@ def wiki_crate(colours, model, links):
 
     out.append("## How the crate fits together\n")
     out.extend(diagram_markdown(
-        "%sassets/diagrams/%s.svg" % (RAW, crate),
+        "%sshared-assets/diagrams/%s.svg" % (RAW, crate),
         "how %s fits together" % crate, None,
         mermaid(colours, nodes, edges, box_key=FILE_BOX)))
 
@@ -3044,7 +3062,7 @@ def wiki_file(colours, model, entry, links):
 
     out = []
     out.append("<!-- GENERATED by tools/docs/generate.py from the doc comments in the source. Do not edit: edit the .rs file and run the generator. -->")
-    out.append("![%s](%sassets/banners/%s/%s.svg)\n"
+    out.append("![%s](%sshared-assets/banners/%s/%s.svg)\n"
                % (entry["name"], RAW, crate, entry["stem"]))
     out.append("# `%s`\n" % entry["rel"])
     out.append("[%s](%s) &middot; %d lines &middot; "
@@ -3072,7 +3090,7 @@ def wiki_file(colours, model, entry, links):
                        "at %d so it stays readable._\n"
                        % (len(nodes), total, MAX_DIAGRAM_NODES))
         out.extend(diagram_markdown(
-            "%sassets/diagrams/%s/%s.svg" % (RAW, crate, entry["stem"]),
+            "%sshared-assets/diagrams/%s/%s.svg" % (RAW, crate, entry["stem"]),
             "what calls what in %s" % entry["name"], None,
             mermaid(colours, nodes, edges),
             extra="\n".join(legend_markdown(nodes))))
@@ -3124,7 +3142,7 @@ def outputs(root):
     uses, and for the same reason.
     """
     colours = palette(root)
-    fingerprint = read(os.path.join(root, "website", "assets", "fingerprint.txt")).strip()
+    fingerprint = read(os.path.join(root, "shared-assets", "fingerprint.txt")).strip()
     files = {}
 
     known = known_modules(root)
@@ -3164,10 +3182,10 @@ def outputs(root):
     for model in models:
         crate = model["crate"]
 
-        files["assets/banners/%s.svg" % crate] = banner_svg(
+        files["shared-assets/banners/%s.svg" % crate] = banner_svg(
             colours, crate, model["description"], "crate")
         crate_nodes, crate_edges = crate_graph(model)
-        files["assets/diagrams/%s.svg" % crate] = diagram_svg(
+        files["shared-assets/diagrams/%s.svg" % crate] = diagram_svg(
             colours, crate_nodes, crate_edges, box_key=FILE_BOX,
             note="The files in %s, and which of them names which. An edge means "
                  "the name appears in the other file, which is a reading of the "
@@ -3188,10 +3206,10 @@ def outputs(root):
             # actually was, and the answer is about 176 characters.
             subtitle = entry["summary"] or ("%s · %d lines"
                                             % (crate, entry["lines"]))
-            files["assets/banners/%s/%s.svg" % (crate, entry["stem"])] = banner_svg(
+            files["shared-assets/banners/%s/%s.svg" % (crate, entry["stem"])] = banner_svg(
                 colours, entry["name"], subtitle, crate.replace("veilvoice-", ""))
             file_nodes, file_edges, drawn_short, drawn_total = file_graph(entry)
-            files["assets/diagrams/%s/%s.svg" % (crate, entry["stem"])] = diagram_svg(
+            files["shared-assets/diagrams/%s/%s.svg" % (crate, entry["stem"])] = diagram_svg(
                 colours, file_nodes, file_edges,
                 note=("The functions %s defines, and the calls between them. An "
                       "edge means the callee's name appears, called, inside the "
@@ -3215,13 +3233,15 @@ def outputs(root):
     files["wiki/Reference.md"] = wiki_index(models)
 
     # The website serves only what is under `website/`, so the banners the
-    # pages reference have to exist there too. `assets/generate.py` learned
-    # this the hard way -- finding F-41 was exactly a generator writing one
-    # copy and a second copy drifting -- so both are written here and both are
-    # checked.
-    for name in list(files):
-        if name.startswith("assets/banners/"):
-            files["website/" + name] = files[name]
+    # pages reference have to exist there too. Finding F-41 was a generator
+    # writing one copy and a second copy drifting, so both are written here
+    # and both are checked, whenever the site is here to receive them.
+    if site_present(repo_root()):
+        for name in list(files):
+            if name.startswith("shared-assets/banners/"):
+                files["website/" + name.replace("shared-assets/", "assets/", 1)] = files[name]
+    else:
+        files = {k: v for k, v in files.items() if not k.startswith("website/")}
 
     return files
 
@@ -3258,7 +3278,7 @@ def is_ours(path):
 NOT_OURS = ("website/reference/source/", "wiki/Source-", "wiki/Guide-",
             "wiki/Doc-", "wiki/Home.md", "wiki/_Sidebar.md")
 
-OWNED = ("docs/files", "website/reference", "assets/banners", "assets/diagrams",
+OWNED = ("docs/files", "website/reference", "shared-assets/banners", "shared-assets/diagrams",
          "website/assets/banners", "wiki")
 
 
@@ -3398,7 +3418,7 @@ def check(root, files):
 
 def main():
     root = repo_root()
-    files = seo.finished(outputs(root))
+    files = finished(outputs(root))
     if "--check" in sys.argv:
         return check(root, files)
     return write(root, files)

@@ -31,11 +31,11 @@ Read from `Cargo.toml` and each crate's own manifest, with the functional line c
 | `veilvoice-core` | Irreversible voice de-identification DSP engine: cryptographically-modulated pitch/formant scrambling with preserved intelligibility. | 3,141 | [`crates/veilvoice-core/README.md`](../crates/veilvoice-core/README.md) |
 | `veilvoice-crypto` | Argon2id KDF, X25519+ML-KEM-768 hybrid KEM, XChaCha20-Poly1305 at-rest encryption and page-locked amnesic secrets for VeilVoice. | 9,017 | [`crates/veilvoice-crypto/README.md`](../crates/veilvoice-crypto/README.md) |
 | `veilvoice-guard` | Integrity manifest and tamper detection for VeilVoice's own files, with best-effort attribution of what changed them. | 3,003 | [`crates/veilvoice-guard/README.md`](../crates/veilvoice-guard/README.md) |
-| `veilvoice-gui` | egui/eframe front-end for VeilVoice: Tokyo Night, monospace, three modes. | 24,657 | [`crates/veilvoice-gui/README.md`](../crates/veilvoice-gui/README.md) |
+| `veilvoice-gui` | egui/eframe front-end for VeilVoice: Tokyo Night, monospace, three modes. | 24,610 | [`crates/veilvoice-gui/README.md`](../crates/veilvoice-gui/README.md) |
 | `veilvoice-meta` | Strip or spoof identifying metadata: audio tags, and image EXIF/GPS. | 814 | [`crates/veilvoice-meta/README.md`](../crates/veilvoice-meta/README.md) |
 | `veilvoice-policy` | Settings that can only be tightened, sealed with the project's own post-quantum cryptography. | 1,689 | [`crates/veilvoice-policy/README.md`](../crates/veilvoice-policy/README.md) |
 | `veilvoice-setup` | Per-user installation and companion-software detection, shared by the command line and the desktop app. | 3,121 | [`crates/veilvoice-setup/README.md`](../crates/veilvoice-setup/README.md) |
-| `veilvoice-verify` | Verify a VeilVoice release without GnuPG installed | 10,018 | [`crates/veilvoice-verify/README.md`](../crates/veilvoice-verify/README.md) |
+| `veilvoice-verify` | Verify a VeilVoice release without GnuPG installed | 10,015 | [`crates/veilvoice-verify/README.md`](../crates/veilvoice-verify/README.md) |
 | `veilvoice-video` | A watchable version of a veiled conversation: a waveform, a circle per speaker, subtitles, and an honest account of what needs ffmpeg. | 6,154 | [`crates/veilvoice-video/README.md`](../crates/veilvoice-video/README.md) |
 | `veilvoice-watch` | Detect which applications are currently using the microphone and camera, with alerts on change. | 3,952 | [`crates/veilvoice-watch/README.md`](../crates/veilvoice-watch/README.md) |
 
@@ -89,7 +89,7 @@ Six observers behind one interface, each of which says what it cannot see on the
 
 [`docs/WEBSITE.md`](../docs/WEBSITE.md), [`tools/verify.py`](../tools/verify.py)
 
-Nothing in `website/` or `docs/files/` is written by hand. The first says which script owns which page; the second runs all of them in dependency order and then checks the result.
+Nothing in `docs/files/` is written by hand. The first says where the website is built, which is tilas01/veilvoice-website; the second runs every generator here in dependency order and then checks the result.
 
 ### Work out why a build is red
 
@@ -176,26 +176,22 @@ What it regenerates, in the order it has to:
 - **screenshot borders**: `python tools/shots/crop.py`
 - **screenshot height**: `python tools/shots/fit.py`
 - **screenshot corners**: `python tools/shots/round.py`
-- **screenshot sizes on the pages**: `python tools/shots/attrs.py`
 - **terminal drawings**: `python tools/shots/terminal.py`
 - **documentation**: `python tools/docs/generate.py`
 - **every command, and its place in the window**: `python tools/docs/commands.py`
 - **the developer guide**: `python tools/docs/developers.py`
 - **per-program guides**: `python tools/docs/guides.py`
 - **wiki landing and documents**: `python tools/docs/wiki.py`
-- **demonstration data**: `python tools/site/demo.py`
-- **website source pages**: `python tools/docs/sources.py`
-- **the wiki on the website**: `python tools/site/wiki_site.py`
-- **section pages**: `python tools/site/split.py`
-- **roadmap page**: `python tools/site/roadmap.py`
-- **questions page**: `python tools/site/faq.py`
-- **releases page**: `python tools/site/releases.py`
-- **addresses and the sitemap**: `python tools/site/seo.py`
+- **roadmap pictures**: `python tools/docs/roadmap_pictures.py`
+- **the How it works picture**: `python tools/docs/how_it_works.py`
 - **per-file graphs**: `python tools/graphs/generate.py`
-- **search index**: `python tools/search-index/generate.py`
 
 And what it then checks:
 
+- **the old website address redirects**: `node website/redirect.test.js`
+- **the How it works picture and its Mermaid chart are current**: `python tools/docs/how_it_works.py --check`
+- **the roadmap pictures match ROADMAP.md**: `python tools/docs/roadmap_pictures.py --check`
+- **the redirect's list and kept files are here**: `python website/redirect.py --check`
 - **every copy of the version agrees with Cargo.toml**: `python tools/release/version.py --check`
 - **every package installs what the workspace builds**: `python tools/release/packaging.py`
 - **the newest release notes can be built from the changelog**: `python tools/release/notes.py --check`
@@ -254,7 +250,6 @@ And what it then checks:
 - **no screenshot has a capture border**: `python tools/shots/crop.py --check`
 - **no screenshot has empty space below its content**: `python tools/shots/fit.py --check`
 - **screenshots have rounded corners**: `python tools/shots/round.py --check`
-- **every screenshot tag matches its file**: `python tools/shots/attrs.py --check`
 - **terminal drawings match their output**: `python tools/shots/terminal.py --check`
 - **the build a capture is compared against is of this tree**: `python tools/shots/terminal.py --self-test`
 - **the witnessed session asks for a version that exists**: `python tools/shots/sessions.py --self-test`
@@ -264,7 +259,6 @@ And what it then checks:
 - **per-program guides match the user guide**: `python tools/docs/guides.py --check`
 - **the wiki matches the documents, and every link in it resolves**: `python tools/docs/wiki.py --check`
 - **the wiki's link reader finds the links it should**: `python tools/docs/wiki.py --self-test`
-- **website source pages match their files**: `python tools/docs/sources.py --check`
 - **every published item says what it is for**: `python tools/audit/documented.py`
 - **the build prerequisites are said the same way everywhere**: `python tools/audit/build_prerequisites.py`
 - **that guard catches what it claims to as well**: `python tools/audit/build_prerequisites.py --self-test`
@@ -272,22 +266,10 @@ And what it then checks:
 - **that guard catches what it claims to, including the case it got wrong first**: `python tools/audit/network_claims.py --self-test`
 - **every command is documented, and its window location exists**: `python tools/docs/commands.py --check`
 - **the developer guide matches the tree**: `python tools/docs/developers.py --check`
-- **the website's wiki matches the wiki**: `python tools/site/wiki_site.py --check`
-- **section pages match index.html**: `python tools/site/split.py --check`
-- **the roadmap page matches ROADMAP.md**: `python tools/site/roadmap.py --check`
-- **the demonstration matches the source**: `python tools/site/demo.py --check`
-- **the window bundle is of this window**: `python tools/site/window.py --check`
-- **the window bundle's staleness check catches its cases**: `python tools/site/window.py --self-test`
-- **the questions page matches docs/FAQ.md**: `python tools/site/faq.py --check`
-- **the releases page matches CHANGELOG.md**: `python tools/site/releases.py --check`
-- **every page says where it lives, and the sitemap lists it**: `python tools/site/seo.py --check`
 - **every crate's and file's graph is current**: `python tools/graphs/generate.py --check`
 - **the graphs read renames, fixes and releases right**: `python tools/graphs/generate.py --self-test`
-- **search index matches the tree**: `python tools/search-index/generate.py --check`
 - **measured numbers match the tree**: `python tools/measured/generate.py --check`
 - **the line counter is right about what a line is**: `python tools/loc/count.py --self-test`
-- **website suites**: `node tools/site-tests/run.js`
-- **the local site serves every page**: `python tools/site/serve.py --check`
 
 ## The comments
 

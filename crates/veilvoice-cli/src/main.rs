@@ -1400,7 +1400,7 @@ fn explain_verification(
     println!();
     println!("  The signing key is published beside them as");
     println!("  `veilvoice-signing-key.asc`, and is in the repository at");
-    println!("  website/assets/veilvoice-signing-key.asc, so it can be fetched");
+    println!("  shared-assets/veilvoice-signing-key.asc, so it can be fetched");
     println!("  from somewhere other than the release being checked.");
     println!();
     println!("    fingerprint  {}", veilvoice_verify::check::FINGERPRINT);

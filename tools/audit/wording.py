@@ -60,7 +60,7 @@ COPIES = (
     "website/wiki/",
     "website/reference/",
     "website/nojs/",
-    "assets/screenshots/",  # recorded program output, kept byte for byte
+    "shared-assets/screenshots/",  # recorded program output, kept byte for byte
 )
 
 # Texts that must be reproduced exactly as their authors wrote them.

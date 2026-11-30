@@ -40,7 +40,7 @@ Everything below rests on one value:
 
 That is the OpenPGP key VeilVoice releases are signed with. It is published in
 [`README.md`](Doc-README), on
-[the website](https://tilas01.github.io/veilvoice/), in the wiki, and in every
+[the website](https://tilas01.github.io/veilvoice-website/), in the wiki, and in every
 release's notes, and it is **hardcoded in the install scripts** rather than
 fetched, because a fingerprint you download alongside the thing it is meant to
 authenticate is not a check, it is a formality.
@@ -59,7 +59,7 @@ Four commands, on any platform with GnuPG and a SHA-256 tool. Replace
 
 ```bash
 # 1. Get the key, and check its fingerprint against the value above.
-curl -fsSLO https://tilas01.github.io/veilvoice/assets/veilvoice-signing-key.asc
+curl -fsSLO https://tilas01.github.io/veilvoice-website/assets/veilvoice-signing-key.asc
 gpg --import veilvoice-signing-key.asc
 gpg --fingerprint tilas01
 ```

@@ -53,10 +53,9 @@ If it fails, the message says which check and why. Nothing in it is advisory.
 those checks work by regenerating the derived file and comparing it, and the
 regenerated file is left where it was written, so a run that passes can still
 leave something uncommitted. `Cargo.lock` is the one that catches people:
-the site's search index reads it, so a dependency bump makes
-`website/search-index.json` and `website/nojs/search.html` stale, `verify.py`
-rewrites both in place, and the push then carries a lock file whose index is
-still describing the old one. A green run is not the same as a clean tree.
+the generated documentation reads it, so a dependency bump makes those
+pages stale, `verify.py` rewrites them in place, and the push then carries a
+lock file whose pages are still describing the old one. A green run is not the same as a clean tree.
 
 ## Why so much of this is generated
 

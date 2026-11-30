@@ -49,7 +49,6 @@ on:
       - 'ROADMAP.md'
       - 'CHANGELOG.md'
       - 'tools/docs/**'
-      - 'tools/site/wiki_site.py'
       - '.github/workflows/wiki.yml'
   pull_request:
     paths:
@@ -59,7 +58,6 @@ on:
       - 'ROADMAP.md'
       - 'CHANGELOG.md'
       - 'tools/docs/**'
-      - 'tools/site/wiki_site.py'
       - '.github/workflows/wiki.yml'
   # When a release finishes. Success only, and a run that published nothing
   # leaves no tag, which is how `release` below tells a dry run apart.
@@ -97,13 +95,6 @@ jobs:
       # refuses a file the wiki could not hold as a page.
       - name: The pages must match their sources, and be publishable
         run: python tools/docs/wiki.py --check
-
-      # The other half of the same claim: the website carries the whole wiki,
-      # rendered in the site's own style from the same Markdown. If these two
-      # disagree, one of the two copies a reader can find is wrong.
-      - name: The website's wiki must match the wiki
-        run: |
-          python tools/site/wiki_site.py --check
 
   # The same question `pages.yml` asks, answered the same way: after a
   # release run, the release tag at the commit it built, and none for a dry

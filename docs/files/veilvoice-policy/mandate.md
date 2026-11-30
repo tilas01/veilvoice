@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-policy/mandate.svg" alt="mandate.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-policy/mandate.svg" alt="mandate.rs" width="62%">
 </p>
 
 # `crates/veilvoice-policy/src/mandate.rs`
@@ -105,7 +105,7 @@ stays readable. The full list is in the table below._
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-policy/mandate.svg" alt="what calls what in mandate.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-policy/mandate.svg" alt="what calls what in mandate.rs" width="640">
 </p>
 
 <details>
@@ -226,6 +226,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-policy/src/mandate.rs`. On the website: [`website/reference/veilvoice-policy/mandate.html`](../../../website/reference/veilvoice-policy/mandate.html).
+Generated from `crates/veilvoice-policy/src/mandate.rs`. On the website: [veilvoice-policy/mandate](https://tilas01.github.io/veilvoice-website/reference/veilvoice-policy/mandate.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

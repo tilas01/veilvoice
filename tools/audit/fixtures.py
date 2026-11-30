@@ -94,7 +94,7 @@ MANIFEST = re.compile(
 ANY_INCLUDE = re.compile(r"include_(?:str|bytes)!")
 
 # The directories that exist to hold committed material and nothing else.
-DATA_DIRS = ("assets",)
+DATA_DIRS = ("assets", "shared-assets")
 DATA_LEAF = "testdata"
 
 
