@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-gui/monitor.svg" alt="monitor.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-gui/monitor.svg" alt="monitor.rs" width="62%">
 </p>
 
 # `crates/veilvoice-gui/src/monitor.rs`
@@ -112,7 +112,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-gui/monitor.svg" alt="what calls what in monitor.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-gui/monitor.svg" alt="what calls what in monitor.rs" width="640">
 </p>
 
 <details>
@@ -180,6 +180,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/monitor.rs`. On the website: [`website/reference/veilvoice-gui/monitor.html`](../../../website/reference/veilvoice-gui/monitor.html).
+Generated from `crates/veilvoice-gui/src/monitor.rs`. On the website: [veilvoice-gui/monitor](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/monitor.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

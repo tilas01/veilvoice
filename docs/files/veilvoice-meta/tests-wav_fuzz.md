@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-meta/tests-wav_fuzz.svg" alt="wav_fuzz.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-meta/tests-wav_fuzz.svg" alt="wav_fuzz.rs" width="62%">
 </p>
 
 # `crates/veilvoice-meta/tests/wav_fuzz.rs`
@@ -65,7 +65,7 @@ will not appear.
 _Colour key: **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-meta/tests-wav_fuzz.svg" alt="what calls what in wav_fuzz.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-meta/tests-wav_fuzz.svg" alt="what calls what in wav_fuzz.rs" width="640">
 </p>
 
 <details>
@@ -159,6 +159,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-meta/tests/wav_fuzz.rs`. On the website: [`website/reference/veilvoice-meta/tests-wav_fuzz.html`](../../../website/reference/veilvoice-meta/tests-wav_fuzz.html).
+Generated from `crates/veilvoice-meta/tests/wav_fuzz.rs`. On the website: [veilvoice-meta/tests-wav_fuzz](https://tilas01.github.io/veilvoice-website/reference/veilvoice-meta/tests-wav_fuzz.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

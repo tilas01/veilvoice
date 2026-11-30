@@ -21,12 +21,11 @@ The order below is the dependency order, and it is the whole point of the file:
 
   1. `assets/generate.py`      -- artwork, from nothing but itself
   2. `tools/release/card.py`   -- a card per release, drawn with 1's font
-  3. `tools/docs/generate.py`  -- reads the Rust doc comments, writes 371 files
-  4. `tools/search-index/generate.py` -- reads *everything*, so it goes last
-  5. the checks, which must all see the same tree
+  3. `tools/docs/generate.py`  -- reads the Rust doc comments, writes the reference
+  4. the checks, which must all see the same tree
 
-Anything that regenerates has to be staged before the index runs, because the
-index walks `git ls-files` and a file git has never heard of is not in it.
+The website, its search index and its pages are built and checked in
+tilas01/veilvoice-website, against a checkout of this repository.
 """
 
 import os
@@ -142,9 +141,6 @@ GENERATORS = [
     # After the crop and the fit, never before them: rounding the corners of a
     # picture that still has a capture border rounds the border.
     ("screenshot corners", [sys.executable, "tools/shots/round.py"]),
-    # After everything that can change a picture's size, because it copies
-    # those sizes into the pages that show them.
-    ("screenshot sizes on the pages", [sys.executable, "tools/shots/attrs.py"]),
     ("terminal drawings", [sys.executable, "tools/shots/terminal.py"]),
     ("documentation", [sys.executable, "tools/docs/generate.py"]),
     # Before the wiki, which carries this document as a page of its own.
@@ -158,44 +154,13 @@ GENERATORS = [
     ("per-program guides", [sys.executable, "tools/docs/guides.py"]),
     # After the guides, because the wiki's landing page links to them.
     ("wiki landing and documents", [sys.executable, "tools/docs/wiki.py"]),
-    # Before the source pages below, which walk `website/js` and publish a page
-    # per file in it: this writes `website/js/demo-data.js`, so a run with the
-    # two the other way round publishes the previous demonstration and fails
-    # its own check. The comment on this line has said "before the source
-    # pages" since it was written; the order did not agree with it, and a
-    # single pass over a changed demonstration went red until somebody ran it
-    # twice. Nothing else here reads what this writes, so it moves rather than
-    # the source pages moving past the wiki that walks them.
-    ("demonstration data", [sys.executable, "tools/site/demo.py"]),
-    # The website's own source, which `generate.py` does not cover: it reads
-    # Rust doc comments, and these are JavaScript and CSS. Imports the same
-    # module for the palette and the drawing code, so it goes after it, and
-    # after every generator that writes into `website/js`.
-    ("website source pages", [sys.executable, "tools/docs/sources.py"]),
-    # After every page of the reference exists, including the source pages
-    # above: this publishes the wiki on the website and works out which of its
-    # pages are already here by walking `website/reference/`. Before the
-    # addresses and the index, which walk what it writes.
-    ("the wiki on the website", [sys.executable, "tools/site/wiki_site.py"]),
-    # Derived from website/index.html, so it must run after anything that could
-    # edit that file and before the index walks the result.
-    ("section pages", [sys.executable, "tools/site/split.py"]),
-    # After the split, because it borrows that tool's header, navigation and
-    # footer from index.html, and before the index, which walks the result.
-    ("roadmap page", [sys.executable, "tools/site/roadmap.py"]),
-    ("questions page", [sys.executable, "tools/site/faq.py"]),
-    # After the split, whose header this borrows, and before the index walks it.
-    ("releases page", [sys.executable, "tools/site/releases.py"]),
-    # After every generator that writes a page, because it reads each page's
-    # own title and description and writes the addresses from them. Before
-    # the index, which walks the result.
-    ("addresses and the sitemap", [sys.executable, "tools/site/seo.py"]),
     # A picture of every crate and every source file, from the recorded
     # history and ROADMAP.md. Reads only sources, so it can go anywhere before
     # the index, which walks the README it writes beside them. `--record`, which
     # reads git, is a separate step: see the file.
+    ("roadmap pictures", [sys.executable, "tools/docs/roadmap_pictures.py"]),
+    ("the How it works picture", [sys.executable, "tools/docs/how_it_works.py"]),
     ("per-file graphs", [sys.executable, "tools/graphs/generate.py"]),
-    ("search index", [sys.executable, "tools/search-index/generate.py"]),
 ]
 
 # Which generator has to run before which, and why, for the pairs where one
@@ -210,19 +175,8 @@ GENERATORS = [
 # which is the worst shape a build failure can have: it looks like a flake and
 # it is not one.
 MUST_RUN_BEFORE = [
-    ("demonstration data", "website source pages",
-     "it writes website/js/demo-data.js, which the source pages walk and "
-     "publish a page for"),
-    ("website source pages", "the wiki on the website",
-     "the wiki on the website works out which reference pages exist by "
-     "walking website/reference/, which the source pages write into"),
-    ("section pages", "roadmap page",
-     "the roadmap page borrows the header, navigation and footer the split "
-     "takes out of index.html"),
-    ("addresses and the sitemap", "search index",
-     "the index walks the pages the addresses step has finished writing"),
-    ("per-file graphs", "search index",
-     "the index walks assets/graphs/README.md, which the graphs step writes"),
+    # None at the moment: every ordering rule here was about the website's
+    # pages, which are built in tilas01/veilvoice-website now.
 ]
 
 
@@ -248,6 +202,13 @@ def ordering_faults():
 
 
 CHECKS = [
+    ("the old website address redirects", ["node", "website/redirect.test.js"]),
+    ("the How it works picture and its Mermaid chart are current",
+     [sys.executable, "tools/docs/how_it_works.py", "--check"]),
+    ("the roadmap pictures match ROADMAP.md",
+     [sys.executable, "tools/docs/roadmap_pictures.py", "--check"]),
+    ("the redirect's list and kept files are here",
+     [sys.executable, "website/redirect.py", "--check"]),
     # First, because a release whose README tells people to download the
     # previous version is a failure nothing else here would notice: the
     # command works, the verifier passes, and the reader gets the wrong
@@ -502,8 +463,6 @@ CHECKS = [
      [sys.executable, "tools/shots/fit.py", "--check"]),
     ("screenshots have rounded corners",
      [sys.executable, "tools/shots/round.py", "--check"]),
-    ("every screenshot tag matches its file",
-     [sys.executable, "tools/shots/attrs.py", "--check"]),
     ("terminal drawings match their output",
      [sys.executable, "tools/shots/terminal.py", "--check"]),
     # `--check` above runs the program, and will only do so from a build of
@@ -542,8 +501,6 @@ CHECKS = [
     # outside the wiki. The link reader has to see both forms.
     ("the wiki's link reader finds the links it should",
      [sys.executable, "tools/docs/wiki.py", "--self-test"]),
-    ("website source pages match their files",
-     [sys.executable, "tools/docs/sources.py", "--check"]),
     # Every item on a published page has a sentence under it. This only
     # reported for a long time, because it found eighty-one things and a guard
     # that fails a build for eighty-one known things is one somebody turns off.
@@ -577,38 +534,14 @@ CHECKS = [
      [sys.executable, "tools/docs/commands.py", "--check"]),
     ("the developer guide matches the tree",
      [sys.executable, "tools/docs/developers.py", "--check"]),
-    ("the website's wiki matches the wiki",
-     [sys.executable, "tools/site/wiki_site.py", "--check"]),
-    ("section pages match index.html", [sys.executable, "tools/site/split.py", "--check"]),
-    ("the roadmap page matches ROADMAP.md",
-     [sys.executable, "tools/site/roadmap.py", "--check"]),
-    ("the demonstration matches the source",
-     [sys.executable, "tools/site/demo.py", "--check"]),
-    # The WebAssembly bundle of the real window. Not a generator here: making
-    # it needs a cargo build for another target and a pinned `wasm-bindgen`,
-    # which is a release step rather than something to run before every push.
-    # The check is cheap and reads the tree, so it belongs here.
-    ("the window bundle is of this window",
-     [sys.executable, "tools/site/window.py", "--check"]),
-    ("the window bundle's staleness check catches its cases",
-     [sys.executable, "tools/site/window.py", "--self-test"]),
-    ("the questions page matches docs/FAQ.md",
-     [sys.executable, "tools/site/faq.py", "--check"]),
-    ("the releases page matches CHANGELOG.md",
-     [sys.executable, "tools/site/releases.py", "--check"]),
-    ("every page says where it lives, and the sitemap lists it",
-     [sys.executable, "tools/site/seo.py", "--check"]),
     ("every crate's and file's graph is current",
      [sys.executable, "tools/graphs/generate.py", "--check"]),
     ("the graphs read renames, fixes and releases right",
      [sys.executable, "tools/graphs/generate.py", "--self-test"]),
-    ("search index matches the tree", [sys.executable, "tools/search-index/generate.py", "--check"]),
     ("measured numbers match the tree",
      [sys.executable, "tools/measured/generate.py", "--check"]),
     ("the line counter is right about what a line is",
      [sys.executable, "tools/loc/count.py", "--self-test"]),
-    ("website suites", ["node", "tools/site-tests/run.js"]),
-    ("the local site serves every page", [sys.executable, "tools/site/serve.py", "--check"]),
 ]
 
 CARGO = [

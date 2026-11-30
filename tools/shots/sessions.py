@@ -90,7 +90,7 @@ import math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(ROOT, "assets", "screenshots")
+OUT = os.path.join(ROOT, "shared-assets", "screenshots")
 
 # The width a recorded terminal is. The same figure the help-screen drawings
 # use, so the two sit beside each other without one of them wrapping oddly.

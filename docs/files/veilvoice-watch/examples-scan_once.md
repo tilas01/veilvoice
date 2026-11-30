@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-watch/examples-scan_once.svg" alt="scan_once.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-watch/examples-scan_once.svg" alt="scan_once.rs" width="62%">
 </p>
 
 # `crates/veilvoice-watch/examples/scan_once.rs`
@@ -45,7 +45,7 @@ will not appear.
 _Colour key: **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-watch/examples-scan_once.svg" alt="what calls what in scan_once.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-watch/examples-scan_once.svg" alt="what calls what in scan_once.rs" width="640">
 </p>
 
 <details>
@@ -75,6 +75,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-watch/examples/scan_once.rs`. On the website: [`website/reference/veilvoice-watch/examples-scan_once.html`](../../../website/reference/veilvoice-watch/examples-scan_once.html).
+Generated from `crates/veilvoice-watch/examples/scan_once.rs`. On the website: [veilvoice-watch/examples-scan_once](https://tilas01.github.io/veilvoice-website/reference/veilvoice-watch/examples-scan_once.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

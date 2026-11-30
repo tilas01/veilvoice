@@ -526,7 +526,7 @@ mod tests {
     /// The project's own key, so the import test imports the real thing.
     const KEY: &str = include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../website/assets/veilvoice-signing-key.asc"
+        "/../../shared-assets/veilvoice-signing-key.asc"
     ));
     const FINGERPRINT: &str = "8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A";
 

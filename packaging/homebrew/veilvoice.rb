@@ -11,7 +11,7 @@
 # entirely, which this project cannot do under a pseudonym.
 class Veilvoice < Formula
   desc "Irreversible voice de-identification, fully offline"
-  homepage "https://tilas01.github.io/veilvoice/"
+  homepage "https://tilas01.github.io/veilvoice-website/"
   url "https://github.com/tilas01/veilvoice/archive/refs/tags/v0.1.23.tar.gz"
   # Replace on each release with the sha256 from the published SHA256SUMS,
   # which is signed. `brew fetch --force veilvoice` then prints what it saw.

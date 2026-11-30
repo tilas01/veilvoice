@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-audio/playback.svg" alt="playback.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-audio/playback.svg" alt="playback.rs" width="62%">
 </p>
 
 # `crates/veilvoice-audio/src/playback.rs`
@@ -82,7 +82,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-audio/playback.svg" alt="what calls what in playback.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-audio/playback.svg" alt="what calls what in playback.rs" width="640">
 </p>
 
 <details>
@@ -126,6 +126,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-audio/src/playback.rs`. On the website: [`website/reference/veilvoice-audio/playback.html`](../../../website/reference/veilvoice-audio/playback.html).
+Generated from `crates/veilvoice-audio/src/playback.rs`. On the website: [veilvoice-audio/playback](https://tilas01.github.io/veilvoice-website/reference/veilvoice-audio/playback.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

@@ -15,7 +15,7 @@ So each release gets a card: the version, and the changes that release led
 with, drawn in the site's own palette with the same hand-drawn pixel font and
 the same PNG writer the banner and the mark already use. No dependency is
 added and no second copy of the notes exists, because the text on the card is
-read out of `CHANGELOG.md` by the functions `tools/site/releases.py` already
+read out of `CHANGELOG.md` by the functions `tools/release/changelog.py` already
 uses to build the page.
 
 # Where the words come from
@@ -67,8 +67,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-sys.path.insert(0, os.path.join(ROOT, "tools", "site"))
-import releases as site  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools", "release"))
+import changelog as site  # noqa: E402
 
 # `assets/generate.py` is a script rather than a package, so it is loaded by
 # path. Importing it is already established: it holds the PNG writer, the
@@ -79,8 +79,12 @@ _spec = importlib.util.spec_from_file_location(
 art = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(art)
 
-OUT_DIR = os.path.join("assets", "changelog")
+OUT_DIR = os.path.join("shared-assets", "changelog")
 WEB_DIR = os.path.join("website", "assets", "changelog")
+# The website's copy is written only when the site's own files are in this
+# tree, which is how tilas01/veilvoice-website builds against a checkout.
+DIRS = (OUT_DIR,) + (
+    (WEB_DIR,) if os.path.isfile(os.path.join(ROOT, "website", "css", "main.css")) else ())
 
 # The same shape as the banner, which is what a link preview is cropped to.
 WIDTH, HEIGHT = 1280, 640
@@ -223,7 +227,7 @@ def check():
     for version, body in cards():
         wanted[name(version)] = draw(version, body)
 
-    for where in (OUT_DIR, WEB_DIR):
+    for where in DIRS:
         full = os.path.join(ROOT, where)
         present = set()
         if os.path.isdir(full):
@@ -265,13 +269,13 @@ def main():
         return check()
 
     drawn = 0
-    for where in (OUT_DIR, WEB_DIR):
+    for where in DIRS:
         os.makedirs(os.path.join(ROOT, where), exist_ok=True)
     known = set()
     for version, body in cards():
         pixels = draw(version, body)
         known.add(name(version))
-        for where in (OUT_DIR, WEB_DIR):
+        for where in DIRS:
             art.write_png(os.path.join(ROOT, where, name(version)), pixels)
         drawn += 1
 
@@ -279,15 +283,15 @@ def main():
     # a picture of a release that is no longer described is exactly the kind
     # of thing that survives because nothing walks the directory.
     removed = 0
-    for where in (OUT_DIR, WEB_DIR):
+    for where in DIRS:
         full = os.path.join(ROOT, where)
         for filename in sorted(os.listdir(full)):
             if filename.endswith(".png") and filename not in known:
                 os.remove(os.path.join(full, filename))
                 removed += 1
 
-    print("  %d release card(s) drawn into %s and %s%s"
-          % (drawn, OUT_DIR, WEB_DIR,
+    print("  %d release card(s) drawn into %s%s"
+          % (drawn, " and ".join(DIRS),
              ", %d removed" % removed if removed else ""))
     return 0
 

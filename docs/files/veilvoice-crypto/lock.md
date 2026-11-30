@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-crypto/lock.svg" alt="lock.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-crypto/lock.svg" alt="lock.rs" width="62%">
 </p>
 
 # `crates/veilvoice-crypto/src/lock.rs`
@@ -204,7 +204,7 @@ stays readable. The full list is in the table below._
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-crypto/lock.svg" alt="what calls what in lock.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-crypto/lock.svg" alt="what calls what in lock.rs" width="640">
 </p>
 
 <details>
@@ -360,6 +360,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/src/lock.rs`. On the website: [`website/reference/veilvoice-crypto/lock.html`](../../../website/reference/veilvoice-crypto/lock.html).
+Generated from `crates/veilvoice-crypto/src/lock.rs`. On the website: [veilvoice-crypto/lock](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/lock.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

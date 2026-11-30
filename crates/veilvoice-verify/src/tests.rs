@@ -703,10 +703,8 @@ fn every_tab_has_a_picture_in_the_readme_and_on_the_website() {
         .collect();
     assert!(!keys.is_empty(), "no tab keys were found to check");
 
-    for (what, path) in [
-        ("README.md", root.join("README.md")),
-        ("website/index.html", root.join("website/index.html")),
-    ] {
+    // The website's gallery is checked the same way in tilas01/veilvoice-website.
+    for (what, path) in [("README.md", root.join("README.md"))] {
         let text = std::fs::read_to_string(&path).expect("a readable page");
         let missing: Vec<&str> = keys
             .iter()
@@ -852,7 +850,7 @@ fn no_page_tells_a_reader_to_run_a_program_that_no_longer_exists() {
         "website",
         "packaging",
         "tools",
-        "assets/screenshots",
+        "shared-assets/screenshots",
     ] {
         let path = root.join(place);
         if path.is_dir() {

@@ -16,7 +16,7 @@ the desktop application and **yes** to the live microphone. Both are built
 with `cli_only: true` in `.github/workflows/release.yml`: the command line
 alone, with the `live` feature off, because `cpal` cannot be linked into a
 static binary and the cross toolchain has no ALSA for armv7. The release page
-got this right, because `tools/site/releases.py` labels those archives
+got this right, because `tools/release/changelog.py` labels those archives
 "command line only"; the manual got it wrong, and the two were never compared.
 
 Somebody reading the manual on a Raspberry Pi downloaded an archive with no

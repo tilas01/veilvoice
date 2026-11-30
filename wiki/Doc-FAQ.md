@@ -9,8 +9,8 @@ Every claim here is also made somewhere it can be checked: the whitepaper, the
 audit, the user guide or the source. Where the answer is that VeilVoice does
 not do something, that is the answer rather than a gap.
 
-Rendered to a page at `website/faq.html` by `tools/site/faq.py`. This file is
-the source; edit it here.
+The website's questions page is built from this file by `tools/site/faq.py`
+in tilas01/veilvoice-website. This file is the source; edit it here.
 
 ## What does VeilVoice actually do?
 

@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-gui/app.svg" alt="app.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-gui/app.svg" alt="app.rs" width="62%">
 </p>
 
 # `crates/veilvoice-gui/src/app.rs`
@@ -183,7 +183,7 @@ stays readable. The full list is in the table below._
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-gui/app.svg" alt="what calls what in app.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-gui/app.svg" alt="what calls what in app.rs" width="640">
 </p>
 
 <details>
@@ -323,6 +323,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/app.rs`. On the website: [`website/reference/veilvoice-gui/app.html`](../../../website/reference/veilvoice-gui/app.html).
+Generated from `crates/veilvoice-gui/src/app.rs`. On the website: [veilvoice-gui/app](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/app.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

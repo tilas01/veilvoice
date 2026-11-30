@@ -3,10 +3,10 @@
 # Keep the old website address answering.
 #
 # The website moved to tilas01/veilvoice-website and is served from there. This
-# address, tilas01.github.io/veilvoice, is written into shipped binaries,
+# address, tilas01.github.io/veilvoice-website, is written into shipped binaries,
 # package metadata and other people's links, so it keeps serving one thing: a
 # page at every old path that sends the reader to the same page at the new
-# address, with the query string and #fragment kept. tools/site/redirect.py
+# address, with the query string and #fragment kept. website/redirect.py
 # writes those pages, and its docstring explains what each one does.
 #
 # The pages are the same for every release, so this no longer waits for one.
@@ -18,8 +18,8 @@ on:
   push:
     branches: [main]
     paths:
-      - tools/site/redirect.py
-      - tools/site-tests/redirect.test.js
+      - website/redirect.py
+      - website/redirect.test.js
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -50,10 +50,10 @@ jobs:
           python-version: '3.12'
 
       - name: Write the redirecting pages
-        run: python tools/site/redirect.py _site
+        run: python website/redirect.py _site
 
       - name: Check them
-        run: node tools/site-tests/redirect.test.js
+        run: node website/redirect.test.js
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

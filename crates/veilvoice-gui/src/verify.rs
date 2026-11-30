@@ -244,7 +244,7 @@ const RELEASES_PAGE: &str = "https://github.com/tilas01/veilvoice/releases/lates
 /// The signing key, in the repository as well as in each release, so it can be
 /// fetched from somewhere other than the release being checked.
 const SIGNING_KEY_IN_REPO: &str =
-    "https://github.com/tilas01/veilvoice/blob/main/website/assets/veilvoice-signing-key.asc";
+    "https://github.com/tilas01/veilvoice/blob/main/shared-assets/veilvoice-signing-key.asc";
 
 /// The width the slot labels are given, so the file names beside them start
 /// level. Wide enough for `SHA256SUMS.asc`, which is the longest.
@@ -1496,7 +1496,7 @@ mod tests {
     fn the_signing_key_link_points_at_the_key_that_is_compiled_in() {
         let path = concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../website/assets/veilvoice-signing-key.asc"
+            "/../../shared-assets/veilvoice-signing-key.asc"
         );
         assert!(
             std::path::Path::new(path).is_file(),
@@ -1504,7 +1504,7 @@ mod tests {
              points at nothing"
         );
         assert!(
-            SIGNING_KEY_IN_REPO.ends_with("website/assets/veilvoice-signing-key.asc"),
+            SIGNING_KEY_IN_REPO.ends_with("shared-assets/veilvoice-signing-key.asc"),
             "the link and the file have parted company: {SIGNING_KEY_IN_REPO}"
         );
     }

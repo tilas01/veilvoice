@@ -15,7 +15,7 @@ than of the code. An infrastructure fault gets retried. A failure gets read.
 This is not hypothetical here. `website/js/markdown.js` had four documents it
 could not finish rendering, one of them `<details><summary>x</summary>` on a
 single line, which is a shape a person writing a collapsed section reaches for.
-`tools/site/wiki_site.py` renders every wiki page through that same renderer in
+`tools/site/wiki_site.py` in tilas01/veilvoice-website renders every wiki page through that same renderer in
 CI. Whichever of the two arrived first, the job would have hung, and no
 workflow in this repository set a limit of any kind. Both are fixed, and a
 limit is for the one nobody has found yet.

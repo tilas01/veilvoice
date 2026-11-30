@@ -27,7 +27,7 @@ does not say:
 # What is derived and what is written
 
 The command list and each command's own one-line summary are read from
-`assets/screenshots/cli-help.txt`, which is captured from the program by
+`shared-assets/screenshots/cli-help.txt`, which is captured from the program by
 `tools/shots/terminal.py` and checked against it in CI. So the *set* of
 commands here cannot drift from the program.
 
@@ -57,7 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 OUT = "docs/COMMANDS.md"
-HELP = "assets/screenshots/cli-help.txt"
+HELP = "shared-assets/screenshots/cli-help.txt"
 
 BANNER = (
     "<!-- SPDX-License-Identifier: GPL-3.0-or-later -->\n"

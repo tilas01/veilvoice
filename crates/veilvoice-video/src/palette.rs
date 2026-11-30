@@ -4,7 +4,7 @@
 //! # One source of colour, cross-checked by a test
 //!
 //! The hexes below are Tokyo Night, and they are the same ones
-//! `website/css/themes.css` declares. They are written out here rather than
+//! `shared-assets/palette.css` declares. They are written out here rather than
 //! parsed at run time because a crate should not need the website to be on disk
 //! to draw a circle, and a test reads that stylesheet and fails if the two ever
 //! disagree, which is the same arrangement `veilvoice-gui` has had since the
@@ -68,7 +68,7 @@ pub const FG: &str = "#c0caf5";
 pub const MUTED: &str = "#737aa2";
 
 /// One complete colour scheme, matching one `[data-theme]` block in
-/// `website/css/themes.css` and one entry in `veilvoice-gui`'s theme table.
+/// `shared-assets/palette.css` and one entry in `veilvoice-gui`'s theme table.
 ///
 /// The field names are the CSS custom properties one for one: `bg` is `--bg`,
 /// `accent_2` is `--accent-2`. A test reads that stylesheet and fails if any of
@@ -422,7 +422,7 @@ mod tests {
     #[test]
     fn every_token_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/css/themes.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
         let start = css.find(":root,").expect("the default block");
@@ -478,7 +478,7 @@ mod tests {
     #[test]
     fn every_palette_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/css/themes.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
@@ -534,7 +534,7 @@ mod tests {
     #[test]
     fn the_stylesheet_has_no_theme_this_crate_is_missing() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../website/css/themes.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 

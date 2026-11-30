@@ -31,8 +31,8 @@ What is generated
 
 ``docs/MEASURED.md``, a small table of the measurements themselves.
 
-And, from it, the ten places in ``README.md``, ``website/index.html`` and
-``docs/AUDIT.md`` that state one of those numbers in a sentence. Those used to
+And, from it, the places in ``README.md`` and ``docs/AUDIT.md`` that
+state one of those numbers in a sentence. Those used to
 be typed, with ``tools/site-tests/css.test.js`` comparing each against this
 file and failing the build on a disagreement. The comparison was right and it
 stays. The typing was the defect: every change to any Rust file moves the
@@ -119,21 +119,6 @@ def workspace_crates() -> int:
     if not members:
         raise SystemExit("Cargo.toml has no workspace members list")
     return len(re.findall(r'"([^"]+)"', members.group(1)))
-
-
-def site_suites() -> int:
-    """How many website suites the runner runs.
-
-    Read out of ``run.js``'s own list rather than by globbing the directory. A
-    suite file that exists and is not in the list does not run, and counting it
-    would state a number nobody gets -- the same shape of mistake as counting
-    ``#[test]`` instead of running the tests.
-    """
-    runner = (ROOT / "tools" / "site-tests" / "run.js").read_text(encoding="utf-8")
-    block = re.search(r"const SUITES\s*=\s*\[(.*?)\]", runner, re.S)
-    if not block:
-        raise SystemExit("tools/site-tests/run.js has no SUITES list")
-    return len(re.findall(r'require\("\./([^"]+\.test\.js)"\)', block.group(1)))
 
 
 def measured_tests() -> int:
@@ -298,15 +283,10 @@ def host_triple() -> str:
 # crates", and a looser pattern reads the history instead of the claim; it did
 # exactly that the first time the suite was written.
 CLAIMS = [
-    ("website/index.html", r"(\d+) tests, and \d+ more suites", "tests"),
-    ("website/index.html", r"\d+ tests, and (\d+) more suites", "suites"),
-    ("website/index.html", r"in any of the (\d+) crates", "crates"),
     ("docs/AUDIT.md", r"\| Test suite \| (\d+) tests across \d+ crates", "tests"),
     ("docs/AUDIT.md", r"\| Test suite \| \d+ tests across (\d+) crates", "crates"),
-    ("docs/AUDIT.md", r"\| Test suite \|[^|]*?and (\d+) site-test suites", "suites"),
     ("README.md", r"\((\d+) tests across \d+\ncrates", "tests"),
     ("README.md", r"\(\d+ tests across (\d+)\ncrates", "crates"),
-    ("README.md", r"and (\d+) website suites", "suites"),
     ("README.md", r"\*\*(\d+) functional lines of Rust\*\*", "lines"),
     # F-330: this one said 28 for a workspace of 13, and nothing read it.
     ("README.md", r"across the (\d+) crates of the workspace", "crates"),
@@ -321,14 +301,6 @@ CLAIMS = [
     # be the tool agreeing with itself, which is the failure this file was
     # written after (F-61, F-63, F-71).
     ("README.md", r"\*\*(\d+) defects\*\*", "written_up"),
-    ("website/index.html", r"(\d+) defects found and fixed across", "written_up"),
-    # The round count beside it, which is the half nobody was writing: the
-    # digits were kept current here while the words were typed once and left,
-    # so the page said thirty-six for a round after the audit said
-    # thirty-seven. Its measurement is `audit_rounds`, which reads the verdict
-    # rather than counting anything, and the reasoning is there.
-    ("website/index.html", r"\d+ defects found and fixed across ([a-z-]+) audit rounds",
-     "rounds"),
     # The README's round count was typed as a word at the start of a sentence,
     # so nothing here could write it, and it said thirty-seven while the front
     # page said forty. The sentence now has the count where this can reach it.
@@ -382,7 +354,6 @@ def measure() -> dict:
     return {
         "tests": measured_tests(),
         "crates": workspace_crates(),
-        "suites": site_suites(),
         "lines": sum(loc.per_crate().values()),
         "written_up": written_up,
         "highest": highest,
@@ -394,7 +365,6 @@ def render(measurements: dict) -> str:
     rows = [
         ("Tests, measured by running them", measurements["tests"]),
         ("Crates in the workspace", measurements["crates"]),
-        ("Website suites", measurements["suites"]),
         ("Functional lines of Rust", measurements["lines"]),
         ("Findings written up in the audit", measurements["written_up"]),
         ("Highest finding number used", measurements["highest"]),

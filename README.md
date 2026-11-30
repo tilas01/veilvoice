@@ -1,39 +1,27 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-<!-- The animated banner, as a GIF, for the reason the still one was
-     here instead: a README is read in a hundred clients that handle
-     animation differently. The version this replaces needed a
-     `<picture>` element to offer an APNG with a still fallback, and
-     GitHub's renderer escapes `<picture>` -- which put a paragraph of
-     raw markup above the project's name in the website's repository
-     panel. One plain Markdown image needs no element to escape, and
-     GIF is the one animated format every client draws. A client that
-     will not animate it shows the first frame, which is exactly
-     `assets/banner.png`.
-
-     Nothing here is a committed blob: `assets/generate.py` draws the
-     frames, writes the GIF with its own LZW encoder, and CI fails the
-     build if the file and the generator disagree. The website does not
-     serve this picture at all any more -- its banner is drawn in CSS,
-     so it follows the reader's palette and its claims are text. -->
-![VeilVoice: irreversible voice de-identification](assets/banner.gif)
-
 # VeilVoice
+
+<!-- A GIF because every client that shows a README can draw one; a client
+     that will not animate it shows the first frame. assets/generate.py
+     draws it, and CI fails if the file and the generator disagree. -->
+![VeilVoice: irreversible voice de-identification](shared-assets/banner.gif)
 
 **Irreversible voice de-identification, fully offline.**
 
-### → [tilas01.github.io/veilvoice](https://tilas01.github.io/veilvoice/)
+### → [tilas01.github.io/veilvoice-website](https://tilas01.github.io/veilvoice-website/)
 
 Website, wiki, and an in-browser hash verifier that never uploads your file.
-There is a [JavaScript-free edition](https://tilas01.github.io/veilvoice/nojs/)
+There is a [JavaScript-free edition](https://tilas01.github.io/veilvoice-website/nojs/)
 for readers who would rather not run scripts.
 
-The whole site is static files in [`website/`](website), so you can read it
-offline if you cloned the repository, or if GitHub Pages is ever down: run
-`python3 tools/site/serve.py` and open <http://localhost:8000>. For a real
-server there is [`deploy/nginx.conf`](deploy/nginx.conf). The one number on the
-site that must never be stale, the signing-key fingerprint, lives in the HTML,
-so a local copy shows exactly what the source says.
+The website has its own repository,
+[tilas01/veilvoice-website](https://github.com/tilas01/veilvoice-website): its
+pages, the tools that build them from this repository, a small server for
+reading it offline and the configuration for hosting it yourself. The old
+address, tilas01.github.io/veilvoice, still works and sends every page to the
+same page at the new one. The files both repositories need, such as the
+signing key and the colour palette, live once in [`shared-assets/`](shared-assets).
 
 Releases also carry a **self-signed code certificate** as a second, optional
 identity beside the OpenPGP key. It is trust-on-first-use, not a certificate
@@ -62,6 +50,29 @@ Anonymising, scrambling, encrypting and every other thing VeilVoice does still
 talk to no servers at all.
 
 ---
+
+## How it works
+
+![How VeilVoice works: your recording goes into VeilVoice on your own computer, which destroys your voiceprint, keeps your words, encrypts the result at rest and gives you a new file with the same words and a voice that is not yours.](shared-assets/how-it-works.svg)
+
+<details>
+<summary>The same chart in Mermaid</summary>
+
+```mermaid
+flowchart TD
+  rec["Your recording"] --> vv["VeilVoice, on your own computer"]
+  vv --> gone["Your voiceprint: destroyed"]
+  vv --> words["Your words: kept"]
+  words --> vault["Encrypted at rest"]
+  vault --> out["The new file"]
+  subgraph chart_key ["Key"]
+    direction LR
+    key_box["Box: one step"]
+    key_arrow["Arrow: what happens next"]
+  end
+```
+
+</details>
 
 ## What it does
 
@@ -119,7 +130,7 @@ Every picture below is of this build. The window captures are taken by
 which drives the release build and photographs each tab; the terminal drawings
 are generated from the command output committed beside them, and CI fails if a
 drawing and its output disagree. See
-[`assets/screenshots/README.md`](assets/screenshots/README.md) for why those two
+[`shared-assets/screenshots/README.md`](shared-assets/screenshots/README.md) for why those two
 are different kinds of thing.
 
 ### The desktop application
@@ -127,15 +138,15 @@ are different kinds of thing.
 | | |
 |---|---|
 | **Anonymise a file.** One recording, veiled, encrypted at rest by default. | **Group mode.** Several people, a name and a colour each. |
-| ![anonymise a file](assets/screenshots/gui-file.png) | ![group mode](assets/screenshots/gui-group.png) |
+| ![anonymise a file](shared-assets/screenshots/gui-file.png) | ![group mode](shared-assets/screenshots/gui-group.png) |
 | **Recording Studio.** A microphone in, a voice that is not yours out, and a locked vault to keep it in. | **Recording Browser.** What is in the vault, played out of locked memory, and the decoys that hide which vault is yours. |
-| ![recording studio](assets/screenshots/gui-studio.png) | ![recording browser](assets/screenshots/gui-browser.png) |
+| ![recording studio](shared-assets/screenshots/gui-studio.png) | ![recording browser](shared-assets/screenshots/gui-browser.png) |
 | **Monitor.** Who is using the microphone and camera. | **Lock.** The app lock, and what it is and is not worth. |
-| ![monitor](assets/screenshots/gui-monitor.png) | ![the app lock](assets/screenshots/gui-lock.png) |
+| ![monitor](shared-assets/screenshots/gui-monitor.png) | ![the app lock](shared-assets/screenshots/gui-lock.png) |
 | **Verify.** Drop a download on the window and be told what it is. | **Settings.** Nine palettes, motion, Failsafe, and which tabs are shown. |
-| ![verify a download](assets/screenshots/gui-verify.png) | ![settings](assets/screenshots/gui-settings.png) |
+| ![verify a download](shared-assets/screenshots/gui-verify.png) | ![settings](shared-assets/screenshots/gui-settings.png) |
 | **Install.** Offered only to a portable copy. | **About.** Versions, scope, and the update check you press. |
-| ![install](assets/screenshots/gui-install.png) | ![about](assets/screenshots/gui-about.png) |
+| ![install](shared-assets/screenshots/gui-install.png) | ![about](shared-assets/screenshots/gui-about.png) |
 
 Both scripts start the application once per tab with `--tab <name>` and
 photograph it. There is no clicking and there are no coordinates, so a picture
@@ -172,30 +183,30 @@ green test run is not a person using the window.
 
 Everything the window does, and some things it does not.
 
-![veilvoice --help](assets/screenshots/cli-help.svg)
+![veilvoice --help](shared-assets/screenshots/cli-help.svg)
 
-![veilvoice conversation --help](assets/screenshots/cli-conversation.svg)
+![veilvoice conversation --help](shared-assets/screenshots/cli-conversation.svg)
 
-![veilvoice anonymise --help](assets/screenshots/cli-anonymise.svg)
+![veilvoice anonymise --help](shared-assets/screenshots/cli-anonymise.svg)
 
 <details>
 <summary>The rest of the commands</summary>
 
-![veilvoice live --help](assets/screenshots/cli-live.svg)
+![veilvoice live --help](shared-assets/screenshots/cli-live.svg)
 
-![veilvoice conversation render --help](assets/screenshots/cli-render.svg)
+![veilvoice conversation render --help](shared-assets/screenshots/cli-render.svg)
 
-![veilvoice conversation preview --help](assets/screenshots/cli-preview.svg)
+![veilvoice conversation preview --help](shared-assets/screenshots/cli-preview.svg)
 
-![veilvoice conversation fix --help](assets/screenshots/cli-fix.svg)
+![veilvoice conversation fix --help](shared-assets/screenshots/cli-fix.svg)
 
-![veilvoice companions --help](assets/screenshots/cli-companions.svg)
+![veilvoice companions --help](shared-assets/screenshots/cli-companions.svg)
 
-![veilvoice capture --help](assets/screenshots/cli-capture.svg)
+![veilvoice capture --help](shared-assets/screenshots/cli-capture.svg)
 
-![veilvoice guard --help](assets/screenshots/cli-guard.svg)
+![veilvoice guard --help](shared-assets/screenshots/cli-guard.svg)
 
-![veilvoice clean --help](assets/screenshots/cli-clean.svg)
+![veilvoice clean --help](shared-assets/screenshots/cli-clean.svg)
 
 </details>
 
@@ -693,7 +704,7 @@ writes with no extra work.
   `#![forbid(unsafe_code)]`, including the page-locking path. The fuzzing
   harnesses in `fuzz/` are the one exception: `libfuzzer-sys` needs an unsafe
   entry point.
-- **79244 functional lines of Rust**, across the 13 crates of the workspace
+- **79194 functional lines of Rust**, across the 13 crates of the workspace
   and the fuzzing harnesses. A *functional line* is
   a line holding code: blank lines and lines holding only a comment are not
   counted, and a line with code and a trailing comment counts once. Each
@@ -756,10 +767,9 @@ Artwork is **generated, not committed as opaque blobs**:
 
 **v0.1.23: early but real.** The engine, cryptography, audio path, metadata
 cleaning, at-rest encryption, app lock, tamper detection, encrypted-volume
-destinations, CLI and GUI are implemented and tested (1999 tests across 13
-crates plus doctests, and 22 website suites, clippy clean, no `unsafe`), with
-randomised campaigns against every parser that reads untrusted input and
-against the website's Markdown renderer. Release binaries are built for eleven
+destinations, CLI and GUI are implemented and tested (1997 tests across 13
+crates plus doctests, clippy clean, no `unsafe`), with randomised campaigns
+against every parser that reads untrusted input. Release binaries are built for eleven
 targets, each one built twice from a copy of the source at a different path and
 compared byte for byte. **At v0.1.19 all eleven reproduced**, the three BSDs
 included: those were the last three to be built only once, and the release
@@ -790,7 +800,7 @@ counts as a vulnerability here, what is a documented limitation rather than
 one, and why there is no PGP address to send it to.
 
 Using it: [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md), or
-[the wiki](https://tilas01.github.io/veilvoice/wiki.html).
+[the wiki](https://tilas01.github.io/veilvoice-website/wiki.html).
 Roadmap and open work: [`ROADMAP.md`](ROADMAP.md).
 
 ## Credits
@@ -807,7 +817,7 @@ before it is committed, and the audit rounds in [`docs/AUDIT.md`](docs/AUDIT.md)
 are the record of that review finding its own mistakes.
 
 The credit is stated here and in the "Who wrote it" answer on the
-[questions page](https://tilas01.github.io/veilvoice/faq.html). It is not
+[questions page](https://tilas01.github.io/veilvoice-website/faq.html). It is not
 scattered through the commit log, where an acknowledgement turns into a badge.
 
 ## Licence

@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../assets/banners/veilvoice-video.svg" alt="veilvoice-video" width="62%">
+  <img src="../../shared-assets/banners/veilvoice-video.svg" alt="veilvoice-video" width="62%">
 </p>
 
 # veilvoice-video
@@ -92,7 +92,7 @@ hand. A dependency that goes away loses its arrow the next time this
 file is written.
 
 <p align="center">
-  <img src="../../assets/diagrams/veilvoice-video.svg" alt="how veilvoice-video fits together" width="640">
+  <img src="../../shared-assets/diagrams/veilvoice-video.svg" alt="how veilvoice-video fits together" width="640">
 </p>
 
 <details>
@@ -252,7 +252,7 @@ counts blank lines and comments too. Both are produced by
 | `const BORDER` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | Hairlines and dividers. |
 | `const FG` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | Body text. |
 | `const MUTED` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | Secondary text. |
-| `struct Palette` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | One complete colour scheme, matching one data-theme block in website/css/themes.css and one entry in veilvoice-gui's theme table. |
+| `struct Palette` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | One complete colour scheme, matching one data-theme block in shared-assets/palette.css and one entry in veilvoice-gui's theme table. |
 | `const PALETTES` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | Every palette, in the order the pickers show them. |
 | `const DEFAULT_ID` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | The palette a render uses unless one is named. |
 | `fn by_id` | [`palette.rs`](../../docs/files/veilvoice-video/palette.md) | The palette with this identifier. |
@@ -287,7 +287,7 @@ counts blank lines and comments too. Both are produced by
 
 ## Reading it elsewhere
 
-- On the website: [`website/reference/veilvoice-video.html`](../../website/reference/veilvoice-video.html)
+- On the website: [the veilvoice-video reference](https://tilas01.github.io/veilvoice-website/reference/veilvoice-video.html)
 - The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)
 - The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)
 - Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)

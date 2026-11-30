@@ -6,12 +6,12 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-gui/soundbar.svg" alt="soundbar.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-gui/soundbar.svg" alt="soundbar.rs" width="62%">
 </p>
 
 # `crates/veilvoice-gui/src/soundbar.rs`
 
-[`veilvoice-gui`](../../../crates/veilvoice-gui/README.md) &middot; 796 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/soundbar.rs)
+[`veilvoice-gui`](../../../crates/veilvoice-gui/README.md) &middot; 761 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/soundbar.rs)
 
 ## Contents
 
@@ -99,7 +99,7 @@ ignores it is animation that makes an application unusable for them.
 
 ## What this file contains
 
-796 lines defining **6 functions** (2 public), **0 types** and **5 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+761 lines defining **6 functions** (2 public), **0 types** and **5 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **What happens when it runs.** These are the ways in: public, and nothing else in this file calls them, so they are what an outside caller reaches first.
 
@@ -117,7 +117,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-gui/soundbar.svg" alt="what calls what in soundbar.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-gui/soundbar.svg" alt="what calls what in soundbar.rs" width="640">
 </p>
 
 <details>
@@ -180,6 +180,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/soundbar.rs`. On the website: [`website/reference/veilvoice-gui/soundbar.html`](../../../website/reference/veilvoice-gui/soundbar.html).
+Generated from `crates/veilvoice-gui/src/soundbar.rs`. On the website: [veilvoice-gui/soundbar](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/soundbar.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

@@ -77,7 +77,7 @@ binaries will not accept is a release that cannot be verified by the program
 it contains, and nothing else was watching for it.
 
 Pure standard library, like the rest of the tooling here. The archive names
-come from `tools/site/releases.py`, which reads them out of the build matrix
+come from `tools/release/changelog.py`, which reads them out of the build matrix
 in `release.yml`, rather than being listed again.
 """
 
@@ -92,13 +92,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-sys.path.insert(0, os.path.join(ROOT, "tools", "site"))
-import releases as site  # noqa: E402  (the path has to be set first)
+sys.path.insert(0, os.path.join(ROOT, "tools", "release"))
+import changelog as site  # noqa: E402  (the path has to be set first)
 
 CHANGELOG = os.path.join(ROOT, "CHANGELOG.md")
 
 #: The heading that begins a release's technical half, and the splitter that
-#: reads it. Both live in `tools/site/releases.py`, with every other piece of
+#: reads it. Both live in `tools/release/changelog.py`, with every other piece of
 #: `CHANGELOG.md` parsing, so the release page and this tool cannot come to
 #: different conclusions about where an entry's two halves divide.
 #:
@@ -203,7 +203,7 @@ def checking_section(fingerprint, signed):
         "bit-for-bit reproducibility recorded in the technical detail below.",
         "",
         "**1. Import the key**, which is attached here and also on the "
-        "[website](https://tilas01.github.io/veilvoice/#verify):", "",
+        "[website](https://tilas01.github.io/veilvoice-website/#verify):", "",
         "```bash",
         "gpg --import veilvoice-signing-key.asc",
         "```", "",
@@ -386,7 +386,7 @@ def notes_document(tag, version, new, has_technical, fingerprint, signed):
     # would. The alt text says what the picture is; every word on it is in the
     # list of changes further down.
     card = ("![A card for %s, carrying the version and the changes it led "
-            "with](https://github.com/%s/raw/%s/assets/changelog/v%s.png)"
+            "with](https://github.com/%s/raw/%s/shared-assets/changelog/v%s.png)"
             % (tag, site.docs.REPO, tag, version))
     out = [
         "## VeilVoice %s" % tag,

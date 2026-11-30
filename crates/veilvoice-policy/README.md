@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../assets/banners/veilvoice-policy.svg" alt="veilvoice-policy" width="62%">
+  <img src="../../shared-assets/banners/veilvoice-policy.svg" alt="veilvoice-policy" width="62%">
 </p>
 
 # veilvoice-policy
@@ -95,7 +95,7 @@ hand. A dependency that goes away loses its arrow the next time this
 file is written.
 
 <p align="center">
-  <img src="../../assets/diagrams/veilvoice-policy.svg" alt="how veilvoice-policy fits together" width="640">
+  <img src="../../shared-assets/diagrams/veilvoice-policy.svg" alt="how veilvoice-policy fits together" width="640">
 </p>
 
 <details>
@@ -168,7 +168,7 @@ counts blank lines and comments too. Both are produced by
 
 ## Reading it elsewhere
 
-- On the website: [`website/reference/veilvoice-policy.html`](../../website/reference/veilvoice-policy.html)
+- On the website: [the veilvoice-policy reference](https://tilas01.github.io/veilvoice-website/reference/veilvoice-policy.html)
 - The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)
 - The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)
 - Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)

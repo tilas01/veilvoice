@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/fuzz/fuzz_targets-container_header.svg" alt="container_header.rs" width="62%">
+  <img src="../../../shared-assets/banners/fuzz/fuzz_targets-container_header.svg" alt="container_header.rs" width="62%">
 </p>
 
 # `fuzz/fuzz_targets/container_header.rs`
@@ -31,6 +31,6 @@ This file defines no functions of its own.
 
 ---
 
-Generated from `fuzz/fuzz_targets/container_header.rs`. On the website: [`website/reference/fuzz/fuzz_targets-container_header.html`](../../../website/reference/fuzz/fuzz_targets-container_header.html).
+Generated from `fuzz/fuzz_targets/container_header.rs`. On the website: [fuzz/fuzz_targets-container_header](https://tilas01.github.io/veilvoice-website/reference/fuzz/fuzz_targets-container_header.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

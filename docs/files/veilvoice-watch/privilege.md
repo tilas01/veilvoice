@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-watch/privilege.svg" alt="privilege.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-watch/privilege.svg" alt="privilege.rs" width="62%">
 </p>
 
 # `crates/veilvoice-watch/src/privilege.rs`
@@ -113,7 +113,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-watch/privilege.svg" alt="what calls what in privilege.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-watch/privilege.svg" alt="what calls what in privilege.rs" width="640">
 </p>
 
 <details>
@@ -174,6 +174,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-watch/src/privilege.rs`. On the website: [`website/reference/veilvoice-watch/privilege.html`](../../../website/reference/veilvoice-watch/privilege.html).
+Generated from `crates/veilvoice-watch/src/privilege.rs`. On the website: [veilvoice-watch/privilege](https://tilas01.github.io/veilvoice-website/reference/veilvoice-watch/privilege.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

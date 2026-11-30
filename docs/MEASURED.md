@@ -31,10 +31,9 @@ it beside the workspace members for the same reason.
 
 | What | Measured |
 |---|---:|
-| Tests, measured by running them | 1999 |
+| Tests, measured by running them | 1997 |
 | Crates in the workspace | 13 |
-| Website suites | 22 |
-| Functional lines of Rust | 79244 |
+| Functional lines of Rust | 79194 |
 | Findings written up in the audit | 345 |
 | Highest finding number used | 345 |
 | Audit rounds, as the verdict states them | forty-one |

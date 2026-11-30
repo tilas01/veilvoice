@@ -51,7 +51,7 @@ gpg_secrets/
 # back in by its own name below, and each of those rules is exercised by the
 # file it names, so none of them can quietly stop working.
 *.asc
-!website/assets/veilvoice-signing-key.asc
+!shared-assets/veilvoice-signing-key.asc
 # A public key that is deliberately NOT this project's, used by
 # `check::carried`'s tests to prove a download carrying somebody else's key is
 # refused. Its private half was never kept and it signs nothing. Allowed back

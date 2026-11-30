@@ -6,12 +6,12 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-gui/theme.svg" alt="theme.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-gui/theme.svg" alt="theme.rs" width="62%">
 </p>
 
 # `crates/veilvoice-gui/src/theme.rs`
 
-[`veilvoice-gui`](../../../crates/veilvoice-gui/README.md) &middot; 813 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs)
+[`veilvoice-gui`](../../../crates/veilvoice-gui/README.md) &middot; 796 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/theme.rs)
 
 ## Contents
 
@@ -27,7 +27,7 @@ Colour schemes for the desktop app.
 # One palette, three front-ends
 
 Every theme here is the same set of twelve tokens the website defines in
-`website/css/themes.css`, with the same names and the same hex values, and
+`shared-assets/palette.css`, with the same names and the same hex values, and
 Tokyo Night additionally matches the escape codes the CLI emits. The three
 front-ends are meant to read as one program rather than as three tools that
 happen to share a name, and the way that is kept true is by copying the
@@ -61,7 +61,7 @@ next time.
 
 ## What this file contains
 
-813 lines defining **10 functions** (8 public), **1 type** and **4 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+796 lines defining **10 functions** (8 public), **1 type** and **4 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **The types it owns.**
 
@@ -88,7 +88,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file; **helper** -- private to this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-gui/theme.svg" alt="what calls what in theme.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-gui/theme.svg" alt="what calls what in theme.rs" width="640">
 </p>
 
 <details>
@@ -166,6 +166,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/theme.rs`. On the website: [`website/reference/veilvoice-gui/theme.html`](../../../website/reference/veilvoice-gui/theme.html).
+Generated from `crates/veilvoice-gui/src/theme.rs`. On the website: [veilvoice-gui/theme](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/theme.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

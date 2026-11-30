@@ -116,9 +116,9 @@ STARTING_POINTS = [
      "this crate exists rather than a function."),
     ("Change the website or the documentation",
      ["docs/WEBSITE.md", "tools/verify.py"],
-     "Nothing in `website/` or `docs/files/` is written by hand. The first "
-     "says which script owns which page; the second runs all of them in "
-     "dependency order and then checks the result."),
+     "Nothing in `docs/files/` is written by hand. The first says where the "
+     "website is built, which is tilas01/veilvoice-website; the second runs "
+     "every generator here in dependency order and then checks the result."),
     ("Work out why a build is red",
      ["tools/verify.py", ".github/workflows/ci.yml"],
      "`python tools/verify.py --quick` runs everything except the three "

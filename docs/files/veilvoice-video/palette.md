@@ -6,7 +6,7 @@
 -->
 
 <p align="center">
-  <img src="../../../assets/banners/veilvoice-video/palette.svg" alt="palette.rs" width="62%">
+  <img src="../../../shared-assets/banners/veilvoice-video/palette.svg" alt="palette.rs" width="62%">
 </p>
 
 # `crates/veilvoice-video/src/palette.rs`
@@ -28,7 +28,7 @@ Colours: the site's own tokens, and one per speaker.
 # One source of colour, cross-checked by a test
 
 The hexes below are Tokyo Night, and they are the same ones
-`website/css/themes.css` declares. They are written out here rather than
+`shared-assets/palette.css` declares. They are written out here rather than
 parsed at run time because a crate should not need the website to be on disk
 to draw a circle, and a test reads that stylesheet and fails if the two ever
 disagree, which is the same arrangement `veilvoice-gui` has had since the
@@ -86,7 +86,7 @@ of people allows, so that a glance at the picture tells you who is talking.
 
 **The types it owns.**
 
-- `struct Palette` (line 78) -- One complete colour scheme, matching one data-theme block in website/css/themes.css and one entry in veilvoice-gui's theme table.
+- `struct Palette` (line 78) -- One complete colour scheme, matching one data-theme block in shared-assets/palette.css and one entry in veilvoice-gui's theme table.
 
 **What happens when it runs.** These are the ways in: public, and nothing else in this file calls them, so they are what an outside caller reaches first.
 
@@ -110,7 +110,7 @@ will not appear.
 _Colour key: **entry** -- a way in: public, and nothing in this file calls it; **api** -- public, and also used inside this file._
 
 <p align="center">
-  <img src="../../../assets/diagrams/veilvoice-video/palette.svg" alt="what calls what in palette.rs" width="640">
+  <img src="../../../shared-assets/diagrams/veilvoice-video/palette.svg" alt="what calls what in palette.rs" width="640">
 </p>
 
 <details>
@@ -165,7 +165,7 @@ flowchart TD
 | `BORDER` <sub>pub const</sub> | [64](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L64) | Hairlines and dividers. |
 | `FG` <sub>pub const</sub> | [66](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L66) | Body text. |
 | `MUTED` <sub>pub const</sub> | [68](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L68) | Secondary text. |
-| `Palette` <sub>pub struct</sub> | [78](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L78) | One complete colour scheme, matching one data-theme block in website/css/themes.css and one entry in veilvoice-gui's theme table. |
+| `Palette` <sub>pub struct</sub> | [78](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L78) | One complete colour scheme, matching one data-theme block in shared-assets/palette.css and one entry in veilvoice-gui's theme table. |
 | `PALETTES` <sub>pub const</sub> | [115](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L115) | Every palette, in the order the pickers show them. |
 | `DEFAULT_ID` <sub>pub const</sub> | [272](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L272) | The palette a render uses unless one is named. |
 | `by_id` <sub>pub fn</sub> | [279](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs#L279) | The palette with this identifier. |
@@ -181,6 +181,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-video/src/palette.rs`. On the website: [`website/reference/veilvoice-video/palette.html`](../../../website/reference/veilvoice-video/palette.html).
+Generated from `crates/veilvoice-video/src/palette.rs`. On the website: [veilvoice-video/palette](https://tilas01.github.io/veilvoice-website/reference/veilvoice-video/palette.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.
