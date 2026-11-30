@@ -868,7 +868,7 @@ jobs:
       # as `.cargo/audit.toml`'s and `osv-scanner.toml`'s, and
       # `tools/audit/dependencies.py` fails if the three files stop agreeing.
       - name: Licences, sources and duplicate versions
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
+        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2
         with:
           command: check
 
