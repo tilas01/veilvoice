@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-video/src/palette.rs`
 
-[veilvoice-video](Crate-veilvoice-video) &middot; 747 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs)
+[veilvoice-video](Crate-veilvoice-video) &middot; 750 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/palette.rs)
 
 ## Contents
 
@@ -73,7 +73,7 @@ of people allows, so that a glance at the picture tells you who is talking.
 
 ## What this file contains
 
-747 lines defining **9 functions** (9 public), **1 type** and **8 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+750 lines defining **9 functions** (9 public), **1 type** and **8 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **The types it owns.**
 

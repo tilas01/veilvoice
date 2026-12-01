@@ -12,9 +12,9 @@
     99.12% { opacity: 1; stroke-dashoffset: 56.55; }
     100%% { opacity: 1; stroke-dashoffset: 0; }
   }
+  svg:hover .film-list, svg:hover .film-ring { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
-    .film-list, .film-ring { animation: none; }
-    .film-ring { opacity: 0; }
+    .film-list, .film-ring { animation-duration: 896.38s !important; animation-iteration-count: infinite !important; }
   }
 </style>
 <defs><clipPath id="film-view"><rect x="0" y="46.0" width="640" height="294.0"/></clipPath></defs>

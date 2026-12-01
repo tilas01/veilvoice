@@ -437,11 +437,17 @@ def film(colours, done):
     add("    %.2f%% { opacity: 1; stroke-dashoffset: %.2f; }" % (turn + 0.01, circumference))
     add("    100%% { opacity: 1; stroke-dashoffset: 0; }")
     add("  }")
-    # Somebody who asked their system for less movement gets the list at the
-    # top and no countdown, rather than a picture that never settles.
+    # Pointing at the film holds it still, so a line can be read at leisure.
+    add("  svg:hover .film-list, svg:hover .film-ring { animation-play-state: paused; }")
+    # Somebody who asked their system for less movement gets the same film at
+    # half the speed: calmer, not frozen. Frozen left the list stuck at its
+    # first lines with no way to see the rest, because the film has no
+    # scrollbar. The !important and the class selector are what outrank the
+    # website's own reduced-motion rule, which shortens every animation on the
+    # page to nothing.
     add("  @media (prefers-reduced-motion: reduce) {")
-    add("    .film-list, .film-ring { animation: none; }")
-    add("    .film-ring { opacity: 0; }")
+    add("    .film-list, .film-ring { animation-duration: %.2fs !important;"
+        " animation-iteration-count: infinite !important; }" % (total * 2))
     add("  }")
     add("</style>")
     add('<defs><clipPath id="film-view"><rect x="0" y="%.1f" width="%.0f" '
@@ -505,6 +511,18 @@ def wrap(text, columns):
     return out or [""]
 
 
+def still_moves_when_reduced(drawing):
+    """Whether the film keeps scrolling for a reader who asked for less motion.
+
+    Under reduced motion it used to stop dead at its first lines, and the film
+    has no scrollbar, so everything past them could not be seen at all.
+    """
+    at = drawing.find("@media (prefers-reduced-motion: reduce)")
+    block = drawing[at:drawing.find("}", drawing.find("}", at) + 1)] if at >= 0 else ""
+    return ("animation-iteration-count: infinite !important" in block
+            and "animation: none" not in block)
+
+
 def pictures(root):
     """The two drawings, at their places in the repository."""
     colours = docs.palette(root)
@@ -552,6 +570,9 @@ def main():
         with io.open(path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(drawing)
         print("  wrote %s" % rel)
+    film_drawing = files["shared-assets/roadmap-film.svg"]
+    if not still_moves_when_reduced(film_drawing):
+        stale.append("shared-assets/roadmap-film.svg stops moving under reduced motion")
     if stale:
         for rel in stale:
             print("  out of date: %s" % rel)

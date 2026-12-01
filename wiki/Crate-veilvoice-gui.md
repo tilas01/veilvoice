@@ -114,7 +114,7 @@ flowchart TD
     n_soundbar["soundbar.rs<br/>761 lines"]
     n_storage["storage.rs<br/>661 lines"]
     n_studio["studio.rs<br/>2845 lines"]
-    n_theme["theme.rs<br/>796 lines"]
+    n_theme["theme.rs<br/>798 lines"]
     n_tour["tour.rs<br/>1339 lines"]
     n_updates["updates.rs<br/>276 lines"]
     n_vault_store["vault_store.rs<br/>945 lines"]
@@ -349,7 +349,7 @@ flowchart TD
 | [`soundbar.rs`](File-veilvoice-gui-soundbar) | 761 | The animated mark: a row of bars that rise and fall. |
 | [`storage.rs`](File-veilvoice-gui-storage) | 661 | Where veiled recordings are written, and the encrypted volume that may hold them. |
 | [`studio.rs`](File-veilvoice-gui-studio) | 2845 | The Recording Studio and the Recording Browser. |
-| [`theme.rs`](File-veilvoice-gui-theme) | 796 | Colour schemes for the desktop app. |
+| [`theme.rs`](File-veilvoice-gui-theme) | 798 | Colour schemes for the desktop app. |
 | [`tour.rs`](File-veilvoice-gui-tour) | 1339 | The short walkthrough on a first run, and after an upgrade. |
 | [`updates.rs`](File-veilvoice-gui-updates) | 276 | The manual update check, as the window shows it. |
 | [`vault_store.rs`](File-veilvoice-gui-vault_store) | 945 | Where the desktop application keeps its own files, and what the app lock buys for them. |
@@ -357,7 +357,7 @@ flowchart TD
 | [`watchfeed.rs`](File-veilvoice-gui-watchfeed) | 412 | The device monitor, moved off the thread that paints. |
 | [`window.rs`](File-veilvoice-gui-window) | 249 | How big the window opens, and why it is not a constant. |
 
-**24,610 functional lines of Rust** in this crate. A functional line is a line
+**24,612 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,
 and a line with code and a trailing comment counts once. That is a different
 measure from the **Lines** column above, which is the length of each file and

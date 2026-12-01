@@ -127,7 +127,7 @@ flowchart TD
     n_soundbar["soundbar.rs<br/>761 lines"]
     n_storage["storage.rs<br/>661 lines"]
     n_studio["studio.rs<br/>2845 lines"]
-    n_theme["theme.rs<br/>796 lines"]
+    n_theme["theme.rs<br/>798 lines"]
     n_tour["tour.rs<br/>1339 lines"]
     n_updates["updates.rs<br/>276 lines"]
     n_vault_store["vault_store.rs<br/>945 lines"]
@@ -362,7 +362,7 @@ flowchart TD
 | [`soundbar.rs`](../../docs/files/veilvoice-gui/soundbar.md) | 761 | The animated mark: a row of bars that rise and fall. |
 | [`storage.rs`](../../docs/files/veilvoice-gui/storage.md) | 661 | Where veiled recordings are written, and the encrypted volume that may hold them. |
 | [`studio.rs`](../../docs/files/veilvoice-gui/studio.md) | 2845 | The Recording Studio and the Recording Browser. |
-| [`theme.rs`](../../docs/files/veilvoice-gui/theme.md) | 796 | Colour schemes for the desktop app. |
+| [`theme.rs`](../../docs/files/veilvoice-gui/theme.md) | 798 | Colour schemes for the desktop app. |
 | [`tour.rs`](../../docs/files/veilvoice-gui/tour.md) | 1339 | The short walkthrough on a first run, and after an upgrade. |
 | [`updates.rs`](../../docs/files/veilvoice-gui/updates.md) | 276 | The manual update check, as the window shows it. |
 | [`vault_store.rs`](../../docs/files/veilvoice-gui/vault_store.md) | 945 | Where the desktop application keeps its own files, and what the app lock buys for them. |
@@ -370,7 +370,7 @@ flowchart TD
 | [`watchfeed.rs`](../../docs/files/veilvoice-gui/watchfeed.md) | 412 | The device monitor, moved off the thread that paints. |
 | [`window.rs`](../../docs/files/veilvoice-gui/window.md) | 249 | How big the window opens, and why it is not a constant. |
 
-**24,610 functional lines of Rust** in this crate. A functional line is a line
+**24,612 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,
 and a line with code and a trailing comment counts once. That is a different
 measure from the **Lines** column above, which is the length of each file and

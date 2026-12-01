@@ -84,7 +84,7 @@ cargo build --release --locked -p veilvoice-gui
 %install
 install -Dpm 0755 target/release/veilvoice        %{buildroot}%{_bindir}/veilvoice
 install -Dpm 0755 target/release/veilvoice-gui    %{buildroot}%{_bindir}/veilvoice-gui
-install -Dpm 0644 assets/icon.png                 %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/veilvoice.png
+install -Dpm 0644 shared-assets/icon.png                 %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/veilvoice.png
 install -Dpm 0644 packaging/veilvoice.desktop     %{buildroot}%{_datadir}/applications/veilvoice.desktop
 
 # Manual pages, generated from each binary's own `--help`. Written out by hand
