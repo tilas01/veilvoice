@@ -158,29 +158,50 @@
     </Feature>
 
     <!--
+      These four components install a file but are keyed by a registry value
+      (see below), and WiX can only generate a component GUID from a file
+      key path, so each is given a fixed one. They differ between the
+      per-user and the per-machine package because the two install the
+      same files to different places, and a GUID names one component in
+      one place. Derived once from the component's name and the scope, so
+      they never change between releases.
+    -->
+<?if $(var.Scope) = "user" ?>
+    <?define CliGuid = "{5E6EAA87-148B-5E0B-9C4E-9BAE23F3A740}" ?>
+    <?define GuiGuid = "{1FF83B5B-3698-5993-8A70-03E6E864271F}" ?>
+    <?define LicenceGuid = "{4AF6D7B9-51D1-51FC-A895-2E29C9B43906}" ?>
+    <?define ReadmeGuid = "{49A85D53-8E07-5520-A6DD-523784EB8695}" ?>
+<?else?>
+    <?define CliGuid = "{48BC1DEA-E1B1-5415-8883-161CAE7966E7}" ?>
+    <?define GuiGuid = "{F3CBCF21-98E1-5400-8746-6F5D4A5AB36A}" ?>
+    <?define LicenceGuid = "{27AC2677-F42A-513E-86D0-C1A810CE08E9}" ?>
+    <?define ReadmeGuid = "{0D98E86D-AFAF-5FEC-903D-CDA437C4D432}" ?>
+<?endif?>
+
+    <!--
       Every component's key is a registry value rather than the file, because
       in the per-user package the files are under the user's profile and
       Windows Installer requires that (ICE38). Doing the same in both packages
       keeps them one source.
     -->
-    <Component Id="VeilVoiceCli" Directory="INSTALLFOLDER">
+    <Component Id="VeilVoiceCli" Directory="INSTALLFOLDER" Guid="$(var.CliGuid)">
       <File Id="veilvoice.exe" Source="$(var.BinDir)\veilvoice.exe" />
       <RegistryValue Root="$(var.RegistryRoot)" Key="Software\tilas01\VeilVoice"
                      Name="cli" Type="integer" Value="1" KeyPath="yes" />
     </Component>
-    <Component Id="VeilVoiceGui" Directory="INSTALLFOLDER">
+    <Component Id="VeilVoiceGui" Directory="INSTALLFOLDER" Guid="$(var.GuiGuid)">
       <File Id="veilvoice_gui.exe" Source="$(var.BinDir)\veilvoice-gui.exe" />
       <RegistryValue Root="$(var.RegistryRoot)" Key="Software\tilas01\VeilVoice"
                      Name="gui" Type="integer" Value="1" KeyPath="yes" />
     </Component>
 
     <ComponentGroup Id="Documents" Directory="INSTALLFOLDER">
-      <Component Id="LicenceText">
+      <Component Id="LicenceText" Guid="$(var.LicenceGuid)">
         <File Id="LICENSE" Source="$(var.BinDir)\LICENSE" />
         <RegistryValue Root="$(var.RegistryRoot)" Key="Software\tilas01\VeilVoice"
                        Name="licence" Type="integer" Value="1" KeyPath="yes" />
       </Component>
-      <Component Id="Readme">
+      <Component Id="Readme" Guid="$(var.ReadmeGuid)">
         <File Id="README.md" Source="$(var.BinDir)\README.md" />
         <RegistryValue Root="$(var.RegistryRoot)" Key="Software\tilas01\VeilVoice"
                        Name="readme" Type="integer" Value="1" KeyPath="yes" />

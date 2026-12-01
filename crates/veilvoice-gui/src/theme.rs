@@ -606,7 +606,8 @@ mod tests {
     #[test]
     fn the_website_has_no_theme_the_app_is_missing() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
@@ -640,7 +641,8 @@ mod tests {
     #[test]
     fn every_theme_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 

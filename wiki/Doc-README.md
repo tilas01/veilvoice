@@ -707,7 +707,7 @@ writes with no extra work.
   `#![forbid(unsafe_code)]`, including the page-locking path. The fuzzing
   harnesses in `fuzz/` are the one exception: `libfuzzer-sys` needs an unsafe
   entry point.
-- **79194 functional lines of Rust**, across the 13 crates of the workspace
+- **79199 functional lines of Rust**, across the 13 crates of the workspace
   and the fuzzing harnesses. A *functional line* is
   a line holding code: blank lines and lines holding only a comment are not
   counted, and a line with code and a trailing comment counts once. Each

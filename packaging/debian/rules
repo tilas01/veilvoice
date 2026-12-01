@@ -34,7 +34,7 @@ override_dh_auto_install:
 		debian/veilvoice/usr/bin/veilvoice
 	install -Dpm 0755 target/release/veilvoice-gui \
 		debian/veilvoice-gui/usr/bin/veilvoice-gui
-	install -Dpm 0644 assets/icon.png \
+	install -Dpm 0644 shared-assets/icon.png \
 		debian/veilvoice-gui/usr/share/icons/hicolor/256x256/apps/veilvoice.png
 	install -Dpm 0644 packaging/veilvoice.desktop \
 		debian/veilvoice-gui/usr/share/applications/veilvoice.desktop

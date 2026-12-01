@@ -64,7 +64,7 @@ package() {
   install -Dm0755 target/release/veilvoice     "$pkgdir/usr/bin/veilvoice"
   install -Dm0755 target/release/veilvoice-gui "$pkgdir/usr/bin/veilvoice-gui"
 
-  install -Dm0644 assets/icon.png \
+  install -Dm0644 shared-assets/icon.png \
     "$pkgdir/usr/share/icons/hicolor/256x256/apps/veilvoice.png"
   install -Dm0644 packaging/veilvoice.desktop \
     "$pkgdir/usr/share/applications/veilvoice.desktop"

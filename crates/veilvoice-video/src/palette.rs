@@ -422,7 +422,8 @@ mod tests {
     #[test]
     fn every_token_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
         let start = css.find(":root,").expect("the default block");
@@ -478,7 +479,8 @@ mod tests {
     #[test]
     fn every_palette_matches_the_website_stylesheet() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
@@ -534,7 +536,8 @@ mod tests {
     #[test]
     fn the_stylesheet_has_no_theme_this_crate_is_missing() {
         let css = std::fs::read_to_string(
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shared-assets/palette.css"),
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../shared-assets/palette.css"),
         )
         .expect("themes.css should be readable from the crate directory");
 
