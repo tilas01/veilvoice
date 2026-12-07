@@ -135,6 +135,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-cli/src/reset.rs`. On the website: [veilvoice-cli/reset](https://tilas01.github.io/veilvoice-website/reference/veilvoice-cli/reset.html).
+Generated from `crates/veilvoice-cli/src/reset.rs`. On the website: [veilvoice-cli/reset](https://veilvoice.dev/reference/veilvoice-cli/reset.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

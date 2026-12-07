@@ -68,6 +68,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/examples/seal_and_open.rs`. On the website: [veilvoice-crypto/examples-seal_and_open](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/examples-seal_and_open.html).
+Generated from `crates/veilvoice-crypto/examples/seal_and_open.rs`. On the website: [veilvoice-crypto/examples-seal_and_open](https://veilvoice.dev/reference/veilvoice-crypto/examples-seal_and_open.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

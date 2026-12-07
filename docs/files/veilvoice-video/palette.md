@@ -181,6 +181,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-video/src/palette.rs`. On the website: [veilvoice-video/palette](https://tilas01.github.io/veilvoice-website/reference/veilvoice-video/palette.html).
+Generated from `crates/veilvoice-video/src/palette.rs`. On the website: [veilvoice-video/palette](https://veilvoice.dev/reference/veilvoice-video/palette.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

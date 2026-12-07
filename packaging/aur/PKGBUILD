@@ -16,7 +16,7 @@ pkgver=0.1.23
 pkgrel=1
 pkgdesc="Irreversible voice de-identification, fully offline"
 arch=('x86_64' 'aarch64')
-url="https://tilas01.github.io/veilvoice-website/"
+url="https://veilvoice.dev/"
 license=('GPL-3.0-or-later')
 
 # Runtime: ALSA for live mode, and the usual desktop stack for the window.

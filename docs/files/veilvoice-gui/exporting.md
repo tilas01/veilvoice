@@ -227,6 +227,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/exporting.rs`. On the website: [veilvoice-gui/exporting](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/exporting.html).
+Generated from `crates/veilvoice-gui/src/exporting.rs`. On the website: [veilvoice-gui/exporting](https://veilvoice.dev/reference/veilvoice-gui/exporting.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

@@ -33,7 +33,7 @@ it beside the workspace members for the same reason.
 |---|---:|
 | Tests, measured by running them | 1997 |
 | Crates in the workspace | 13 |
-| Functional lines of Rust | 79199 |
+| Functional lines of Rust | 79197 |
 | Findings written up in the audit | 345 |
 | Highest finding number used | 345 |
 | Audit rounds, as the verdict states them | forty-one |

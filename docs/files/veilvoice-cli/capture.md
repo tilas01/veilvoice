@@ -162,6 +162,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-cli/src/capture.rs`. On the website: [veilvoice-cli/capture](https://tilas01.github.io/veilvoice-website/reference/veilvoice-cli/capture.html).
+Generated from `crates/veilvoice-cli/src/capture.rs`. On the website: [veilvoice-cli/capture](https://veilvoice.dev/reference/veilvoice-cli/capture.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

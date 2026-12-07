@@ -6,7 +6,7 @@
 
 The VeilVoice website lives in its own repository,
 [tilas01/veilvoice-website](https://github.com/tilas01/veilvoice-website), and is
-served at [tilas01.github.io/veilvoice-website](https://tilas01.github.io/veilvoice-website/).
+served at [veilvoice.dev](https://veilvoice.dev/).
 That repository holds both editions of the site (the full one and the edition
 that runs no JavaScript), the tools that build its pages from this repository,
 its test suites, a small server for reading it offline and the configuration
@@ -14,10 +14,11 @@ for hosting it yourself. Its own documentation explains how each page is made.
 
 What stays here:
 
-- **[`website/`](https://github.com/tilas01/veilvoice/blob/main/website)**, which holds only the redirect for the old address,
-  tilas01.github.io/veilvoice. Released programs, package metadata and other
-  people's links name that address, so every page there sends the reader to
-  the same page at the new one, keeping the query string and the `#` part.
+- **[`website/`](https://github.com/tilas01/veilvoice/blob/main/website)**, which holds only the redirect for the site's
+  first address, this repository's own GitHub Pages site. Released programs,
+  package metadata and other people's links name that address, so every page
+  there sends the reader to the same page on [veilvoice.dev](https://veilvoice.dev/),
+  keeping the query string and the `#` part.
 - **[`shared-assets/`](https://github.com/tilas01/veilvoice/blob/main/shared-assets)**: the signing key, its fingerprint and
   the colour palette. The program, the documentation and the website all use
   these, and there is one copy of each.

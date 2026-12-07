@@ -333,6 +333,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/src/hoard.rs`. On the website: [veilvoice-crypto/hoard](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/hoard.html).
+Generated from `crates/veilvoice-crypto/src/hoard.rs`. On the website: [veilvoice-crypto/hoard](https://veilvoice.dev/reference/veilvoice-crypto/hoard.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

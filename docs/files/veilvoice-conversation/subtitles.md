@@ -137,6 +137,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-conversation/src/subtitles.rs`. On the website: [veilvoice-conversation/subtitles](https://tilas01.github.io/veilvoice-website/reference/veilvoice-conversation/subtitles.html).
+Generated from `crates/veilvoice-conversation/src/subtitles.rs`. On the website: [veilvoice-conversation/subtitles](https://veilvoice.dev/reference/veilvoice-conversation/subtitles.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

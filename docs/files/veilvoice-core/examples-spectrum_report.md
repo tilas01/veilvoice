@@ -95,6 +95,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-core/examples/spectrum_report.rs`. On the website: [veilvoice-core/examples-spectrum_report](https://tilas01.github.io/veilvoice-website/reference/veilvoice-core/examples-spectrum_report.html).
+Generated from `crates/veilvoice-core/examples/spectrum_report.rs`. On the website: [veilvoice-core/examples-spectrum_report](https://veilvoice.dev/reference/veilvoice-core/examples-spectrum_report.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

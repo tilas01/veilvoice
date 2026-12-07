@@ -704,21 +704,19 @@ fn every_tab_has_a_picture_in_the_readme_and_on_the_website() {
     assert!(!keys.is_empty(), "no tab keys were found to check");
 
     // The website's gallery is checked the same way in tilas01/veilvoice-website.
-    for (what, path) in [("README.md", root.join("README.md"))] {
-        let text = std::fs::read_to_string(&path).expect("a readable page");
-        let missing: Vec<&str> = keys
-            .iter()
-            .map(String::as_str)
-            .filter(|key| !text.contains(&format!("gui-{key}.png")))
-            .collect();
-        assert!(
-            missing.is_empty(),
-            "{what} shows no picture of these tabs: {}. Every tab the window \
-             has needs one, or the section describes a different application \
-             from the one that ships.",
-            missing.join(", ")
-        );
-    }
+    let text = std::fs::read_to_string(root.join("README.md")).expect("a readable README");
+    let missing: Vec<&str> = keys
+        .iter()
+        .map(String::as_str)
+        .filter(|key| !text.contains(&format!("gui-{key}.png")))
+        .collect();
+    assert!(
+        missing.is_empty(),
+        "README.md shows no picture of these tabs: {}. Every tab the window \
+         has needs one, or the section describes a different application \
+         from the one that ships.",
+        missing.join(", ")
+    );
 }
 
 /// The README's count of the window's tabs is the number of tabs there are.

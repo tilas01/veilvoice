@@ -35,6 +35,6 @@ This file defines no functions of its own.
 
 ---
 
-Generated from `fuzz/fuzz_targets/guard_manifest.rs`. On the website: [fuzz/fuzz_targets-guard_manifest](https://tilas01.github.io/veilvoice-website/reference/fuzz/fuzz_targets-guard_manifest.html).
+Generated from `fuzz/fuzz_targets/guard_manifest.rs`. On the website: [fuzz/fuzz_targets-guard_manifest](https://veilvoice.dev/reference/fuzz/fuzz_targets-guard_manifest.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

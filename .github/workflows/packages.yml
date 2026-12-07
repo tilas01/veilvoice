@@ -311,8 +311,10 @@ jobs:
 
       - name: The AppImage tools, checked
         run: |
-          curl -sSfL -o appimagetool "$APPIMAGETOOL_URL"
-          curl -sSfL -o runtime "$RUNTIME_URL"
+          # Retried because GitHub's release storage occasionally answers with
+          # a transient error; the hashes below still decide what is accepted.
+          curl -sSfL --retry 4 --retry-all-errors -o appimagetool "$APPIMAGETOOL_URL"
+          curl -sSfL --retry 4 --retry-all-errors -o runtime "$RUNTIME_URL"
           bad=0
           for pair in "appimagetool $APPIMAGETOOL_SHA256" "runtime $RUNTIME_SHA256"; do
             set -- $pair
@@ -394,6 +396,9 @@ jobs:
           test -x /usr/bin/veilvoice-gui
           rpm -ql veilvoice veilvoice-gui
           dnf remove -y veilvoice veilvoice-gui
+          # The shell remembers where it last found a program, and would
+          # report the removed one from that memory; forget it first.
+          hash -r
           ! command -v veilvoice
 
       - name: Collect them

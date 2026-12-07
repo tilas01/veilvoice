@@ -49,7 +49,7 @@ rust-version = "1.94"
 license = "GPL-3.0-or-later"
 authors = ["tilas01"]
 repository = "https://github.com/tilas01/veilvoice"
-homepage = "https://github.com/tilas01/veilvoice"
+homepage = "https://veilvoice.dev/"
 # Deliberately no e-mail / personal identifiers anywhere in this tree.
 
 [workspace.dependencies]

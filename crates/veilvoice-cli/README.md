@@ -337,7 +337,7 @@ counts blank lines and comments too. Both are produced by
 
 ## Reading it elsewhere
 
-- On the website: [the veilvoice-cli reference](https://tilas01.github.io/veilvoice-website/reference/veilvoice-cli.html)
+- On the website: [the veilvoice-cli reference](https://veilvoice.dev/reference/veilvoice-cli.html)
 - The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)
 - The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)
 - Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)

@@ -118,6 +118,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-verify/tests/release_manifest.rs`. On the website: [veilvoice-verify/tests-release_manifest](https://tilas01.github.io/veilvoice-website/reference/veilvoice-verify/tests-release_manifest.html).
+Generated from `crates/veilvoice-verify/tests/release_manifest.rs`. On the website: [veilvoice-verify/tests-release_manifest](https://veilvoice.dev/reference/veilvoice-verify/tests-release_manifest.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

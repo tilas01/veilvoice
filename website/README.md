@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # website
 
-The VeilVoice website has moved to its own repository, [tilas01/veilvoice-website](https://github.com/tilas01/veilvoice-website), and is served at [tilas01.github.io/veilvoice-website](https://tilas01.github.io/veilvoice-website/). Its pages, styles, scripts and the tools that build them all live there.
+The VeilVoice website has moved to its own repository, [tilas01/veilvoice-website](https://github.com/tilas01/veilvoice-website), and is served at [veilvoice.dev](https://veilvoice.dev/). Its pages, styles, scripts and the tools that build them all live there.
 
-This folder holds the one thing that stays here: the redirect for the old address, tilas01.github.io/veilvoice. That address is written into released programs, package metadata and other people's links, so it has to keep working.
+This folder holds the one thing that stays here: the redirect for the site's first GitHub Pages address, which this repository still serves. That address is written into released programs, package metadata and other people's links, so it has to keep working, and every page there now opens the same page on [veilvoice.dev](https://veilvoice.dev/).
 
 | File | What it does |
 | --- | --- |

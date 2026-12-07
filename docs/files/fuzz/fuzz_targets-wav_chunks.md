@@ -33,6 +33,6 @@ This file defines no functions of its own.
 
 ---
 
-Generated from `fuzz/fuzz_targets/wav_chunks.rs`. On the website: [fuzz/fuzz_targets-wav_chunks](https://tilas01.github.io/veilvoice-website/reference/fuzz/fuzz_targets-wav_chunks.html).
+Generated from `fuzz/fuzz_targets/wav_chunks.rs`. On the website: [fuzz/fuzz_targets-wav_chunks](https://veilvoice.dev/reference/fuzz/fuzz_targets-wav_chunks.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

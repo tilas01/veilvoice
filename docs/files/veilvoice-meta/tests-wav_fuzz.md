@@ -159,6 +159,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-meta/tests/wav_fuzz.rs`. On the website: [veilvoice-meta/tests-wav_fuzz](https://tilas01.github.io/veilvoice-website/reference/veilvoice-meta/tests-wav_fuzz.html).
+Generated from `crates/veilvoice-meta/tests/wav_fuzz.rs`. On the website: [veilvoice-meta/tests-wav_fuzz](https://veilvoice.dev/reference/veilvoice-meta/tests-wav_fuzz.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

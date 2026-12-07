@@ -6,7 +6,7 @@
 // the move. These checks build it into a temporary folder and then load its
 // pages the way a browser would arrive at them: with a path, a query string
 // and a fragment. Each must end at the matching address under
-// tilas01.github.io/veilvoice-website with the query and fragment intact, and
+// veilvoice.dev with the query and fragment intact, and
 // a path the old site never had must end on the new home page.
 //
 // They also hold the parts a script cannot cover: readers without JavaScript
@@ -23,7 +23,7 @@ const vm = require("vm");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const NEW = "https://tilas01.github.io/veilvoice-website";
+const NEW = "https://veilvoice.dev";
 
 function build() {
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "veilvoice-redirect-")), "out");

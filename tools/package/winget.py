@@ -117,7 +117,7 @@ def manifests(version, sums_text):
         "PublisherUrl: https://github.com/tilas01\n"
         "PublisherSupportUrl: https://github.com/tilas01/veilvoice/issues\n"
         "PackageName: VeilVoice\n"
-        "PackageUrl: https://tilas01.github.io/veilvoice-website/\n"
+        "PackageUrl: https://veilvoice.dev/\n"
         "License: GPL-3.0-or-later\n"
         "LicenseUrl: https://github.com/tilas01/veilvoice/blob/main/LICENSE\n"
         "ShortDescription: Removes the biometric voiceprint from a recording and keeps the words, fully offline.\n"

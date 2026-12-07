@@ -17,7 +17,7 @@ CRATES=""
 inherit cargo git-r3
 
 DESCRIPTION="Irreversible voice de-identification, fully offline"
-HOMEPAGE="https://tilas01.github.io/veilvoice-website/"
+HOMEPAGE="https://veilvoice.dev/"
 EGIT_REPO_URI="https://github.com/tilas01/veilvoice.git"
 EGIT_BRANCH="main"
 

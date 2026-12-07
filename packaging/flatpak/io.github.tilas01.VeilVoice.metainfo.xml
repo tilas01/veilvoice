@@ -44,7 +44,7 @@
   </description>
 
   <launchable type="desktop-id">io.github.tilas01.VeilVoice.desktop</launchable>
-  <url type="homepage">https://tilas01.github.io/veilvoice-website/</url>
+  <url type="homepage">https://veilvoice.dev/</url>
   <url type="bugtracker">https://github.com/tilas01/veilvoice/issues</url>
   <url type="vcs-browser">https://github.com/tilas01/veilvoice</url>
 

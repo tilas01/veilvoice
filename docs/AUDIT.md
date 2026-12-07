@@ -201,7 +201,7 @@ against the code.
 
 **Where:** `unescape_mount` in `crates/veilvoice-setup/src/volumes.rs`.
 
-**What happened:** Reading `/proc/mounts`, it pushed each byte of the mount path as a `char`, which reads UTF-8 as Latin-1. A Cryptomator or VeraCrypt volume mounted at `/media/ryder/Clé` came out with its é as two Latin-1 characters, a path that does not exist, so the volume was not offered. Its escape handling also sliced the string by bytes, which panics if a backslash is ever followed by a character longer than one byte.
+**What happened:** Reading `/proc/mounts`, it pushed each byte of the mount path as a `char`, which reads UTF-8 as Latin-1. A Cryptomator or VeraCrypt volume mounted at `/media/user/Clé` came out with its é as two Latin-1 characters, a path that does not exist, so the volume was not offered. Its escape handling also sliced the string by bytes, which panics if a backslash is ever followed by a character longer than one byte.
 
 **Fix:** It works on bytes, accepts an escape only as exactly three octal digits, and decodes the result once at the end.
 
@@ -373,7 +373,7 @@ against the code.
 
 **Where:** `tools/docs/generate.py`, `tools/docs/wiki.py` and `tools/docs/sources.py`, which write `wiki/`; `tools/site/wiki_site.py`; `tools/site-tests/links.test.js`.
 
-**What happened:** Every crate page in `wiki/` opened with `[[Reference]]`, and the file pages, the reference index, the landing page and the sidebar linked to each other the same way. That syntax is a link only inside a GitHub wiki. The same pages are tracked in this repository, and anyone reading them there, on GitHub or in a Markdown editor, saw the brackets and the page name as plain text, which reads as something left behind by whatever wrote the page. Ryder found it.
+**What happened:** Every crate page in `wiki/` opened with `[[Reference]]`, and the file pages, the reference index, the landing page and the sidebar linked to each other the same way. That syntax is a link only inside a GitHub wiki. The same pages are tracked in this repository, and anyone reading them there, on GitHub or in a Markdown editor, saw the brackets and the page name as plain text, which reads as something left behind by whatever wrote the page. tilas01 found it.
 
 **Fix:** The generators write ordinary links, `[Reference](Reference)`, which the wiki resolves the same way and which read as links everywhere else. `wiki.py`'s dead-link check reads both forms, and `wiki_site.py` uses its pattern rather than keeping a copy.
 
@@ -421,7 +421,7 @@ against the code.
 
 ### Words items also fixed
 
-- The README's Licence section now carries the notice the GPL's "How to Apply These Terms" appendix asks for: copyright tilas01, version 3 or any later version, with a pointer to LICENSE and the SPDX identifier every source file carries. `LICENSE` has that appendix's example filled in for this repository, with its name, the year 2026 and tilas01, as Ryder asked. Its three placeholder lines are the only change, so the licence terms above them are still exactly the FSF's text.
+- The README's Licence section now carries the notice the GPL's "How to Apply These Terms" appendix asks for: copyright tilas01, version 3 or any later version, with a pointer to LICENSE and the SPDX identifier every source file carries. `LICENSE` has that appendix's example filled in for this repository, with its name, the year 2026 and tilas01, as tilas01 asked. Its three placeholder lines are the only change, so the licence terms above them are still exactly the FSF's text.
 
 - `tools/audit/network_claims.py` cited F-235 where it meant F-246, the commands page that said no command reaches the network.
 - `crates/veilvoice-watch/src/lib.rs` said "because" twice in one sentence.
@@ -443,7 +443,7 @@ against the code.
 - zizmor 1.31.1 on main d4316b90 reports nothing. The `workflow_run` triggers in `pages.yml` and `wiki.yml` and the kept checkout credentials in `rewrite.yml` and `signing.yml` carry ignore notes that give their reasons, and every Dependabot group has a seven-day cooldown (F-297).
 - CI now builds and tests the audio crate without default features (F-288).
 - The stale "CLI-only" FreeBSD comment in `release.yml` was corrected for v0.1.23.
-- The ten leftover Dependabot branches go through the branch clean-up script Ryder runs.
+- The ten leftover Dependabot branches go through the branch clean-up script tilas01 runs.
 
 ### Also in the patch
 
@@ -10737,10 +10737,10 @@ in the script, immediately above the word `ok`, with nothing to say those two
 lines are about different things. The check had in fact passed. Somebody
 reading that output has to know how the script is written to know that.
 
-Measured on a machine whose network refuses `tilas01.github.io` and allows
-`raw.githubusercontent.com`, which is an ordinary situation rather than a
-contrived one: a filtering proxy, a restricted network, or GitHub Pages being
-down for a few minutes.
+Measured on a machine whose network refuses the GitHub Pages host the website
+was then served from and allows `raw.githubusercontent.com`, which is an
+ordinary situation rather than a contrived one: a filtering proxy, a
+restricted network, or GitHub Pages being down for a few minutes.
 
 The first attempt's own output is now suppressed and replaced with a line in
 the script's voice saying which copy it is falling back to. The final failure

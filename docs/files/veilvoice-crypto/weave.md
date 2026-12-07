@@ -274,6 +274,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/src/weave.rs`. On the website: [veilvoice-crypto/weave](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/weave.html).
+Generated from `crates/veilvoice-crypto/src/weave.rs`. On the website: [veilvoice-crypto/weave](https://veilvoice.dev/reference/veilvoice-crypto/weave.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

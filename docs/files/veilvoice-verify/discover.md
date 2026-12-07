@@ -156,6 +156,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-verify/src/discover.rs`. On the website: [veilvoice-verify/discover](https://tilas01.github.io/veilvoice-website/reference/veilvoice-verify/discover.html).
+Generated from `crates/veilvoice-verify/src/discover.rs`. On the website: [veilvoice-verify/discover](https://veilvoice.dev/reference/veilvoice-verify/discover.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

@@ -577,6 +577,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`job_limits.py`](files/tools/audit/job_limits.py.svg): Every job in every workflow says how long it is allowed to take.
 - [`network_claims.py`](files/tools/audit/network_claims.py.svg): The manual names every command that reaches the network.
 - [`network_wording.py`](files/tools/audit/network_wording.py.svg): No sentence a reader sees may claim more about the network than is true.
+- [`old_address.py`](files/tools/audit/old_address.py.svg): Nothing in the repository points at the website's old GitHub Pages address.
 - [`platform_table.py`](files/tools/audit/platform_table.py.svg): The table of what runs where says what the release workflow actually builds.
 - [`powershell.py`](files/tools/audit/powershell.py.svg): No PowerShell function adds to a script's variable and keeps the result to itself.
 - [`publishing.py`](files/tools/audit/publishing.py.svg): The step that publishes a release says which commit it is publishing.

@@ -202,6 +202,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-policy/src/workspace.rs`. On the website: [veilvoice-policy/workspace](https://tilas01.github.io/veilvoice-website/reference/veilvoice-policy/workspace.html).
+Generated from `crates/veilvoice-policy/src/workspace.rs`. On the website: [veilvoice-policy/workspace](https://veilvoice.dev/reference/veilvoice-policy/workspace.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

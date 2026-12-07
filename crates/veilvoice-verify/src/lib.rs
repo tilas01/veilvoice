@@ -287,7 +287,7 @@ USAGE
 
   veilvoice verify key
       Print the signing key VeilVoice carries, and its fingerprint.
-      Compare it against README.md and https://tilas01.github.io/veilvoice-website/
+      Compare it against README.md and https://veilvoice.dev/
 
   veilvoice verify sums <SHA256SUMS> <SHA256SUMS.asc>
       Check the signature over a hash list.
@@ -541,7 +541,7 @@ fn command_key() -> ExitCode {
             }
             out!();
             out!("  Compare that fingerprint against the one published in README.md,");
-            out!("  on https://tilas01.github.io/veilvoice-website/ and in the release notes.");
+            out!("  on https://veilvoice.dev/ and in the release notes.");
             out!("  If they disagree, stop.");
             out!();
             ExitCode::SUCCESS

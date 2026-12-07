@@ -35,7 +35,7 @@ Read from `Cargo.toml` and each crate's own manifest, with the functional line c
 | `veilvoice-meta` | Strip or spoof identifying metadata: audio tags, and image EXIF/GPS. | 814 | [`crates/veilvoice-meta/README.md`](../crates/veilvoice-meta/README.md) |
 | `veilvoice-policy` | Settings that can only be tightened, sealed with the project's own post-quantum cryptography. | 1,689 | [`crates/veilvoice-policy/README.md`](../crates/veilvoice-policy/README.md) |
 | `veilvoice-setup` | Per-user installation and companion-software detection, shared by the command line and the desktop app. | 3,121 | [`crates/veilvoice-setup/README.md`](../crates/veilvoice-setup/README.md) |
-| `veilvoice-verify` | Verify a VeilVoice release without GnuPG installed | 10,015 | [`crates/veilvoice-verify/README.md`](../crates/veilvoice-verify/README.md) |
+| `veilvoice-verify` | Verify a VeilVoice release without GnuPG installed | 10,013 | [`crates/veilvoice-verify/README.md`](../crates/veilvoice-verify/README.md) |
 | `veilvoice-video` | A watchable version of a veiled conversation: a waveform, a circle per speaker, subtitles, and an honest account of what needs ffmpeg. | 6,157 | [`crates/veilvoice-video/README.md`](../crates/veilvoice-video/README.md) |
 | `veilvoice-watch` | Detect which applications are currently using the microphone and camera, with alerts on change. | 3,952 | [`crates/veilvoice-watch/README.md`](../crates/veilvoice-watch/README.md) |
 
@@ -135,6 +135,7 @@ Each of these is a script that fails a build and names the line. They are listed
 | [`tools/audit/job_limits.py`](../tools/audit/job_limits.py) | Every job in every workflow says how long it is allowed to take |
 | [`tools/audit/network_claims.py`](../tools/audit/network_claims.py) | The manual names every command that reaches the network |
 | [`tools/audit/network_wording.py`](../tools/audit/network_wording.py) | No sentence a reader sees may claim more about the network than is true |
+| [`tools/audit/old_address.py`](../tools/audit/old_address.py) | Nothing in the repository points at the website's old GitHub Pages address |
 | [`tools/audit/platform_table.py`](../tools/audit/platform_table.py) | The table of what runs where says what the release workflow actually builds |
 | [`tools/audit/powershell.py`](../tools/audit/powershell.py) | No PowerShell function adds to a script's variable and keeps the result to itself |
 | [`tools/audit/publishing.py`](../tools/audit/publishing.py) | The step that publishes a release says which commit it is publishing |
@@ -210,6 +211,8 @@ And what it then checks:
 - **every action a workflow runs is pinned to a commit**: `python tools/audit/actions.py`
 - **every workflow job says how long it may take**: `python tools/audit/job_limits.py`
 - **that guard catches a job with no limit**: `python tools/audit/job_limits.py --self-test`
+- **no file names the old GitHub Pages address**: `python tools/audit/old_address.py`
+- **that guard catches every form of the old address**: `python tools/audit/old_address.py --self-test`
 - **no workflow grants a write to every job**: `python tools/audit/top_permissions.py`
 - **that guard catches a write at the top level**: `python tools/audit/top_permissions.py --self-test`
 - **a checkout that never pushes does not keep the token**: `python tools/audit/checkout_tokens.py`

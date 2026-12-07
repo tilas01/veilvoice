@@ -5,8 +5,8 @@
     python website/redirect.py OUT     # write the redirecting site into OUT
     python website/redirect.py --check # confirm the list and the kept files are here
 
-The website moved from tilas01.github.io/veilvoice to
-tilas01.github.io/veilvoice-website. The old address is in shipped binaries,
+The website moved from tilas01.github.io/veilvoice to its own repository and
+then to veilvoice.dev. The old address is in shipped binaries,
 package metadata, bookmarks and other people's links, so it keeps answering:
 
 - Every page the old site had gets a page of its own at the same path, which
@@ -42,7 +42,7 @@ ROOT = os.path.dirname(HERE)
 # The files the old site served, listed once when the site moved out.
 OLD_PATHS = os.path.join(HERE, "old-paths.txt")
 
-NEW = "https://tilas01.github.io/veilvoice-website"
+NEW = "https://veilvoice.dev"
 
 # Served byte for byte at the old address, for curl and wget.
 # Served byte for byte at their old addresses, from where they live now.

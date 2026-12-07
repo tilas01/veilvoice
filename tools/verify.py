@@ -203,6 +203,7 @@ def ordering_faults():
 
 CHECKS = [
     ("the old website address redirects", ["node", "website/redirect.test.js"]),
+    ("the package definitions agree with the workspace", ["node", "tools/audit/packaging.test.js"]),
     ("the How it works picture and its Mermaid chart are current",
      [sys.executable, "tools/docs/how_it_works.py", "--check"]),
     ("the roadmap pictures match ROADMAP.md",
@@ -316,6 +317,13 @@ CHECKS = [
      [sys.executable, "tools/audit/job_limits.py", "--self-test"]),
     # A write granted at the top of a workflow goes to every job in it,
     # including one added later by somebody who never read the block.
+    # The website is https://veilvoice.dev/. Every file, in every folder, names
+    # that and never the GitHub Pages address it moved from, which only
+    # redirects. The same check runs in all three repositories.
+    ("no file names the old GitHub Pages address",
+     [sys.executable, "tools/audit/old_address.py"]),
+    ("that guard catches every form of the old address",
+     [sys.executable, "tools/audit/old_address.py", "--self-test"]),
     ("no workflow grants a write to every job",
      [sys.executable, "tools/audit/top_permissions.py"]),
     ("that guard catches a write at the top level",

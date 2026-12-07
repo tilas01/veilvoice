@@ -2337,7 +2337,7 @@ def markdown_crate(colours, model, links):
 
     out.append("## Reading it elsewhere\n")
     out.append(
-        "- On the website: [the %s reference](https://tilas01.github.io/veilvoice-website/reference/%s.html)\n"
+        "- On the website: [the %s reference](https://veilvoice.dev/reference/%s.html)\n"
         "- The audit this code is held to: [`docs/AUDIT.md`](../../docs/AUDIT.md)\n"
         "- The claims and their limits: [`docs/WHITEPAPER.md`](../../docs/WHITEPAPER.md)\n"
         "- Using the crates from your own project: [`docs/USING_THE_CRATES.md`](../../docs/USING_THE_CRATES.md)\n"
@@ -2423,7 +2423,7 @@ def markdown_file(colours, model, entry, links):
 
     out.append("---\n")
     out.append("Generated from `%s`. On the website: "
-               "[%s/%s](https://tilas01.github.io/veilvoice-website/reference/%s/%s.html).\n"
+               "[%s/%s](https://veilvoice.dev/reference/%s/%s.html).\n"
                % (entry["rel"], crate, entry["stem"], crate, entry["stem"]))
     out.append("Signing key fingerprint `%s`.\n" % FINGERPRINT_PLACEHOLDER)
     return tidy("\n".join(out))

@@ -205,6 +205,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/prefs.rs`. On the website: [veilvoice-gui/prefs](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/prefs.html).
+Generated from `crates/veilvoice-gui/src/prefs.rs`. On the website: [veilvoice-gui/prefs](https://veilvoice.dev/reference/veilvoice-gui/prefs.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

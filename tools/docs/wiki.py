@@ -321,7 +321,7 @@ def home():
                "file in it.")
     out.append("")
     out.append("The same pages are on "
-               "[the website](https://tilas01.github.io/veilvoice-website/wiki.html), "
+               "[the website](https://veilvoice.dev/wiki.html), "
                "which additionally shows the syntax-highlighted source beside "
                "each one.")
     out.append("")

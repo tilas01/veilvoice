@@ -168,6 +168,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/tests/parser_fuzz.rs`. On the website: [veilvoice-crypto/tests-parser_fuzz](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/tests-parser_fuzz.html).
+Generated from `crates/veilvoice-crypto/tests/parser_fuzz.rs`. On the website: [veilvoice-crypto/tests-parser_fuzz](https://veilvoice.dev/reference/veilvoice-crypto/tests-parser_fuzz.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

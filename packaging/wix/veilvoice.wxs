@@ -98,7 +98,7 @@
 
     <Icon Id="VeilVoiceIcon" SourceFile="assets/icon.ico" />
     <Property Id="ARPPRODUCTICON" Value="VeilVoiceIcon" />
-    <Property Id="ARPURLINFOABOUT" Value="https://tilas01.github.io/veilvoice-website/" />
+    <Property Id="ARPURLINFOABOUT" Value="https://veilvoice.dev/" />
     <Property Id="ARPHELPLINK" Value="https://github.com/tilas01/veilvoice" />
 
     <StandardDirectory Id="$(var.RootDirectory)">
@@ -236,7 +236,7 @@
                   Icon="VeilVoiceIcon" />
         <util:InternetShortcut Id="SiteShortcut" Directory="AppShortcutFolder"
                                Name="VeilVoice documentation"
-                               Target="https://tilas01.github.io/veilvoice-website/" />
+                               Target="https://veilvoice.dev/" />
         <RemoveFolder Id="RemoveAppShortcutFolder" Directory="AppShortcutFolder" On="uninstall" />
         <RegistryValue Root="$(var.RegistryRoot)" Key="Software\tilas01\VeilVoice"
                        Name="shortcut" Type="integer" Value="1" KeyPath="yes" />

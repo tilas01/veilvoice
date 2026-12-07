@@ -179,6 +179,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-conversation/src/edit.rs`. On the website: [veilvoice-conversation/edit](https://tilas01.github.io/veilvoice-website/reference/veilvoice-conversation/edit.html).
+Generated from `crates/veilvoice-conversation/src/edit.rs`. On the website: [veilvoice-conversation/edit](https://veilvoice.dev/reference/veilvoice-conversation/edit.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

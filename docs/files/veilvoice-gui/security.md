@@ -301,6 +301,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-gui/src/security.rs`. On the website: [veilvoice-gui/security](https://tilas01.github.io/veilvoice-website/reference/veilvoice-gui/security.html).
+Generated from `crates/veilvoice-gui/src/security.rs`. On the website: [veilvoice-gui/security](https://veilvoice.dev/reference/veilvoice-gui/security.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

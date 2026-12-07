@@ -63,7 +63,7 @@ release page lists every archive of every release; and the desktop application
 opens at a size you can read.
 
 **Every item on this page is linkable on its own.** The
-[roadmap page](https://tilas01.github.io/veilvoice-website/roadmap.html) gives each one
+[roadmap page](https://veilvoice.dev/roadmap.html) gives each one
 an anchor: item 98 is at `roadmap.html#m98`, and each heading below has one
 too, so a single roadmap item can be sent to somebody without sending the whole
 list.

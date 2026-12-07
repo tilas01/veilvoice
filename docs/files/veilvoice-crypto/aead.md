@@ -119,6 +119,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/src/aead.rs`. On the website: [veilvoice-crypto/aead](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/aead.html).
+Generated from `crates/veilvoice-crypto/src/aead.rs`. On the website: [veilvoice-crypto/aead](https://veilvoice.dev/reference/veilvoice-crypto/aead.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

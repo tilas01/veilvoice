@@ -360,6 +360,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-crypto/src/lock.rs`. On the website: [veilvoice-crypto/lock](https://tilas01.github.io/veilvoice-website/reference/veilvoice-crypto/lock.html).
+Generated from `crates/veilvoice-crypto/src/lock.rs`. On the website: [veilvoice-crypto/lock](https://veilvoice.dev/reference/veilvoice-crypto/lock.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

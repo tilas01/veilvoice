@@ -162,6 +162,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-audio/src/room.rs`. On the website: [veilvoice-audio/room](https://tilas01.github.io/veilvoice-website/reference/veilvoice-audio/room.html).
+Generated from `crates/veilvoice-audio/src/room.rs`. On the website: [veilvoice-audio/room](https://veilvoice.dev/reference/veilvoice-audio/room.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

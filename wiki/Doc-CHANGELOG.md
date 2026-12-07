@@ -6384,7 +6384,7 @@ behalf of a tool whose argument is that you should not have to trust anybody.
 
 ### Search the whole project
 
-A new [search page](https://tilas01.github.io/veilvoice/search.html) indexes
+A new [search page](https://veilvoice.dev/search.html) indexes
 every tracked file -- the Rust and its doc comments, the documentation, the
 website, the tests, the build and the licences -- with sorting and filtering.
 Results link to the exact line on GitHub or the exact section on the site.

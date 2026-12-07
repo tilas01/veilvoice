@@ -263,6 +263,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-core/src/voices.rs`. On the website: [veilvoice-core/voices](https://tilas01.github.io/veilvoice-website/reference/veilvoice-core/voices.html).
+Generated from `crates/veilvoice-core/src/voices.rs`. On the website: [veilvoice-core/voices](https://veilvoice.dev/reference/veilvoice-core/voices.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

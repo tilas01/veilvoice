@@ -50,5 +50,5 @@ This wiki is generated from the repository. Every page here has a source file th
 
 **[The reference](Reference)** is a page for each of the thirteen crates and each source file in them, generated from the doc comments in the code. Each crate page carries its banner, a flowchart of what calls what, and a table of every file in it.
 
-The same pages are on [the website](https://tilas01.github.io/veilvoice-website/wiki.html), which additionally shows the syntax-highlighted source beside each one.
+The same pages are on [the website](https://veilvoice.dev/wiki.html), which additionally shows the syntax-highlighted source beside each one.
 

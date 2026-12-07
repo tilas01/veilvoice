@@ -177,6 +177,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-audio/src/live.rs`. On the website: [veilvoice-audio/live](https://tilas01.github.io/veilvoice-website/reference/veilvoice-audio/live.html).
+Generated from `crates/veilvoice-audio/src/live.rs`. On the website: [veilvoice-audio/live](https://veilvoice.dev/reference/veilvoice-audio/live.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

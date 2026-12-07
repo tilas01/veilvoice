@@ -170,6 +170,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-verify/tests/inside_the_archive.rs`. On the website: [veilvoice-verify/tests-inside_the_archive](https://tilas01.github.io/veilvoice-website/reference/veilvoice-verify/tests-inside_the_archive.html).
+Generated from `crates/veilvoice-verify/tests/inside_the_archive.rs`. On the website: [veilvoice-verify/tests-inside_the_archive](https://veilvoice.dev/reference/veilvoice-verify/tests-inside_the_archive.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

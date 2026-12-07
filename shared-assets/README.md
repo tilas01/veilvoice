@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # shared-assets
 
-Everything that more than one part of VeilVoice shows or depends on, kept once, here, so no copy can drift from another. The README, the documentation and the wiki link to these files directly, so they display in a clone with no network. The [website](https://tilas01.github.io/veilvoice-website/) copies them when it is built from this repository.
+Everything that more than one part of VeilVoice shows or depends on, kept once, here, so no copy can drift from another. The README, the documentation and the wiki link to these files directly, so they display in a clone with no network. The [website](https://veilvoice.dev/) copies them when it is built from this repository.
 
 Every picture here is generated. Change the generator, not the picture: the checks fail if a picture no longer matches the code that draws it.
 

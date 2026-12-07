@@ -2,12 +2,13 @@
 #
 # Keep the old website address answering.
 #
-# The website moved to tilas01/veilvoice-website and is served from there. This
-# address, tilas01.github.io/veilvoice-website, is written into shipped binaries,
-# package metadata and other people's links, so it keeps serving one thing: a
-# page at every old path that sends the reader to the same page at the new
-# address, with the query string and #fragment kept. website/redirect.py
-# writes those pages, and its docstring explains what each one does.
+# The website moved to tilas01/veilvoice-website and is served from there, at
+# veilvoice.dev. This repository's own GitHub Pages address, where the site
+# was first served, is written into shipped binaries, package metadata and
+# other people's links, so it keeps serving one thing: a page at every old path
+# that sends the reader to the same page on veilvoice.dev, with the query
+# string and #fragment kept. website/redirect.py writes those pages, and its
+# docstring explains what each one does.
 #
 # The pages are the same for every release, so this no longer waits for one.
 # It runs when the redirect itself changes, or by hand.

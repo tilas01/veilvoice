@@ -55,13 +55,13 @@ $ErrorActionPreference = "Stop"
 # ---------------------------------------------------------------------------
 # The trust anchor. Hardcoded on purpose: if it were fetched, it would not be
 # an anchor. Compare it against the fingerprint published in README.md, on
-# https://tilas01.github.io/veilvoice-website/ and in every release's notes.
+# https://veilvoice.dev/ and in every release's notes.
 # ---------------------------------------------------------------------------
 $FINGERPRINT = "8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A"
 
 $REPO    = "tilas01/veilvoice"
-$KEY_URL = "https://tilas01.github.io/veilvoice-website/assets/veilvoice-signing-key.asc"
-$KEY_URL_FALLBACK = "https://raw.githubusercontent.com/$REPO/main/website/assets/veilvoice-signing-key.asc"
+$KEY_URL = "https://veilvoice.dev/assets/veilvoice-signing-key.asc"
+$KEY_URL_FALLBACK = "https://raw.githubusercontent.com/$REPO/main/shared-assets/veilvoice-signing-key.asc"
 $LABEL = "windows-x86_64"
 
 function Write-Step { param($m) Write-Host "==> $m" -ForegroundColor DarkGray }

@@ -119,6 +119,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-core/src/stft.rs`. On the website: [veilvoice-core/stft](https://tilas01.github.io/veilvoice-website/reference/veilvoice-core/stft.html).
+Generated from `crates/veilvoice-core/src/stft.rs`. On the website: [veilvoice-core/stft](https://veilvoice.dev/reference/veilvoice-core/stft.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

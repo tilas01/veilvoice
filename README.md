@@ -9,18 +9,18 @@
 
 **Irreversible voice de-identification, fully offline.**
 
-### → [tilas01.github.io/veilvoice-website](https://tilas01.github.io/veilvoice-website/)
+### → [veilvoice.dev](https://veilvoice.dev/)
 
 Website, wiki, and an in-browser hash verifier that never uploads your file.
-There is a [JavaScript-free edition](https://tilas01.github.io/veilvoice-website/nojs/)
+There is a [JavaScript-free edition](https://veilvoice.dev/nojs/)
 for readers who would rather not run scripts.
 
 The website has its own repository,
 [tilas01/veilvoice-website](https://github.com/tilas01/veilvoice-website): its
 pages, the tools that build them from this repository, a small server for
-reading it offline and the configuration for hosting it yourself. The old
-address, tilas01.github.io/veilvoice, still works and sends every page to the
-same page at the new one. The files both repositories need, such as the
+reading it offline and the configuration for hosting it yourself. Links to the
+site's old GitHub Pages addresses still work and open the same page on
+[veilvoice.dev](https://veilvoice.dev/). The files both repositories need, such as the
 signing key and the colour palette, live once in [`shared-assets/`](shared-assets).
 
 Releases also carry a **self-signed code certificate** as a second, optional
@@ -704,7 +704,7 @@ writes with no extra work.
   `#![forbid(unsafe_code)]`, including the page-locking path. The fuzzing
   harnesses in `fuzz/` are the one exception: `libfuzzer-sys` needs an unsafe
   entry point.
-- **79199 functional lines of Rust**, across the 13 crates of the workspace
+- **79197 functional lines of Rust**, across the 13 crates of the workspace
   and the fuzzing harnesses. A *functional line* is
   a line holding code: blank lines and lines holding only a comment are not
   counted, and a line with code and a trailing comment counts once. Each
@@ -800,7 +800,7 @@ counts as a vulnerability here, what is a documented limitation rather than
 one, and why there is no PGP address to send it to.
 
 Using it: [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md), or
-[the wiki](https://tilas01.github.io/veilvoice-website/wiki.html).
+[the wiki](https://veilvoice.dev/wiki.html).
 Roadmap and open work: [`ROADMAP.md`](ROADMAP.md).
 
 ## Credits
@@ -817,7 +817,7 @@ before it is committed, and the audit rounds in [`docs/AUDIT.md`](docs/AUDIT.md)
 are the record of that review finding its own mistakes.
 
 The credit is stated here and in the "Who wrote it" answer on the
-[questions page](https://tilas01.github.io/veilvoice-website/faq.html). It is not
+[questions page](https://veilvoice.dev/faq.html). It is not
 scattered through the commit log, where an acknowledgement turns into a badge.
 
 ## Licence

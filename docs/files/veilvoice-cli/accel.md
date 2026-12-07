@@ -80,6 +80,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-cli/src/accel.rs`. On the website: [veilvoice-cli/accel](https://tilas01.github.io/veilvoice-website/reference/veilvoice-cli/accel.html).
+Generated from `crates/veilvoice-cli/src/accel.rs`. On the website: [veilvoice-cli/accel](https://veilvoice.dev/reference/veilvoice-cli/accel.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

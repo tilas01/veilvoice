@@ -733,6 +733,8 @@ jobs:
       # What stays here is the redirect for the old address.
       - name: Every old address lands on the same page at the new one
         run: node website/redirect.test.js
+      - name: The package definitions agree with the workspace
+        run: node tools/audit/packaging.test.js
 
   # The container header, the app-lock file and the RIFF chunk walker all parse
   # input an attacker chooses. The per-commit `cargo test` runs a short campaign

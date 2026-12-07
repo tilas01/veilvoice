@@ -375,7 +375,7 @@ fn recognise(source: &str, target: &str) -> Option<Tool> {
 ///
 /// **F-324.** Worked on bytes and decoded once at the end. It used to push each
 /// byte as a `char`, which reads UTF-8 as Latin-1: a volume mounted at
-/// `/media/ryder/Clé` came out with its é as two Latin-1 characters, a path
+/// `/media/user/Clé` came out with its é as two Latin-1 characters, a path
 /// that does not exist, so the volume was never found.
 fn unescape_mount(raw: &str) -> String {
     let bytes = raw.as_bytes();
@@ -507,12 +507,12 @@ tmpfs /run/user/1000 tmpfs rw,nosuid 0 0
         assert_eq!(unescape_mount("/media/plain"), "/media/plain");
         // F-324: a name that is not ASCII comes through as itself.
         assert_eq!(
-            unescape_mount("/media/ryder/Cl\u{e9}"),
-            "/media/ryder/Cl\u{e9}"
+            unescape_mount("/media/user/Cl\u{e9}"),
+            "/media/user/Cl\u{e9}"
         );
         assert_eq!(
-            unescape_mount("/media/ryder/Cl\u{e9}\\040s"),
-            "/media/ryder/Cl\u{e9} s"
+            unescape_mount("/media/user/Cl\u{e9}\\040s"),
+            "/media/user/Cl\u{e9} s"
         );
         // Not three octal digits, so not an escape: kept as written.
         assert_eq!(unescape_mount("/media/a\\9z"), "/media/a\\9z");

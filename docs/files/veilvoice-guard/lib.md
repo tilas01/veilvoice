@@ -150,6 +150,6 @@ flowchart TD
 
 ---
 
-Generated from `crates/veilvoice-guard/src/lib.rs`. On the website: [veilvoice-guard/lib](https://tilas01.github.io/veilvoice-website/reference/veilvoice-guard/lib.html).
+Generated from `crates/veilvoice-guard/src/lib.rs`. On the website: [veilvoice-guard/lib](https://veilvoice.dev/reference/veilvoice-guard/lib.html).
 
 Signing key fingerprint `8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A`.

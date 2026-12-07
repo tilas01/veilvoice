@@ -11,7 +11,7 @@ argument for *why* any of this works, that is
 checked, that is [`AUDIT.md`](Doc-AUDIT).
 
 There is a web version of this material at
-[tilas01.github.io/veilvoice-website/wiki.html](https://tilas01.github.io/veilvoice-website/wiki.html).
+[veilvoice.dev/wiki.html](https://veilvoice.dev/wiki.html).
 
 ---
 

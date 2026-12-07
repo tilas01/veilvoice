@@ -203,7 +203,7 @@ def checking_section(fingerprint, signed):
         "bit-for-bit reproducibility recorded in the technical detail below.",
         "",
         "**1. Import the key**, which is attached here and also on the "
-        "[website](https://tilas01.github.io/veilvoice-website/#verify):", "",
+        "[website](https://veilvoice.dev/#verify):", "",
         "```bash",
         "gpg --import veilvoice-signing-key.asc",
         "```", "",
