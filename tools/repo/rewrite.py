@@ -38,8 +38,12 @@ read by any build, so a build of any rewritten commit is identical to a build
 of the original: the release builds take `SOURCE_DATE_EPOCH` from the committer
 date, and that is kept too.
 
-No tag is touched. Every published release tag points at a commit outside the
-history of the branch, so a rewrite of it moves no release.
+No tag is touched. Since `dev` was merged into `main`, the release tags point
+at commits in the history of `main`, so after a rewrite each tag still names
+the commit its release was built from: the release, its notes, its checksums
+and its provenance stay exactly as published, and those original commits stay
+reachable through their tags, though `main` no longer passes through them.
+Moving a tag would change a published release, which is a separate decision.
 
 # The range
 
