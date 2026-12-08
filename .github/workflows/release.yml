@@ -930,7 +930,7 @@ jobs:
           printf '#!/bin/sh\nexec gpg --batch --pinentry-mode loopback --passphrase-file "%s" "$@"\n' "$pp" > "$wrapper"
           chmod +x "$wrapper"
           key="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
-          git -c user.name=tilas01 -c user.email=tilas01@users.noreply.github.com \
+          git -c user.name=tilas01 -c user.email=maintainer@veilvoice.dev \
               -c gpg.program="$wrapper" -c user.signingkey="$key" \
               tag -s "$tag" -m "VeilVoice $tag" "$GITHUB_SHA"
           shred -u "$pp" 2>/dev/null || rm -f "$pp"

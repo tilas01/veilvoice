@@ -247,7 +247,7 @@ def add_history(root: pathlib.Path, version: str) -> list[str]:
             "\n"
             "  * See CHANGELOG.md in the source for what changed in this release.\n"
             "\n"
-            f" -- tilas01 <tilas01@users.noreply.github.com>  {stamp}\n"
+            f" -- tilas01 <maintainer@veilvoice.dev>  {stamp}\n"
             "\n"
         )
         path.write_text(entry + text, encoding="utf-8")
@@ -259,7 +259,7 @@ def add_history(root: pathlib.Path, version: str) -> list[str]:
     if marker in text and f"- {version}-1\n" not in text:
         stamp = today.strftime("%a %b %d %Y")
         entry = (
-            f"* {stamp} tilas01 <tilas01@users.noreply.github.com> - {version}-1\n"
+            f"* {stamp} tilas01 <maintainer@veilvoice.dev> - {version}-1\n"
             "- See CHANGELOG.md in the source for what changed in this release.\n"
             "\n"
         )

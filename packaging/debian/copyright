@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: veilvoice
-Upstream-Contact: tilas01 <tilas01@users.noreply.github.com>
+Upstream-Contact: tilas01 <maintainer@veilvoice.dev>
 Source: https://github.com/tilas01/veilvoice
 
 Files: *

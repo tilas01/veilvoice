@@ -93,7 +93,7 @@ flowchart TD
     n_extracted["extracted.rs<br/>316 lines"]
     n_fetch["fetch.rs<br/>447 lines"]
     n_report["report.rs<br/>385 lines"]
-    n_tests["tests.rs<br/>1904 lines"]
+    n_tests["tests.rs<br/>1903 lines"]
     n_update["update.rs<br/>1651 lines"]
     n_builder --> n_deps
     n_builder --> n_extracted
@@ -130,7 +130,7 @@ flowchart TD
 | [`fetch.rs`](File-veilvoice-verify-fetch) | 447 | Download a release, without putting an HTTP client in the dependency graph. |
 | [`lib.rs`](File-veilvoice-verify-lib) | 2640 | The portable verifier: check a VeilVoice release without GnuPG installed. |
 | [`report.rs`](File-veilvoice-verify-report) | 385 | How much this program says, and what it returns when it says nothing. |
-| [`tests.rs`](File-veilvoice-verify-tests) | 1904 | The verifier's own tests. |
+| [`tests.rs`](File-veilvoice-verify-tests) | 1903 | The verifier's own tests. |
 | [`update.rs`](File-veilvoice-verify-update) | 1651 | The update that does the update. |
 | [`inside_the_archive.rs`](File-veilvoice-verify-tests-inside_the_archive) | 498 | Roadmap item 164. |
 | [`release_manifest.rs`](File-veilvoice-verify-tests-release_manifest) | 208 | Roadmap item 97. |

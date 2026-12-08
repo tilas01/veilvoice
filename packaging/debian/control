@@ -1,7 +1,7 @@
 Source: veilvoice
 Section: sound
 Priority: optional
-Maintainer: tilas01 <tilas01@users.noreply.github.com>
+Maintainer: tilas01 <maintainer@veilvoice.dev>
 Build-Depends: debhelper-compat (= 13),
                cargo,
                rustc (>= 1.96),

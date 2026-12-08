@@ -225,7 +225,7 @@ jobs:
           cd wiki-repo
           git init --initial-branch=master
           git config user.name  "tilas01"
-          git config user.email "tilas01@users.noreply.github.com"
+          git config user.email "maintainer@veilvoice.dev"
           cp ../wiki/Home.md .
           git add Home.md
           git commit -m "Create the wiki from the repository"
@@ -281,7 +281,7 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name  "tilas01"
-          git config user.email "tilas01@users.noreply.github.com"
+          git config user.email "maintainer@veilvoice.dev"
           # The clone path already has an `origin`; the create path above made
           # this repository locally, so it may not. Set it either way rather
           # than assuming which path ran.

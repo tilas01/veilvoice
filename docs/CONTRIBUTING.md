@@ -278,8 +278,11 @@ two are enforced by `tools/audit/authorship.py`, which `tools/verify.py` runs
 before a commit is made and CI runs on every commit a push carries.
 
 **Author and committer are both tilas01.** Every commit says
-`tilas01 <tilas01@users.noreply.github.com>` in both fields. The one exception
-is GitHub itself as committer, on a commit it makes for him in the website. The
+`tilas01 <maintainer@veilvoice.dev>` in both fields. Commits made before
+8 December 2026 carry `tilas01@users.noreply.github.com` instead, and the guard
+still accepts that address in history, though not on a new commit. The one
+exception is GitHub itself as committer, on a commit it makes for him in the
+website. The
 committer matters as much as the author: it is the field a log shows least and
 the one GitHub checks a signature against, and four of the fifteen commits that
 once named somebody else did so only there (F-235).
@@ -291,8 +294,8 @@ plain `git commit` there is wrong by default. Set all four in the shell, before
 `tools/verify.py` and before the commit:
 
 ```bash
-export GIT_AUTHOR_NAME=tilas01 GIT_AUTHOR_EMAIL=tilas01@users.noreply.github.com
-export GIT_COMMITTER_NAME=tilas01 GIT_COMMITTER_EMAIL=tilas01@users.noreply.github.com
+export GIT_AUTHOR_NAME=tilas01 GIT_AUTHOR_EMAIL=maintainer@veilvoice.dev
+export GIT_COMMITTER_NAME=tilas01 GIT_COMMITTER_EMAIL=maintainer@veilvoice.dev
 ```
 
 The guard asks git what the next commit would say, so this is caught before the

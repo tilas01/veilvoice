@@ -5,7 +5,7 @@
 # own, makes "$RUNNER_TEMP/gpg-loopback" a gpg that reads $PASSPHRASE from a
 # file rather than an argument, prints the key's fingerprints and identities
 # (public, never the secret part), and sets $primary, $signer (the signing
-# subkey when there is one) and $address, tilas01's noreply address.
+# subkey when there is one) and $address, the project's commit address.
 
 say() { printf '%s\n' "$*" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 
@@ -46,4 +46,4 @@ signer=$(printf '%s\n' "$listing" | awk -F: '
   $1=="sec"||$1=="ssb" {caps=$12; usable=($15!="#")}
   $1=="fpr" && caps ~ /s/ && usable {fpr=$10}
   END {print fpr}')
-address="tilas01@users.noreply.github.com"
+address="maintainer@veilvoice.dev"

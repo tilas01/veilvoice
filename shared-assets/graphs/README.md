@@ -578,6 +578,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`network_claims.py`](files/tools/audit/network_claims.py.svg): The manual names every command that reaches the network.
 - [`network_wording.py`](files/tools/audit/network_wording.py.svg): No sentence a reader sees may claim more about the network than is true.
 - [`old_address.py`](files/tools/audit/old_address.py.svg): Nothing in the repository points at the website's old GitHub Pages address.
+- [`packaging.test.js`](files/tools/audit/packaging.test.js.svg): Moved here from the website's suites when the site left this repository: everything it checks (the packaging recipes, the changelog dates, the release matrix and the pages workflow) belongs to VeilVoice.
 - [`platform_table.py`](files/tools/audit/platform_table.py.svg): The table of what runs where says what the release workflow actually builds.
 - [`powershell.py`](files/tools/audit/powershell.py.svg): No PowerShell function adds to a script's variable and keeps the result to itself.
 - [`publishing.py`](files/tools/audit/publishing.py.svg): The step that publishes a release says which commit it is publishing.

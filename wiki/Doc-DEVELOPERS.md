@@ -193,6 +193,7 @@ What it regenerates, in the order it has to:
 And what it then checks:
 
 - **the old website address redirects**: `node website/redirect.test.js`
+- **the package definitions agree with the workspace**: `node tools/audit/packaging.test.js`
 - **the How it works picture and its Mermaid chart are current**: `python tools/docs/how_it_works.py --check`
 - **the roadmap pictures match ROADMAP.md**: `python tools/docs/roadmap_pictures.py --check`
 - **the redirect's list and kept files are here**: `python website/redirect.py --check`

@@ -96,13 +96,19 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-# The one identity a commit made from a clone carries.
+# The one identity a commit made from a clone carries. The project's own
+# address since 8 December 2026; it is verified on tilas01's account and is a
+# user ID on the release key, so GitHub shows these commits Verified.
 NAME = "tilas01"
-EMAIL = "tilas01@users.noreply.github.com"
+EMAIL = "maintainer@veilvoice.dev"
 
-# Every address GitHub attributes to tilas01's account. The second is the one
+# The address every commit before then carries. History keeps it, so the
+# audit still accepts it on a commit, but a clone may no longer commit as it.
+EARLIER_EMAIL = "tilas01@users.noreply.github.com"
+
+# Every address GitHub attributes to tilas01's account. The last is the one
 # GitHub itself writes when he commits through the website.
-ACCOUNT_EMAILS = {EMAIL, "95286414+tilas01@users.noreply.github.com"}
+ACCOUNT_EMAILS = {EMAIL, EARLIER_EMAIL, "95286414+tilas01@users.noreply.github.com"}
 
 # GitHub, as committer of a commit it made for him. It signs those itself, with
 # its own key, and shows them Verified.
@@ -374,6 +380,13 @@ def next_commit_faults(cwd):
         name, email = ident(line)
         if (name, email) == (NAME, EMAIL):
             continue
+        if email == EARLIER_EMAIL:
+            faults.append("the next commit here would have %s %s <%s>, the address\n"
+                          "      used before 8 December 2026; set this clone to the\n"
+                          "      project's own:\n"
+                          "        git config user.name %s && git config user.email %s"
+                          % (role, name, email, NAME, EMAIL))
+            break
         preset = [var for var in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL",
                                   "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL")
                   if var in os.environ]
@@ -616,6 +629,9 @@ def self_test():
             dict(message="A sonnet, an opus and a haiku walk into a changelog"),
             dict(message="Accept Opus 48 kHz input, as the Opus 1.5 decoder reads it"),
             dict(message="A title\n\n- one change\n- and another"),
+            # History from before the project's own address stays sound.
+            dict(message="Made before the move", author=(NAME, EARLIER_EMAIL),
+                 committer=(NAME, EARLIER_EMAIL)),
             dict(message="Edited on the website",
                  author=("Starlight", "95286414+tilas01@users.noreply.github.com"),
                  committer=("GitHub", GITHUB_COMMITTER)),
@@ -627,7 +643,7 @@ def self_test():
                 failures += 1
                 print("    MISSED: a sound commit was refused: %s" % "; ".join(faults))
         if not failures:
-            print("    clean: five sound commits, one of them made by GitHub")
+            print("    clean: six sound commits, one made by GitHub, one at the earlier address")
 
         # Unsigned: reported while signatures are optional, failing once not.
         sha = git(["rev-parse", "HEAD"], where).strip()
@@ -693,6 +709,23 @@ def self_test():
         else:
             failures += 1
             print("    MISSED: the environment's identity should be refused")
+
+        # A clone still set to the address used before the project's own.
+        run(["config", "user.email", EARLIER_EMAIL])
+        saved = dict(os.environ)
+        os.environ.clear()
+        os.environ.update(base)
+        try:
+            ahead = next_commit_faults(where)
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+            run(["config", "user.email", EMAIL])
+        if ahead and "used before 8 December 2026" in ahead[0]:
+            print("    caught: a clone still set to the earlier address")
+        else:
+            failures += 1
+            print("    MISSED: a clone at the earlier address should be told to move")
 
         # The key the next commit would be signed with: a container's own SSH
         # key, set the way a container sets it, and then signing switched off.
