@@ -1,17 +1,23 @@
 $ veilvoice verify auto .
 Checking what is in .
 
+  ok    the key beside the download is this project's own (8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A)
+        it was compared against the one compiled in, and not used to
+        check anything. A download cannot vouch for itself.
   ok    embedded key fingerprint 8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A
   ok    signature over the hash list is good
-  ok    sha256 matches (dca6f01e4c39c066894c89d3c70263d88b59f80000292b3e0a2385e400b5ea50)
+  ok    sha256 matches (63b70f2af57e708f7d420b305ab54ddc2b89dc0e1d32d0805d3b47738107418a)
 
-  INTACT. veilvoice-v0.1.22-linux-x86_64.tar.gz is byte-for-byte what was published, signed by
+  INTACT. veilvoice-v0.1.23-linux-x86_64.tar.gz is byte-for-byte what was published, signed by
   8101FB3BB28D02FB239E0CDF9CC1C7E7A9B5833A.
 
   That is not the same as knowing it was built from the published
   source -- the same person produced the binary and the list. For
   that, compare against a hash somebody else produced from their own
   build:  veilvoice verify --explain
+
+Inside veilvoice-v0.1.23-linux-x86_64.tar.gz
+  ok    all 405 files inside it are the published ones, and there is nothing else in it
 
 Checking it again with your own GnuPG
   found at /usr/bin/gpg

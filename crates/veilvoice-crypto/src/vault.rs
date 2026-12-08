@@ -598,6 +598,44 @@ mod tests {
             .expect("and removing it twice is still not one");
     }
 
+    /// Clearing a decoy that is not there is success, and a decoy that cannot
+    /// be removed is an error. Without the second half, a decoy left on disk
+    /// after the user turned it off would be reported as gone.
+    #[test]
+    fn clearing_the_decoy_reports_only_a_real_failure() {
+        let dir = tempfile::tempdir().unwrap();
+        let vault = vault(dir.path());
+        vault
+            .clear_decoy()
+            .expect("no decoy to remove is not a failure");
+
+        // A folder where the decoy's file would be cannot be removed as a
+        // file, on any platform, and is not "not found" either.
+        std::fs::create_dir(&vault.decoy).unwrap();
+        std::fs::write(vault.decoy.join("inside"), b"kept").unwrap();
+        assert!(
+            vault.clear_decoy().is_err(),
+            "a decoy that could not be removed must not be reported as removed"
+        );
+    }
+
+    /// The tests that reset a folder tell this thread there is no
+    /// administrator's folder, so they ask the same question on a laptop, on a
+    /// runner and in a container running as root. Both answers have to follow
+    /// what the test said, or those tests check a different machine from the
+    /// one they describe.
+    #[test]
+    fn the_admin_folder_is_the_one_a_test_names() {
+        let admin = tempfile::tempdir().unwrap();
+        pretend_admin_dir(Some(admin.path().to_path_buf()));
+        assert_eq!(admin_dir().as_deref(), Some(admin.path()));
+        assert_eq!(admin_dir_present().as_deref(), Some(admin.path()));
+
+        pretend_admin_dir(None);
+        assert_eq!(admin_dir(), None);
+        assert_eq!(admin_dir_present(), None);
+    }
+
     /// A store puts its directory back when somebody has deleted it.
     ///
     /// `Vault::at` creates it when it writes a new index, so the creation in

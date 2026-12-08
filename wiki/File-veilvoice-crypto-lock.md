@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-crypto/src/lock.rs`
 
-[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 2384 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/lock.rs)
+[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 2419 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/lock.rs)
 
 ## Contents
 
@@ -121,7 +121,7 @@ protects them; this protects the session.
 
 ## What this file contains
 
-2384 lines defining **57 functions** (38 public), **3 types** and **16 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+2419 lines defining **57 functions** (38 public), **3 types** and **16 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **The types it owns.**
 

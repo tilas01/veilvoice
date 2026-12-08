@@ -704,7 +704,7 @@ writes with no extra work.
   `#![forbid(unsafe_code)]`, including the page-locking path. The fuzzing
   harnesses in `fuzz/` are the one exception: `libfuzzer-sys` needs an unsafe
   entry point.
-- **79197 functional lines of Rust**, across the 13 crates of the workspace
+- **79248 functional lines of Rust**, across the 13 crates of the workspace
   and the fuzzing harnesses. A *functional line* is
   a line holding code: blank lines and lines holding only a comment are not
   counted, and a line with code and a trailing comment counts once. Each
@@ -767,7 +767,7 @@ Artwork is **generated, not committed as opaque blobs**:
 
 **v0.1.23: early but real.** The engine, cryptography, audio path, metadata
 cleaning, at-rest encryption, app lock, tamper detection, encrypted-volume
-destinations, CLI and GUI are implemented and tested (1997 tests across 13
+destinations, CLI and GUI are implemented and tested (2000 tests across 13
 crates plus doctests, clippy clean, no `unsafe`), with randomised campaigns
 against every parser that reads untrusted input. Release binaries are built for eleven
 targets, each one built twice from a copy of the source at a different path and
@@ -781,7 +781,7 @@ worth: a maintainer audit catches what the author can see, and **no external
 firm or independent researcher has reviewed this code**. Read the source before
 relying on it for anything that matters. It is written to be read.
 
-**345 defects** have been found and fixed across forty-one audit rounds.
+**350 defects** have been found and fixed across forty-two audit rounds.
 Among them: a four-kilobyte file that killed the process, a configuration value that made every output sample silent, a secure erase that
 destroyed a file other than the one named, a locked encrypted volume that went
 on accepting recordings onto the ordinary disk, and two ways to freeze a

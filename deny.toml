@@ -27,7 +27,6 @@ ignore = [
     "RUSTSEC-2026-0372", # zvariant_derive: unmaintained, merged into zbus 6; compile-time only
     "RUSTSEC-2026-0387", # crypto-bigint: a timing leak needs a secret; verifying has none
     "RUSTSEC-2026-0620", # curve25519-dalek: AVX-512 backend only, never built on stable
-    "RUSTSEC-2026-0592", # url: Url::origin is never called; see .cargo/audit.toml
 ]
 
 [licenses]

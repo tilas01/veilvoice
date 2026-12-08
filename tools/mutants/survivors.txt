@@ -172,15 +172,6 @@ crates/veilvoice-crypto/src/lock.rs: replace is_portable -> bool with true
 crates/veilvoice-crypto/src/lock.rs: replace is_portable -> bool with false
   on: portable_dir().is_some()
 
-# `admin_dir` tries to create /etc/veilvoice and answers None when it cannot.
-# On a machine where it can, calling it from a test changes that machine; on
-# one where it cannot, the mutant answering None is what the original already
-# does. Either way there is nothing to observe that is worth the side effect.
-crates/veilvoice-crypto/src/vault.rs: replace admin_dir -> Option<PathBuf> with None
-  on: if cfg!(windows) {
-crates/veilvoice-crypto/src/vault.rs: replace admin_dir -> Option<PathBuf> with Some(Default::default())
-  on: if cfg!(windows) {
-
 # `fully_locked` asks whether every chunk was locked out of swap. Where the
 # operating system grants every lock, as it does on the machines this runs on,
 # the honest answer is already true and the mutant is indistinguishable. The

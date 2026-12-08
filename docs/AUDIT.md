@@ -38,6 +38,111 @@ recorded as such rather than as a promise to be redeemed later. An outside
 reviewer would still be worth having. The difference is that their absence is no
 longer offered as the explanation for anything.
 
+## The forty-second round: the open pull requests, branches and scanning alerts
+
+Every open pull request, every branch but `main` and every code scanning and
+Scorecard finding, read on 2026-12-07 at f1bf33f. The four Dependabot pull
+requests were applied by hand in tilas01's name, except the `rand` major, and
+closed. CodeQL reported 371 Rust findings, one JavaScript and one workflow.
+Every Rust one is a test fixture or a zeroed buffer already argued for in the
+thirty-sixth round; the five below are the ones that pointed at something real.
+
+### F-346: the fuzz package's Dependabot entry could reopen a refused major
+
+**Where:** `.github/dependabot.yml`, the `/fuzz` entry.
+
+**What happened:** `fuzz/` reaches the workspace's crates by path, so
+Dependabot resolved their manifests through it and proposed `rand` 0.8 to 0.10
+in the root `Cargo.toml`. The root entry refuses exactly that major, because
+`rand` belongs to the cryptographic generation `pgp` holds in place, but the
+`/fuzz` entry had no `ignore` list at all. The pull request failed nine jobs.
+
+**Fix:** the `/fuzz` entry carries the same eleven refusals as the root entry,
+each scoped to `version-update:semver-major`, so security updates still arrive.
+
+**Regression test:** `tools/audit/dependabot.py` reads both lists and still
+fails on an ignore with no update types or for a dependency nothing asks for.
+
+### F-347: `rustix` and `url` were held on versions with published advisories
+
+**Where:** `Cargo.lock`, `.cargo/audit.toml`, `deny.toml` and `osv-scanner.toml`.
+
+**What happened:** `rustix` 1.1.4 carried RUSTSEC-2026-0486: before 1.1.6 its
+xattr functions mark bytes as initialised that were never written when given a
+zero-length buffer. Nothing in VeilVoice calls them, but Scorecard reported it
+as an open vulnerability. `url` 2.5.8 carried RUSTSEC-2026-0592, accepted on
+1 December because nothing calls `Url::origin`, with a note that the exception
+would go once 2.5.9 arrived. Dependabot raised it as a moderate alert.
+
+**Fix:** `rustix` is 1.1.6 and `url` is 2.5.9, alongside the week's minor and
+patch updates (`clap`, `flate2`, `img-parts`, `pgp`, `rpassword`, `zeroize`).
+The `url` exception is gone from all three files, with a note in
+`.cargo/audit.toml` saying why.
+
+**Regression test:** `cargo deny check advisories` and osv-scanner in CI, which
+now fail if either advisory comes back, because neither is excepted.
+
+### F-348: the AppImage job ran rustup's install script straight from the web
+
+**Where:** `.github/workflows/packages.yml`, the `appimage` job.
+
+**What happened:** the job piped whatever `sh.rustup.rs` served into a shell.
+Every other download in that job is pinned by version and hash, and this one
+was not, which is Scorecard's PinnedDependencies finding.
+
+**Fix:** it downloads `rustup-init` 1.29.3 by its versioned address, checks it
+against the SHA-256 the Rust project publishes beside it, and only then runs it.
+
+**Regression test:** the step fails on a hash mismatch, and Scorecard's
+PinnedDependencies check reads the workflow on every push.
+
+### F-349: the redirect test read scripts with the pattern F-285 replaced
+
+**Where:** `website/redirect.test.js`.
+
+**What happened:** F-285 fixed the site tests' script pattern, which wanted a
+lowercase `<script>` and an exact `</script>`. The redirect test, which stayed
+here when the site moved to tilas01/veilvoice-website, still used the old one.
+CodeQL reported it as `js/bad-tag-filter`.
+
+**Fix:** the pattern ignores case and accepts attributes and anything before
+the closing `>` on both tags, as F-285's does.
+
+**Regression test:** the suite still finds and runs the script on all 415 old
+pages, and CodeQL no longer reports the line.
+
+### F-350: the weekly mutation campaign had not finished since November
+
+**Where:** `.github/workflows/mutants.yml`, `crates/veilvoice-crypto/src/tape.rs`,
+`lock.rs` and `vault.rs`, and `tools/mutants/survivors.txt`.
+
+**What happened:** every weekly run from 3 November onwards ended with the
+runner being shut down about an hour in, always just after the mutants in
+`lock.rs`, so the campaign never reached its verdict and a red run looked like
+the usual noise. The next mutant replaces `64 * 1024` in `tape::CHUNK` with
+`64 / 1024`, which is zero. `Tape::push` then adds empty chunks forever, and
+the test process takes all of the machine's memory. Because nothing after that
+point had been tested for a month, the survivors past it were never seen
+either: `lock::kept_in`, which the updater relies on (F-271), had no test of its
+own; `Vault::clear_decoy` would have reported a decoy it could not remove as
+removed; and the two `admin_dir` entries in the survivors list argued from a
+side effect that the test seam added since then has removed.
+
+**Fix:** a constant assertion refuses a `CHUNK` of zero when the crate is
+built, so that mutant no longer compiles. The campaign runs under
+`ulimit -v`, so any other mutant that fills memory fails its own test instead
+of stopping the runner. New tests pin `kept_in`, `clear_decoy` and both
+administrator folder answers, and the two `admin_dir` entries are out of the
+survivors list because a test now kills them.
+
+**Regression test:** `kept_in_finds_either_file_and_nothing_else`,
+`clearing_the_decoy_reports_only_a_real_failure` and
+`the_admin_folder_is_the_one_a_test_names`. Run locally under the same memory
+limit, the campaign got through all of `tape.rs` and `vault.rs` and 167 of the
+463 mutants in `weave.rs` with no runaway. Apart from the ones fixed here, every
+survivor was one already argued for, and the eleven mutants the new tests
+target are all caught. The next weekly run covers the rest.
+
 ## The forty-first round: every file, read with every skill
 
 The one-time audit read both repositories in full, the riskiest code first,
@@ -11423,7 +11528,7 @@ setup). Those are now done or built. The rest were not on anybody's list.
 | `cargo clippy --workspace --all-targets` | **0 warnings**, both with and without the `live` feature. |
 | `cargo fmt --all --check` | Clean. |
 | `cargo audit` | **1 vulnerability, accepted on a narrow and enforced ground** -- see A-6. Two `unmaintained` advisories accepted with written reasoning in `.cargo/audit.toml`. |
-| Test suite | 1997 tests across 13 crates, plus doctests. The website's own suites moved to tilas01/veilvoice-website with the site. These two numbers are measured into `docs/MEASURED.md` and written into this line from it by the same tool, because the previous guard compared them against the front page -- one hand-typed number against another -- and both drifted together (F-71). The site suite still checks this line independently, so the writer failing silently is not a way for the claim to go wrong (roadmap item 152). The test count is measured on one machine and is not the same on every platform: see F-77. |
+| Test suite | 2000 tests across 13 crates, plus doctests. The website's own suites moved to tilas01/veilvoice-website with the site. These two numbers are measured into `docs/MEASURED.md` and written into this line from it by the same tool, because the previous guard compared them against the front page -- one hand-typed number against another -- and both drifted together (F-71). The site suite still checks this line independently, so the writer failing silently is not a way for the claim to go wrong (roadmap item 152). The test count is measured on one machine and is not the same on every platform: see F-77. |
 | Coverage-guided fuzzing | 6 libFuzzer targets in `fuzz/`, one per parser that reads untrusted bytes. Built and type-checked; **not run to convergence** -- see section 5.2. |
 | Networking crates in the graph | **None.** CI fails the build if `reqwest`/`hyper`/`curl`/`ureq`/`tungstenite`/`isahc`/`surf` appears. |
 | `TODO`/`FIXME`/`HACK` markers | None. |
@@ -13093,8 +13198,8 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and forty-five defects found and fixed (F-1 to F-345), across
-forty-one rounds.** Sixty of them, from the earliest rounds, are written up together in
+**Three hundred and fifty defects found and fixed (F-1 to F-350), across
+forty-two rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the
 breakdown that used to stand in this place was written when there were seven

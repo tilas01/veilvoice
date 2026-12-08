@@ -31,10 +31,10 @@ it beside the workspace members for the same reason.
 
 | What | Measured |
 |---|---:|
-| Tests, measured by running them | 1997 |
+| Tests, measured by running them | 2000 |
 | Crates in the workspace | 13 |
-| Functional lines of Rust | 79197 |
-| Findings written up in the audit | 345 |
-| Highest finding number used | 345 |
+| Functional lines of Rust | 79248 |
+| Findings written up in the audit | 350 |
+| Highest finding number used | 350 |
 | Audit rounds, as the verdict states them | forty-one |
 | Measured on | `x86_64-unknown-linux-gnu` |

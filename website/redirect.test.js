@@ -33,7 +33,7 @@ function build() {
 
 /** Run a page's script as if the browser had opened `href`; return where it went. */
 function land(html, href) {
-  const script = html.match(/<script>([\s\S]*?)<\/script>/);
+  const script = html.match(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/i);
   if (!script) { return null; }
   const url = new URL(href);
   let went = null;

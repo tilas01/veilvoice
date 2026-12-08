@@ -11,7 +11,7 @@
 
 # `crates/veilvoice-crypto/src/vault.rs`
 
-[`veilvoice-crypto`](../../../crates/veilvoice-crypto/README.md) &middot; 904 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/vault.rs)
+[`veilvoice-crypto`](../../../crates/veilvoice-crypto/README.md) &middot; 942 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/vault.rs)
 
 ## Contents
 
@@ -78,7 +78,7 @@ cannot touch, and that part is not a speed bump.
 
 ## What this file contains
 
-904 lines defining **21 functions** (14 public), **2 types** and **8 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+942 lines defining **21 functions** (14 public), **2 types** and **8 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **The types it owns.**
 

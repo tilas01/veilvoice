@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-crypto/src/tape.rs`
 
-[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 391 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs)
+[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 400 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs)
 
 ## Contents
 
@@ -77,23 +77,23 @@ memory, which is exactly what this is for avoiding.
 
 ## What this file contains
 
-391 lines defining **10 functions** (9 public), **1 type** and **1 constant**. Everything below is read out of the source, so it cannot disagree with the code.
+400 lines defining **10 functions** (9 public), **1 type** and **2 constants**. Everything below is read out of the source, so it cannot disagree with the code.
 
 **The types it owns.**
 
-- `struct Tape` (line 79) -- An append-only buffer of locked, zeroizing chunks.
+- `struct Tape` (line 88) -- An append-only buffer of locked, zeroizing chunks.
 
 **What happens when it runs.** These are the ways in: public, and nothing else in this file calls them, so they are what an outside caller reaches first.
 
-- `Tape::push` (line 108) -- Append bytes.
-- `Tape::is_empty` (line 137) -- Whether nothing has been appended.
+- `Tape::push` (line 117) -- Append bytes.
+- `Tape::is_empty` (line 146) -- Whether nothing has been appended.
   - reaches: `len`
-- `Tape::locked_chunks` (line 142) -- How many chunks the operating system agreed to lock out of swap.
-- `Tape::chunk_count` (line 147) -- How many chunks the tape holds.
-- `Tape::fully_locked` (line 156) -- Whether every chunk is locked.
-- `Tape::copy_into` (line 172) -- Copy the whole tape into out, which must be exactly Tape::len.
+- `Tape::locked_chunks` (line 151) -- How many chunks the operating system agreed to lock out of swap.
+- `Tape::chunk_count` (line 156) -- How many chunks the tape holds.
+- `Tape::fully_locked` (line 165) -- Whether every chunk is locked.
+- `Tape::copy_into` (line 181) -- Copy the whole tape into out, which must be exactly Tape::len.
   - reaches: `len`
-- `Tape::wipe` (line 195) -- Wipe and release everything held, leaving an empty tape.
+- `Tape::wipe` (line 204) -- Wipe and release everything held, leaving an empty tape.
 
 ## What calls what
 
@@ -109,29 +109,29 @@ _Colour key: **entry** -- a way in: public, and nothing in this file calls it; *
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"background":"#1a1b26","primaryColor":"#1f2335","primaryTextColor":"#c0caf5","primaryBorderColor":"#7aa2f7","secondaryColor":"#16161e","tertiaryColor":"#16161e","lineColor":"#737aa2","textColor":"#c0caf5","mainBkg":"#1f2335","nodeBorder":"#7aa2f7","clusterBkg":"#16161e","clusterBorder":"#2f3549","fontFamily":"ui-monospace, SFMono-Regular, Consolas, monospace","fontSize":"14px"}}}%%
 flowchart TD
-    n_default["Tape::default<br/>line 87"]
-    n_new["Tape::new<br/>line 94"]
-    n_push(["Tape::push<br/>line 108"])
-    n_len["Tape::len<br/>line 129"]
-    n_is_empty(["Tape::is_empty<br/>line 137"])
-    n_locked_chunks(["Tape::locked_chunks<br/>line 142"])
-    n_chunk_count(["Tape::chunk_count<br/>line 147"])
-    n_fully_locked(["Tape::fully_locked<br/>line 156"])
-    n_copy_into(["Tape::copy_into<br/>line 172"])
-    n_wipe(["Tape::wipe<br/>line 195"])
+    n_default["Tape::default<br/>line 96"]
+    n_new["Tape::new<br/>line 103"]
+    n_push(["Tape::push<br/>line 117"])
+    n_len["Tape::len<br/>line 138"]
+    n_is_empty(["Tape::is_empty<br/>line 146"])
+    n_locked_chunks(["Tape::locked_chunks<br/>line 151"])
+    n_chunk_count(["Tape::chunk_count<br/>line 156"])
+    n_fully_locked(["Tape::fully_locked<br/>line 165"])
+    n_copy_into(["Tape::copy_into<br/>line 181"])
+    n_wipe(["Tape::wipe<br/>line 204"])
     n_copy_into --> n_len
     n_default --> n_new
     n_is_empty --> n_len
-    click n_default href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L87" "open the source"
-    click n_new href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L94" "open the source"
-    click n_push href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L108" "open the source"
-    click n_len href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L129" "open the source"
-    click n_is_empty href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L137" "open the source"
-    click n_locked_chunks href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L142" "open the source"
-    click n_chunk_count href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L147" "open the source"
-    click n_fully_locked href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L156" "open the source"
-    click n_copy_into href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L172" "open the source"
-    click n_wipe href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L195" "open the source"
+    click n_default href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L96" "open the source"
+    click n_new href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L103" "open the source"
+    click n_push href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L117" "open the source"
+    click n_len href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L138" "open the source"
+    click n_is_empty href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L146" "open the source"
+    click n_locked_chunks href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L151" "open the source"
+    click n_chunk_count href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L156" "open the source"
+    click n_fully_locked href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L165" "open the source"
+    click n_copy_into href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L181" "open the source"
+    click n_wipe href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L204" "open the source"
     classDef entry fill:#1f2335,stroke:#7aa2f7,color:#c0caf5
     class n_push,n_is_empty,n_locked_chunks,n_chunk_count,n_fully_locked,n_copy_into,n_wipe entry
     classDef api fill:#1f2335,stroke:#7dcfff,color:#c0caf5
@@ -156,14 +156,15 @@ flowchart TD
 | Item | Line | Documentation |
 |---|---:|---|
 | `CHUNK` <sub>pub const</sub> | [72](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L72) | Bytes per chunk. |
-| `Tape` <sub>pub struct</sub> | [79](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L79) | An append-only buffer of locked, zeroizing chunks. |
-| `Tape::default` <sub>fn</sub> | [87](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L87) |  |
-| `Tape::new` <sub>pub fn</sub> | [94](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L94) | An empty tape. |
-| `Tape::push` <sub>pub fn</sub> | [108](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L108) | Append bytes. |
-| `Tape::len` <sub>pub fn</sub> | [129](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L129) | Total bytes held. |
-| `Tape::is_empty` <sub>pub fn</sub> | [137](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L137) | Whether nothing has been appended. |
-| `Tape::locked_chunks` <sub>pub fn</sub> | [142](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L142) | How many chunks the operating system agreed to lock out of swap. |
-| `Tape::chunk_count` <sub>pub fn</sub> | [147](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L147) | How many chunks the tape holds. |
-| `Tape::fully_locked` <sub>pub fn</sub> | [156](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L156) | Whether every chunk is locked. |
-| `Tape::copy_into` <sub>pub fn</sub> | [172](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L172) | Copy the whole tape into out, which must be exactly Tape::len. |
-| `Tape::wipe` <sub>pub fn</sub> | [195](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L195) | Wipe and release everything held, leaving an empty tape. |
+| `_` <sub>const</sub> | [81](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L81) | Refuses, when the crate is built, a CHUNK with no room in it. |
+| `Tape` <sub>pub struct</sub> | [88](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L88) | An append-only buffer of locked, zeroizing chunks. |
+| `Tape::default` <sub>fn</sub> | [96](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L96) |  |
+| `Tape::new` <sub>pub fn</sub> | [103](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L103) | An empty tape. |
+| `Tape::push` <sub>pub fn</sub> | [117](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L117) | Append bytes. |
+| `Tape::len` <sub>pub fn</sub> | [138](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L138) | Total bytes held. |
+| `Tape::is_empty` <sub>pub fn</sub> | [146](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L146) | Whether nothing has been appended. |
+| `Tape::locked_chunks` <sub>pub fn</sub> | [151](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L151) | How many chunks the operating system agreed to lock out of swap. |
+| `Tape::chunk_count` <sub>pub fn</sub> | [156](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L156) | How many chunks the tape holds. |
+| `Tape::fully_locked` <sub>pub fn</sub> | [165](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L165) | Whether every chunk is locked. |
+| `Tape::copy_into` <sub>pub fn</sub> | [181](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L181) | Copy the whole tape into out, which must be exactly Tape::len. |
+| `Tape::wipe` <sub>pub fn</sub> | [204](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs#L204) | Wipe and release everything held, leaving an empty tape. |

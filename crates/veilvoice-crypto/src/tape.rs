@@ -71,6 +71,15 @@ use crate::{Error, Secret};
 /// At 48 kHz 16-bit mono, one chunk is about two thirds of a second.
 pub const CHUNK: usize = 64 * 1024;
 
+/// Refuses, when the crate is built, a [`CHUNK`] with no room in it.
+///
+/// [`Tape::push`] loops until every byte has a place, and a chunk with no room
+/// would give none of them one: the loop would add empty chunks until memory
+/// ran out. The weekly mutation run makes exactly that change, and through
+/// November the runner was shut down there every week, before the campaign
+/// could report anything (F-350).
+const _: () = assert!(CHUNK > 0, "a chunk has to hold at least one byte");
+
 /// An append-only buffer of locked, zeroizing chunks.
 ///
 /// Deliberately has no `Debug`, no `Clone` and no way to hand out an owned copy

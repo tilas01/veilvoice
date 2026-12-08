@@ -177,6 +177,35 @@ updates:
     commit-message:
       prefix: "deps(fuzz)"
       include: scope
+    # `fuzz/` reaches the workspace's own crates by path, so Dependabot
+    # resolves their manifests from here too and can propose the very majors
+    # the entry above refuses. It did: `rand` 0.8 to 0.10, opened against
+    # this entry, would have split the cryptographic generation `pgp` holds
+    # in place. The same refusals apply here for the same reason, and are
+    # scoped to majors so that security updates still arrive.
+    ignore:
+      - dependency-name: "sha2"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "hkdf"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "chacha20poly1305"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "argon2"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "x25519-dalek"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "ml-kem"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "rand_core"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "rand"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "rand_chacha"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "getrandom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "region"
+        update-types: ["version-update:semver-major"]
     labels:
       - dependencies
       - rust

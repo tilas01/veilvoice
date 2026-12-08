@@ -94,15 +94,11 @@ ignore = [
     # backends are the only ones ever built. The fix is in 5.1.0, which
     # x25519-dalek and ed25519-dalek do not yet accept.
     "RUSTSEC-2026-0620",
-
-    # url 2.5.8 -- RUSTSEC-2026-0592: Url::origin() recursed once per nested
-    # `blob:` prefix and could overflow the stack. url arrives only through the
-    # Linux file dialog (zbus, zvariant and ashpd under rfd), and none of those
-    # crates nor ours calls Url::origin or url::quirks::origin, so the
-    # recursion is never reached. Dependabot proposes 2.5.9 with the next
-    # dependency update, and this entry goes when it lands.
-    "RUSTSEC-2026-0592",
 ]
+
+# RUSTSEC-2026-0592 was accepted here for url 2.5.8 on the ground that nothing
+# in the graph calls Url::origin, the one function it affects. url is 2.5.9
+# since 7 December 2026, which fixes it, so the exception went with the update.
 
 # `ttf-parser` was the third entry here, accepted on the ground that no
 # attacker-supplied font ever reaches it. It left the dependency graph with the

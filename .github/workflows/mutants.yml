@@ -68,9 +68,17 @@ jobs:
       # expensive by design: the default timeout reports a mutant as timing out
       # when the suite simply took as long as it always takes, and a timeout
       # reads as neither caught nor missed.
+      #
+      # `ulimit -v` because a mutant can turn a loop that fills memory into
+      # one that never stops filling it. Without a limit that takes the whole
+      # runner down, about an hour in and with no verdict, which happened every
+      # week through November (F-350). With one, the allocation fails, the test
+      # aborts and the mutant counts as caught. Eight gigabytes is half of what
+      # the runner has, and the whole campaign builds and runs inside it.
       - name: Change the cryptography a line at a time
         run: |
           set -euo pipefail
+          ulimit -v 8000000
           cargo mutants -p veilvoice-crypto \
             --file crates/veilvoice-crypto/src/aead.rs \
             --file crates/veilvoice-crypto/src/kdf.rs \
@@ -94,6 +102,7 @@ jobs:
       - name: Change the metadata readers a line at a time
         run: |
           set -euo pipefail
+          ulimit -v 8000000
           cargo mutants -p veilvoice-meta \
             --file crates/veilvoice-meta/src/wav.rs \
             --file crates/veilvoice-meta/src/image.rs \

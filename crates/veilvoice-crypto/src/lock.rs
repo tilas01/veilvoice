@@ -1981,6 +1981,41 @@ mod tests {
         );
     }
 
+    /// `kept_in` is how the updater learns whether to ask for the passphrase
+    /// (F-271), so each of its answers is pinned: nothing, the vault's file
+    /// alone, the old single file alone, and a folder that only shares a name.
+    /// Asking must not create anything either, which is the reason it exists
+    /// beside `open_in`.
+    #[test]
+    fn kept_in_finds_either_file_and_nothing_else() {
+        let empty = tempfile::tempdir().unwrap();
+        assert!(!kept_in(empty.path()), "an empty folder keeps no lock");
+        assert_eq!(
+            std::fs::read_dir(empty.path()).unwrap().count(),
+            0,
+            "and asking wrote nothing into it"
+        );
+
+        let vaulted = tempfile::tempdir().unwrap();
+        create_in(vaulted.path(), b"in the vault", weak()).unwrap();
+        assert!(
+            !vaulted.path().join(LEGACY_NAME).exists(),
+            "this case has the vault's file and not the old one"
+        );
+        assert!(kept_in(vaulted.path()), "a lock in the vault is found");
+
+        let legacy = tempfile::tempdir().unwrap();
+        LockStore::create(&legacy.path().join(LEGACY_NAME), b"old", weak()).unwrap();
+        assert!(kept_in(legacy.path()), "the old single file is found too");
+
+        let folder = tempfile::tempdir().unwrap();
+        std::fs::create_dir(folder.path().join(LEGACY_NAME)).unwrap();
+        assert!(
+            !kept_in(folder.path()),
+            "a folder under the lock's name is not a lock"
+        );
+    }
+
     #[test]
     fn an_empty_directory_has_no_lock_and_that_is_not_an_error() {
         let dir = tempfile::tempdir().unwrap();
