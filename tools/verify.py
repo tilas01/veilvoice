@@ -420,6 +420,8 @@ CHECKS = [
      [sys.executable, "tools/audit/authorship.py"]),
     ("the authorship guard catches what it claims to",
      [sys.executable, "tools/audit/authorship.py", "--self-test"]),
+    ("a history rewrite moves every commit to the current address",
+     [sys.executable, "tools/repo/rewrite.py", "--self-test"]),
     ("a signing key from the environment signs the next commit",
      [sys.executable, "tools/repo/signing.py", "--self-test"]),
     # F-242. The branch tidier is run by hand, rarely, from a machine that can

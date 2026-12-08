@@ -7,6 +7,7 @@ Rewrite `main` so every commit is tilas01's.
     python tools/repo/rewrite.py --sign KEYID --push   # force-push exactly that, with a lease
     python tools/repo/rewrite.py --sign KEYID --handover COMMIT   # or take one built in Actions
     python tools/repo/rewrite.py --no-sign --from auto
+    python tools/repo/rewrite.py --self-test
 
 # Why this exists
 
@@ -19,8 +20,8 @@ machine other than the one it was written on: the signing key decides where.
 
 # What changes, and what cannot
 
-For every commit in the range: author and committer become tilas01, with their
-original dates; the message loses any co-author or session trailer and any
+For every commit in the range: author and committer become tilas01, at the
+address new commits carry (`authorship.EMAIL`), with their original dates; the message loses any co-author or session trailer and any
 assistant name, by the replacements in `REWORD`; a title that names the wrong
 finding is corrected, by `TITLE`, and a number in a body likewise, by `BODY`;
 a title run straight into the lines below it gets the blank line it was
@@ -194,11 +195,26 @@ def stripped(tree, cache={}):
     return cache[tree]
 
 
+def identity_of(sha):
+    """((author name, address), (committer name, address)) of a commit."""
+    fields = git(["log", "-1", "--format=%an%x00%ae%x00%cn%x00%ce", sha]).split("\x00")
+    return (fields[0], fields[1]), (fields[2], fields[3])
+
+
+def carries_current_identity(author, committer):
+    """Whether both fields already say what a new commit would say."""
+    current = (authorship.NAME, authorship.EMAIL)
+    return author == current and committer == current
+
+
 def wrong(sha, signing):
     """Whether a commit has to be rewritten.
 
-    A name or an address that is not tilas01's always does, and so does a
-    message that names an assistant, a tree carrying an assistant's
+    A name or an address that is not tilas01's always does, and so does one of
+    his other addresses: the audit accepts the noreply address on commits made
+    before 8 December 2026, but a rewrite moves them to the one new commits
+    carry, so the history ends up saying one thing. So does a message that
+    names an assistant, a tree carrying an assistant's
     instruction file, and a signature by a key GitHub will not verify as his,
     which reads worse than none. A missing signature counts only when this run
     signs: an unsigned rewrite would strip the signatures after it and put none
@@ -207,6 +223,8 @@ def wrong(sha, signing):
     """
     faults, signature = authorship.commit_faults(ROOT, sha)
     if faults:
+        return True
+    if not carries_current_identity(*identity_of(sha)):
         return True
     if signature and signature != ["unsigned"]:
         return True
@@ -294,11 +312,34 @@ def push_built(options, signing):
     return 0
 
 
+def self_test():
+    """The identity rule a rewrite applies, against the cases it must tell apart."""
+    new = (authorship.NAME, authorship.EMAIL)
+    earlier = (authorship.NAME, authorship.EARLIER_EMAIL)
+    website = ("Starlight", "95286414+tilas01@users.noreply.github.com")
+    github = ("GitHub", authorship.GITHUB_COMMITTER)
+    cases = [
+        ("a commit at the current address is left alone", new, new, True),
+        ("a commit at the earlier address is moved", earlier, earlier, False),
+        ("a commit whose committer alone is earlier is moved", new, earlier, False),
+        ("a commit made in the website is moved", website, github, False),
+    ]
+    failures = 0
+    for name, author, committer, expected in cases:
+        if carries_current_identity(author, committer) == expected:
+            print("    right: %s" % name)
+        else:
+            failures += 1
+            print("    WRONG: %s" % name)
+    return 1 if failures else 0
+
+
 def main():
     parser = argparse.ArgumentParser()
     how = parser.add_mutually_exclusive_group(required=True)
     how.add_argument("--sign", metavar="KEYID")
     how.add_argument("--no-sign", action="store_true")
+    how.add_argument("--self-test", action="store_true")
     parser.add_argument("--from", dest="start", default=None,
                         help="root, auto or a commit; root when signing, auto when not")
     parser.add_argument("--push", action="store_true")
@@ -306,6 +347,8 @@ def main():
                         help="take the rewrite a rewrite.yml run built instead of building one")
     parser.add_argument("--remote", default="origin")
     options = parser.parse_args()
+    if options.self_test:
+        return self_test()
     signing = options.sign is not None
     if options.push:
         return push_built(options, signing)

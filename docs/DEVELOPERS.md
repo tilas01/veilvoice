@@ -238,6 +238,7 @@ And what it then checks:
 - **that guard catches what it claims to**: `python tools/audit/tables.py --self-test`
 - **every commit to push is tilas01's, and so is the next one**: `python tools/audit/authorship.py`
 - **the authorship guard catches what it claims to**: `python tools/audit/authorship.py --self-test`
+- **a history rewrite moves every commit to the current address**: `python tools/repo/rewrite.py --self-test`
 - **a signing key from the environment signs the next commit**: `python tools/repo/signing.py --self-test`
 - **the branch tidier reads a fresh clone's branches**: `python tools/repo/tidy.py --self-test`
 - **the updater can ask for every release that is published**: `python tools/audit/release_targets.py`
