@@ -692,7 +692,7 @@ All of it was measured in Chromium, because that is the engine on this machine.
 Firefox and WebKit have rendered none of it. The stylesheet has long carried
 fallbacks written *for* those engines -- `-webkit-backdrop-filter` for Safari 17
 and earlier, a solid colour before every `color-mix`, `:focus-visible` split
-into its own rule -- and `tools/site-tests/css.test.js` checks that each is
+into its own rule -- and `tools/site-tests/css.test.js` (now in veilvoice-website) checks that each is
 still there. That is reading the specification carefully; it is not the same as
 having looked. The roadmap item stays open until something other than Chromium
 has drawn the page.

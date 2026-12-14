@@ -36,5 +36,5 @@ it beside the workspace members for the same reason.
 | Functional lines of Rust | 79248 |
 | Findings written up in the audit | 350 |
 | Highest finding number used | 350 |
-| Audit rounds, as the verdict states them | forty-one |
+| Audit rounds, as the verdict states them | forty-two |
 | Measured on | `x86_64-unknown-linux-gnu` |

@@ -134,7 +134,7 @@ Doing it found two defects, F-80 and F-81, both recorded in
 [`AUDIT.md`](AUDIT.md). The first was that the recipe below could not run at
 all. The second was that every definition here still named v0.1.9 while the
 workspace was at v0.1.15, and nothing was watching:
-`tools/site-tests/packaging.test.js` is watching now.
+`tools/release/version.py --check` is watching now.
 
 The install scripts and the portable verifier are tested, as
 [INSTALL.md](INSTALL.md) records, and they are the supported route until the rest of
