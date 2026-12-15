@@ -36,3 +36,7 @@ symphonia = { version = "0.6", features = ["mp3", "isomp4", "aac", "flac", "vorb
 # Tests that write a file and read it back, in a directory that goes away with
 # them.
 tempfile = "3"
+
+# Forbids unsafe code in the build script and tests too (F-352).
+[lints]
+workspace = true

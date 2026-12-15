@@ -76,3 +76,7 @@ tempfile = "3"
 # security notes, to buy no-std support this project does not use. `cargo
 # audit` reports nothing against 3, so there is no security reason to move.
 region = "3"
+
+# Forbids unsafe code in the build script and tests too (F-352).
+[lints]
+workspace = true

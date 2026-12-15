@@ -589,6 +589,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`state_paths.py`](files/tools/audit/state_paths.py.svg): Find state files that one part of VeilVoice writes and another reads.
 - [`tables.py`](files/tools/audit/tables.py.svg): Every row of a Markdown table has as many cells as its heading says.
 - [`top_permissions.py`](files/tools/audit/top_permissions.py.svg): No workflow grants a write permission to every job at once.
+- [`unsafe_lints.py`](files/tools/audit/unsafe_lints.py.svg): Every package in the workspace forbids unsafe code in every target it builds.
 - [`wiki_publish.py`](files/tools/audit/wiki_publish.py.svg): A wiki with no repository behind it skips the publish, and does not fail it.
 - [`wording.py`](files/tools/audit/wording.py.svg): Every sentence a person reads is spelt, built and pitched the way a careful person would write it.
 - [`workflows.py`](files/tools/audit/workflows.py.svg): The workflows and the Dependabot configuration pass zizmor, and stay hardened.

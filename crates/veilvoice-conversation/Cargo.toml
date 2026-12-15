@@ -20,3 +20,7 @@ veilvoice-crypto = { path = "../veilvoice-crypto" }
 # Tests that write a plan and read it back, in a directory that goes away with
 # them.
 tempfile = "3"
+
+# Forbids unsafe code in the build script and tests too (F-352).
+[lints]
+workspace = true

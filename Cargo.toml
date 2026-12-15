@@ -52,6 +52,15 @@ repository = "https://github.com/tilas01/veilvoice"
 homepage = "https://veilvoice.dev/"
 # Deliberately no e-mail / personal identifiers anywhere in this tree.
 
+# `#![forbid(unsafe_code)]` in each crate root covers that crate only. A build
+# script and every file under `tests/` is compiled as a crate of its own, so
+# the promise is made here as well, and every member opts in with
+# `[lints] workspace = true`. tools/audit/unsafe_lints.py fails if either goes
+# (F-352). The fuzz targets are outside the workspace and cannot forbid it,
+# because libfuzzer-sys generates an unsafe entry point (F-331).
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
 [workspace.dependencies]
 # --- DSP / math ---
 realfft = "3"            # real-input FFT built on rustfft; re-exports num-complex

@@ -43,8 +43,8 @@ longer offered as the explanation for anything.
 An audit of main at 8e9f814 from outside this repository, on 2026-12-15. It
 found main's CI red because the forty-second round was written up without
 regenerating `docs/MEASURED.md`, which d5a3ff80 put right, and three stale
-paths left by the website's move, fixed in the same commit. The finding below
-is the one that needed code.
+paths left by the website's move, fixed in the same commit. The findings below
+are the ones that needed more than a regenerated file.
 
 ### F-351: `tools/verify.py` ran in full on an argument it did not know
 
@@ -65,6 +65,25 @@ stops.
 as "verify.py refuses an argument it does not know". It passes `--check`,
 `--quick --check` and `--help`, and requires `--chek`, `--che` and a bare
 `check` to be refused.
+
+### F-352: build scripts and integration tests were outside the unsafe-code promise
+
+**Where:** `Cargo.toml` and every member's manifest.
+
+**What happened:** every crate root carries `#![forbid(unsafe_code)]`, and the
+README promises it. That attribute covers the crate it is written in and
+nothing else. The build scripts of the command line, the window and the
+verifier, and the six integration tests under `crates/*/tests`, are each
+compiled as a crate of their own, so none of them was covered. None contained
+unsafe code; nothing would have stopped one that did.
+
+**Fix:** `[workspace.lints.rust]` sets `unsafe_code = "forbid"` and every member
+opts in with `[lints] workspace = true`, which cargo applies to every target of
+the package. The fuzz targets stay outside, as F-331 explains.
+
+**Regression test:** `tools/audit/unsafe_lints.py`, in the check list, fails if
+the workspace setting is removed or weakened to `deny`, or if any member,
+including one added later, does not opt in. Its `--self-test` proves each case.
 
 ## The forty-second round: the open pull requests, branches and scanning alerts
 
@@ -13226,7 +13245,7 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and fifty-one defects found and fixed (F-1 to F-351), across
+**Three hundred and fifty-two defects found and fixed (F-1 to F-352), across
 forty-three rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the

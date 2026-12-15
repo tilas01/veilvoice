@@ -472,6 +472,12 @@ CHECKS = [
     # staged the tree when only a check had been asked for.
     ("verify.py refuses an argument it does not know",
      [sys.executable, "tools/verify.py", "--self-test"]),
+    # F-352. `#![forbid(unsafe_code)]` in a crate root does not reach the
+    # package's build script or its integration tests; the workspace lint does.
+    ("every package forbids unsafe code in every target",
+     [sys.executable, "tools/audit/unsafe_lints.py"]),
+    ("that guard catches each way of losing it",
+     [sys.executable, "tools/audit/unsafe_lints.py", "--self-test"]),
     # Roadmap item 183. The card is the release's own entry drawn as a
     # picture, so it goes stale the moment the entry is edited, and a picture
     # of the wrong release is worse than no picture.

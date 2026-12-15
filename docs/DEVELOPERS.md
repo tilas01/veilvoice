@@ -146,6 +146,7 @@ Each of these is a script that fails a build and names the line. They are listed
 | [`tools/audit/state_paths.py`](../tools/audit/state_paths.py) | Find state files that one part of VeilVoice writes and another reads |
 | [`tools/audit/tables.py`](../tools/audit/tables.py) | Every row of a Markdown table has as many cells as its heading says |
 | [`tools/audit/top_permissions.py`](../tools/audit/top_permissions.py) | No workflow grants a write permission to every job at once |
+| [`tools/audit/unsafe_lints.py`](../tools/audit/unsafe_lints.py) | Every package in the workspace forbids unsafe code in every target it builds |
 | [`tools/audit/wiki_publish.py`](../tools/audit/wiki_publish.py) | A wiki with no repository behind it skips the publish, and does not fail it |
 | [`tools/audit/wording.py`](../tools/audit/wording.py) | Every sentence a person reads is spelt, built and pitched the way a careful |
 | [`tools/audit/workflows.py`](../tools/audit/workflows.py) | The workflows and the Dependabot configuration pass zizmor, and stay hardened |
@@ -252,6 +253,8 @@ And what it then checks:
 - **the winget manifests are written from the signed hash list**: `python tools/package/winget.py --self-test`
 - **artwork matches its generator**: `python assets/generate.py --check`
 - **verify.py refuses an argument it does not know**: `python tools/verify.py --self-test`
+- **every package forbids unsafe code in every target**: `python tools/audit/unsafe_lints.py`
+- **that guard catches each way of losing it**: `python tools/audit/unsafe_lints.py --self-test`
 - **the release cards match CHANGELOG.md**: `python tools/release/card.py --check`
 - **no screenshot has a capture border**: `python tools/shots/crop.py --check`
 - **no screenshot has empty space below its content**: `python tools/shots/fit.py --check`

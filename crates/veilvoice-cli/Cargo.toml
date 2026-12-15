@@ -69,3 +69,7 @@ tempfile = "3"
 # The Windows resource block: the icon, the version and the manifest, compiled
 # into the executable by `build.rs`.
 winresource = "0.1"
+
+# Forbids unsafe code in the build script and tests too (F-352).
+[lints]
+workspace = true

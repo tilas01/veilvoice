@@ -25,3 +25,7 @@ zeroize.workspace = true
 
 [dev-dependencies]
 # Std only for tests; no extra deps needed.
+
+# Forbids unsafe code in the build script and tests too (F-352).
+[lints]
+workspace = true
