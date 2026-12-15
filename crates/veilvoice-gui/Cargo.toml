@@ -57,7 +57,7 @@ veilvoice-guard = { path = "../veilvoice-guard" }
 # feature of its own, and without it the copy buttons do nothing.
 eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "clipboard", "wayland", "x11"] }
 # The widgets. Every panel in this crate is drawn with it.
-egui = "0.37"
+egui = "0.38"
 # The platform's own file and folder panel, so choosing a file looks like
 # choosing a file on that machine rather than in this program.
 rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "tokio"] }
