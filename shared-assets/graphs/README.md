@@ -581,6 +581,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`packaging.test.js`](files/tools/audit/packaging.test.js.svg): Moved here from the website's suites when the site left this repository: everything it checks (the packaging recipes, the changelog dates, the release matrix and the pages workflow) belongs to VeilVoice.
 - [`platform_table.py`](files/tools/audit/platform_table.py.svg): The table of what runs where says what the release workflow actually builds.
 - [`powershell.py`](files/tools/audit/powershell.py.svg): No PowerShell function adds to a script's variable and keeps the result to itself.
+- [`published_key.py`](files/tools/audit/published_key.py.svg): The published signing key names the address the commits are made from.
 - [`publishing.py`](files/tools/audit/publishing.py.svg): The step that publishes a release says which commit it is publishing.
 - [`randomness.py`](files/tools/audit/randomness.py.svg): Every random number this project draws comes from a cryptographic source.
 - [`reachable.py`](files/tools/audit/reachable.py.svg): Every public item is named by something other than its own declaration.

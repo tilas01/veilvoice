@@ -33,19 +33,35 @@ fn the_embedded_key_parses_and_is_the_expected_one() {
 }
 
 #[test]
-fn the_embedded_key_carries_no_email_address() {
+fn the_embedded_key_carries_only_the_project_address() {
     // The pseudonym rule, enforced where it would actually ship: this key is
-    // compiled into a binary handed to strangers. Its user ID is `tilas01`
-    // and nothing else.
+    // compiled into a binary handed to strangers. Its user IDs are `tilas01`
+    // and `tilas01 <maintainer@veilvoice.dev>`, the address every commit and
+    // tag is signed from, so a reader can match a commit to this key (F-353).
+    // Those two exactly: any other address, the GitHub noreply one included,
+    // or any other name, fails here.
     let key = embedded_key().unwrap();
-    for uid in key.details.users.iter() {
-        let id = String::from_utf8_lossy(uid.id.id()).into_owned();
+    let ids: Vec<String> = key
+        .details
+        .users
+        .iter()
+        .map(|uid| String::from_utf8_lossy(uid.id.id()).into_owned())
+        .collect();
+    for id in &ids {
         assert!(
-            !id.contains('@'),
-            "the signing key's user id contains an address: {id}"
+            id == "tilas01" || id == PROJECT_ADDRESS_UID,
+            "the signing key carries a user id the pseudonym rule does not allow: {id}"
         );
     }
+    assert!(
+        ids.iter().any(|id| id == PROJECT_ADDRESS_UID),
+        "the signing key does not name {PROJECT_ADDRESS_UID}: {ids:?}"
+    );
 }
+
+/// The one user ID with an address that the published key carries, beside
+/// the bare pseudonym `tilas01`.
+const PROJECT_ADDRESS_UID: &str = "tilas01 <maintainer@veilvoice.dev>";
 
 #[test]
 fn the_fingerprint_constant_is_written_out_not_computed() {

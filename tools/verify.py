@@ -478,6 +478,11 @@ CHECKS = [
      [sys.executable, "tools/audit/unsafe_lints.py"]),
     ("that guard catches each way of losing it",
      [sys.executable, "tools/audit/unsafe_lints.py", "--self-test"]),
+    # F-353. The published key had fallen behind the address commits are made from.
+    ("the published key names the commit address",
+     [sys.executable, "tools/audit/published_key.py"]),
+    ("the key reader finds what is there and nothing else",
+     [sys.executable, "tools/audit/published_key.py", "--self-test"]),
     # Roadmap item 183. The card is the release's own entry drawn as a
     # picture, so it goes stale the moment the entry is edited, and a picture
     # of the wrong release is worse than no picture.
@@ -583,7 +588,7 @@ def parse_args(argv):
     `allow_abbrev=False` because a prefix is a guess: `--che` reading as
     `--check` is harmless today and would not be once a second option starts
     with the same letters. `--self-test` is for the check list below and runs
-    nothing but this function.
+    only the parsing.
     """
     parser = argparse.ArgumentParser(
         prog="tools/verify.py", allow_abbrev=False,

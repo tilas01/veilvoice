@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-verify/src/tests.rs`
 
-[veilvoice-verify](Crate-veilvoice-verify) &middot; 1903 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs)
+[veilvoice-verify](Crate-veilvoice-verify) &middot; 1919 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs)
 
 ## Contents
 
@@ -38,7 +38,7 @@ whether it says no.
 
 ## What this file contains
 
-1903 lines defining **44 functions** (0 public), **0 types** and **0 constants**. Everything below is read out of the source, so it cannot disagree with the code.
+1919 lines defining **44 functions** (0 public), **0 types** and **1 constant**. Everything below is read out of the source, so it cannot disagree with the code.
 
 ## What calls what
 
@@ -57,53 +57,53 @@ _Colour key: **helper** -- private to this file._
 %%{init: {"theme":"base","themeVariables":{"background":"#1a1b26","primaryColor":"#1f2335","primaryTextColor":"#c0caf5","primaryBorderColor":"#7aa2f7","secondaryColor":"#16161e","tertiaryColor":"#16161e","lineColor":"#737aa2","textColor":"#c0caf5","mainBkg":"#1f2335","nodeBorder":"#7aa2f7","clusterBkg":"#16161e","clusterBorder":"#2f3549","fontFamily":"ui-monospace, SFMono-Regular, Consolas, monospace","fontSize":"14px"}}}%%
 flowchart TD
     n_the_embedded_key_parses_and_is_the_expected_one["the_embedded_key_parses_and_is_the_<br/>expected_one<br/>line 30"]
-    n_the_embedded_key_carries_no_email_address["the_embedded_key_carries_no_email_<br/>address<br/>line 36"]
-    n_the_fingerprint_constant_is_written_out_not_computed["the_fingerprint_constant_is_written_<br/>out_not_computed<br/>line 51"]
-    n_a_hash_is_found_by_its_file_name["a_hash_is_found_by_its_file_name<br/>line 64"]
-    n_a_binary_mode_star_is_not_part_of_the_name["a_binary_mode_star_is_not_part_of_the_<br/>name<br/>line 76"]
-    n_a_file_that_is_not_listed_is_not_found["a_file_that_is_not_listed_is_not_found<br/>line 88"]
-    n_a_name_that_merely_contains_the_wanted_one_does_not_match["a_name_that_merely_contains_the_<br/>wanted_one_does_not_match<br/>line 94"]
-    n_blank_and_comment_lines_are_skipped["blank_and_comment_lines_are_skipped<br/>line 101"]
-    n_a_malformed_line_is_skipped_rather_than_panicking["a_malformed_line_is_skipped_rather_<br/>than_panicking<br/>line 110"]
-    n_digests_compare_case_insensitively_and_ignore_surrounding_space["digests_compare_case_insensitively_<br/>and_ignore_surrounding_space<br/>line 121"]
-    n_a_signature_that_is_not_openpgp_is_refused["a_signature_that_is_not_openpgp_is_<br/>refused<br/>line 130"]
-    n_an_empty_signature_is_refused["an_empty_signature_is_refused<br/>line 137"]
-    n_an_armoured_block_that_is_not_a_signature_is_refused["an_armoured_block_that_is_not_a_<br/>signature_is_refused<br/>line 143"]
-    n_every_line_printed_by_a_check_goes_through_the_level["every_line_printed_by_a_check_goes_<br/>through_the_level<br/>line 173"]
-    n_nothing_exits_with_an_undocumented_status["nothing_exits_with_an_undocumented_<br/>status<br/>line 248"]
-    n_every_test_that_reads_source_normalises_its_line_endings["every_test_that_reads_source_<br/>normalises_its_line_endings<br/>line 285"]
-    n_searching_for_a_brace_on_its_own_line_fails_against_crlf["searching_for_a_brace_on_its_own_line_<br/>fails_against_crlf<br/>line 317"]
-    n_the_repository_pins_its_line_endings["the_repository_pins_its_line_endings<br/>line 336"]
-    n_a_contents_list_with_nothing_to_check_it_against_is_unusable["a_contents_list_with_nothing_to_check_<br/>it_against_is_unusable<br/>line 406"]
-    n_matches_name["matches_name<br/>line 421"]
-    n_what_is_inside_an_archive_is_counted_rather_than_glanced_at["what_is_inside_an_archive_is_counted_<br/>rather_than_glanced_at<br/>line 1569"]
-    n_tar_on_this_machine["tar_on_this_machine<br/>line 1707"]
+    n_the_embedded_key_carries_only_the_project_address["the_embedded_key_carries_only_the_<br/>project_address<br/>line 36"]
+    n_the_fingerprint_constant_is_written_out_not_computed["the_fingerprint_constant_is_written_<br/>out_not_computed<br/>line 67"]
+    n_a_hash_is_found_by_its_file_name["a_hash_is_found_by_its_file_name<br/>line 80"]
+    n_a_binary_mode_star_is_not_part_of_the_name["a_binary_mode_star_is_not_part_of_the_<br/>name<br/>line 92"]
+    n_a_file_that_is_not_listed_is_not_found["a_file_that_is_not_listed_is_not_found<br/>line 104"]
+    n_a_name_that_merely_contains_the_wanted_one_does_not_match["a_name_that_merely_contains_the_<br/>wanted_one_does_not_match<br/>line 110"]
+    n_blank_and_comment_lines_are_skipped["blank_and_comment_lines_are_skipped<br/>line 117"]
+    n_a_malformed_line_is_skipped_rather_than_panicking["a_malformed_line_is_skipped_rather_<br/>than_panicking<br/>line 126"]
+    n_digests_compare_case_insensitively_and_ignore_surrounding_space["digests_compare_case_insensitively_<br/>and_ignore_surrounding_space<br/>line 137"]
+    n_a_signature_that_is_not_openpgp_is_refused["a_signature_that_is_not_openpgp_is_<br/>refused<br/>line 146"]
+    n_an_empty_signature_is_refused["an_empty_signature_is_refused<br/>line 153"]
+    n_an_armoured_block_that_is_not_a_signature_is_refused["an_armoured_block_that_is_not_a_<br/>signature_is_refused<br/>line 159"]
+    n_every_line_printed_by_a_check_goes_through_the_level["every_line_printed_by_a_check_goes_<br/>through_the_level<br/>line 189"]
+    n_nothing_exits_with_an_undocumented_status["nothing_exits_with_an_undocumented_<br/>status<br/>line 264"]
+    n_every_test_that_reads_source_normalises_its_line_endings["every_test_that_reads_source_<br/>normalises_its_line_endings<br/>line 301"]
+    n_searching_for_a_brace_on_its_own_line_fails_against_crlf["searching_for_a_brace_on_its_own_line_<br/>fails_against_crlf<br/>line 333"]
+    n_the_repository_pins_its_line_endings["the_repository_pins_its_line_endings<br/>line 352"]
+    n_a_contents_list_with_nothing_to_check_it_against_is_unusable["a_contents_list_with_nothing_to_check_<br/>it_against_is_unusable<br/>line 422"]
+    n_matches_name["matches_name<br/>line 437"]
+    n_what_is_inside_an_archive_is_counted_rather_than_glanced_at["what_is_inside_an_archive_is_counted_<br/>rather_than_glanced_at<br/>line 1585"]
+    n_tar_on_this_machine["tar_on_this_machine<br/>line 1723"]
     n_a_contents_list_with_nothing_to_check_it_against_is_unusable --> n_matches_name
     n_what_is_inside_an_archive_is_counted_rather_than_glanced_at --> n_tar_on_this_machine
     click n_the_embedded_key_parses_and_is_the_expected_one href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L30" "open the source"
-    click n_the_embedded_key_carries_no_email_address href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L36" "open the source"
-    click n_the_fingerprint_constant_is_written_out_not_computed href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L51" "open the source"
-    click n_a_hash_is_found_by_its_file_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L64" "open the source"
-    click n_a_binary_mode_star_is_not_part_of_the_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L76" "open the source"
-    click n_a_file_that_is_not_listed_is_not_found href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L88" "open the source"
-    click n_a_name_that_merely_contains_the_wanted_one_does_not_match href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L94" "open the source"
-    click n_blank_and_comment_lines_are_skipped href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L101" "open the source"
-    click n_a_malformed_line_is_skipped_rather_than_panicking href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L110" "open the source"
-    click n_digests_compare_case_insensitively_and_ignore_surrounding_space href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L121" "open the source"
-    click n_a_signature_that_is_not_openpgp_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L130" "open the source"
-    click n_an_empty_signature_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L137" "open the source"
-    click n_an_armoured_block_that_is_not_a_signature_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L143" "open the source"
-    click n_every_line_printed_by_a_check_goes_through_the_level href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L173" "open the source"
-    click n_nothing_exits_with_an_undocumented_status href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L248" "open the source"
-    click n_every_test_that_reads_source_normalises_its_line_endings href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L285" "open the source"
-    click n_searching_for_a_brace_on_its_own_line_fails_against_crlf href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L317" "open the source"
-    click n_the_repository_pins_its_line_endings href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L336" "open the source"
-    click n_a_contents_list_with_nothing_to_check_it_against_is_unusable href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L406" "open the source"
-    click n_matches_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L421" "open the source"
-    click n_what_is_inside_an_archive_is_counted_rather_than_glanced_at href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1569" "open the source"
-    click n_tar_on_this_machine href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1707" "open the source"
+    click n_the_embedded_key_carries_only_the_project_address href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L36" "open the source"
+    click n_the_fingerprint_constant_is_written_out_not_computed href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L67" "open the source"
+    click n_a_hash_is_found_by_its_file_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L80" "open the source"
+    click n_a_binary_mode_star_is_not_part_of_the_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L92" "open the source"
+    click n_a_file_that_is_not_listed_is_not_found href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L104" "open the source"
+    click n_a_name_that_merely_contains_the_wanted_one_does_not_match href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L110" "open the source"
+    click n_blank_and_comment_lines_are_skipped href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L117" "open the source"
+    click n_a_malformed_line_is_skipped_rather_than_panicking href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L126" "open the source"
+    click n_digests_compare_case_insensitively_and_ignore_surrounding_space href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L137" "open the source"
+    click n_a_signature_that_is_not_openpgp_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L146" "open the source"
+    click n_an_empty_signature_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L153" "open the source"
+    click n_an_armoured_block_that_is_not_a_signature_is_refused href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L159" "open the source"
+    click n_every_line_printed_by_a_check_goes_through_the_level href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L189" "open the source"
+    click n_nothing_exits_with_an_undocumented_status href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L264" "open the source"
+    click n_every_test_that_reads_source_normalises_its_line_endings href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L301" "open the source"
+    click n_searching_for_a_brace_on_its_own_line_fails_against_crlf href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L333" "open the source"
+    click n_the_repository_pins_its_line_endings href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L352" "open the source"
+    click n_a_contents_list_with_nothing_to_check_it_against_is_unusable href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L422" "open the source"
+    click n_matches_name href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L437" "open the source"
+    click n_what_is_inside_an_archive_is_counted_rather_than_glanced_at href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1585" "open the source"
+    click n_tar_on_this_machine href "https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1723" "open the source"
     classDef helper fill:#1f2335,stroke:#bb9af7,color:#c0caf5
-    class n_the_embedded_key_parses_and_is_the_expected_one,n_the_embedded_key_carries_no_email_address,n_the_fingerprint_constant_is_written_out_not_computed,n_a_hash_is_found_by_its_file_name,n_a_binary_mode_star_is_not_part_of_the_name,n_a_file_that_is_not_listed_is_not_found,n_a_name_that_merely_contains_the_wanted_one_does_not_match,n_blank_and_comment_lines_are_skipped,n_a_malformed_line_is_skipped_rather_than_panicking,n_digests_compare_case_insensitively_and_ignore_surrounding_space,n_a_signature_that_is_not_openpgp_is_refused,n_an_empty_signature_is_refused,n_an_armoured_block_that_is_not_a_signature_is_refused,n_every_line_printed_by_a_check_goes_through_the_level,n_nothing_exits_with_an_undocumented_status,n_every_test_that_reads_source_normalises_its_line_endings,n_searching_for_a_brace_on_its_own_line_fails_against_crlf,n_the_repository_pins_its_line_endings,n_a_contents_list_with_nothing_to_check_it_against_is_unusable,n_matches_name,n_what_is_inside_an_archive_is_counted_rather_than_glanced_at,n_tar_on_this_machine helper
+    class n_the_embedded_key_parses_and_is_the_expected_one,n_the_embedded_key_carries_only_the_project_address,n_the_fingerprint_constant_is_written_out_not_computed,n_a_hash_is_found_by_its_file_name,n_a_binary_mode_star_is_not_part_of_the_name,n_a_file_that_is_not_listed_is_not_found,n_a_name_that_merely_contains_the_wanted_one_does_not_match,n_blank_and_comment_lines_are_skipped,n_a_malformed_line_is_skipped_rather_than_panicking,n_digests_compare_case_insensitively_and_ignore_surrounding_space,n_a_signature_that_is_not_openpgp_is_refused,n_an_empty_signature_is_refused,n_an_armoured_block_that_is_not_a_signature_is_refused,n_every_line_printed_by_a_check_goes_through_the_level,n_nothing_exits_with_an_undocumented_status,n_every_test_that_reads_source_normalises_its_line_endings,n_searching_for_a_brace_on_its_own_line_fails_against_crlf,n_the_repository_pins_its_line_endings,n_a_contents_list_with_nothing_to_check_it_against_is_unusable,n_matches_name,n_what_is_inside_an_archive_is_counted_rather_than_glanced_at,n_tar_on_this_machine helper
     subgraph chart_key ["Key"]
         direction LR
         key_helper["helper: private to this file"]
@@ -118,46 +118,47 @@ flowchart TD
 | Item | Line | Documentation |
 |---|---:|---|
 | `the_embedded_key_parses_and_is_the_expected_one` <sub>fn</sub> | [30](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L30) |  |
-| `the_embedded_key_carries_no_email_address` <sub>fn</sub> | [36](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L36) |  |
-| `the_fingerprint_constant_is_written_out_not_computed` <sub>fn</sub> | [51](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L51) |  |
-| `a_hash_is_found_by_its_file_name` <sub>fn</sub> | [64](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L64) |  |
-| `a_binary_mode_star_is_not_part_of_the_name` <sub>fn</sub> | [76](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L76) |  |
-| `a_file_that_is_not_listed_is_not_found` <sub>fn</sub> | [88](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L88) |  |
-| `a_name_that_merely_contains_the_wanted_one_does_not_match` <sub>fn</sub> | [94](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L94) |  |
-| `blank_and_comment_lines_are_skipped` <sub>fn</sub> | [101](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L101) |  |
-| `a_malformed_line_is_skipped_rather_than_panicking` <sub>fn</sub> | [110](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L110) |  |
-| `digests_compare_case_insensitively_and_ignore_surrounding_space` <sub>fn</sub> | [121](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L121) |  |
-| `a_signature_that_is_not_openpgp_is_refused` <sub>fn</sub> | [130](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L130) |  |
-| `an_empty_signature_is_refused` <sub>fn</sub> | [137](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L137) |  |
-| `an_armoured_block_that_is_not_a_signature_is_refused` <sub>fn</sub> | [143](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L143) |  |
-| `every_line_printed_by_a_check_goes_through_the_level` <sub>fn</sub> | [173](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L173) | Nothing may print without asking the level first. |
-| `nothing_exits_with_an_undocumented_status` <sub>fn</sub> | [248](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L248) | Every exit this program can take is one of the documented statuses. |
-| `every_test_that_reads_source_normalises_its_line_endings` <sub>fn</sub> | [285](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L285) | F-72. |
-| `searching_for_a_brace_on_its_own_line_fails_against_crlf` <sub>fn</sub> | [317](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L317) | The failure mode itself, so it is on record as reachable rather than theoretical. |
-| `the_repository_pins_its_line_endings` <sub>fn</sub> | [336](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L336) | .gitattributes exists and pins text to LF. |
-| `the_contents_list_is_verified_before_it_is_parsed` <sub>fn</sub> | [369](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L369) | Roadmap item 97. |
-| `a_release_without_a_contents_list_is_not_a_failure` <sub>fn</sub> | [392](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L392) | A release that published no contents list is still checkable. |
-| `a_contents_list_with_nothing_to_check_it_against_is_unusable` <sub>fn</sub> | [406](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L406) | A contents list with no signed hash list beside it cannot be used, and "cannot be used" is reported rather than quietly skipped. |
-| `matches_name` <sub>fn</sub> | [421](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L421) | A name for a Manifest, for a failing assertion to print. |
-| `a_gnupg_that_cannot_run_is_never_counted_against_the_release` <sub>fn</sub> | [436](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L436) | Roadmap item 97. |
-| `a_named_directory_that_is_not_there_is_refused_before_anything_is_searched` <sub>fn</sub> | [472](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L472) | F-108. |
-| `no_interface_string_has_a_gap_where_a_line_continuation_belongs` <sub>fn</sub> | [522](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L522) | No interface string carries a run of spaces left behind by its own source indentation. |
-| `every_command_line_drawing_is_shown_in_the_readme` <sub>fn</sub> | [636](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L636) | Nothing a reader is meant to type still names a veilvoice-verify program. |
-| `every_tab_has_a_picture_in_the_readme_and_on_the_website` <sub>fn</sub> | [684](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L684) | Every tab the window shows has a picture in the README and on the website. |
-| `the_readme_counts_the_window_tabs_the_window_actually_has` <sub>fn</sub> | [732](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L732) | The README's count of the window's tabs is the number of tabs there are. |
-| `no_page_tells_a_reader_to_run_a_program_that_no_longer_exists` <sub>fn</sub> | [785](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L785) |  |
-| `no_desktop_test_opens_a_device_a_dialog_or_a_window` <sub>fn</sub> | [940](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L940) | No test in the desktop crate may open a device, a dialog or a window. |
-| `only_the_session_builds_a_recorder` <sub>fn</sub> | [1064](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1064) | F-166. |
-| `the_desktop_starts_a_live_session_in_exactly_one_place` <sub>fn</sub> | [1138](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1138) | Roadmap item 130. |
-| `no_audio_callback_allocates_or_blocks` <sub>fn</sub> | [1246](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1246) | Roadmap item 126. |
-| `the_key_a_download_carries_is_never_used_to_check_anything` <sub>fn</sub> | [1404](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1404) | Roadmap item 164. |
-| `the_carried_key_is_looked_at_before_anything_is_checked` <sub>fn</sub> | [1440](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1440) | Roadmap item 164. |
-| `an_archive_is_checked_against_the_signed_list_before_it_is_opened` <sub>fn</sub> | [1479](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1479) | Roadmap item 164. |
-| `nothing_that_reads_an_archive_ever_writes_one_out` <sub>fn</sub> | [1514](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1514) | Roadmap item 164. |
-| `what_is_inside_an_archive_is_counted_rather_than_glanced_at` <sub>fn</sub> | [1569](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1569) | Roadmap item 164. |
-| `an_installer_is_checked_whole_and_not_counted_against_the_contents_list` <sub>fn</sub> | [1664](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1664) | The installers a release publishes beside its archives, the two MSIs, the AppImage and the RPMs, are found, checked whole and never opened. |
-| `tar_on_this_machine` <sub>fn</sub> | [1707](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1707) | A tar to run, if this machine has one. |
-| `the_machine_pass_never_runs_a_program_it_finds` <sub>fn</sub> | [1728](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1728) | Roadmap item 164. |
-| `the_remembered_record_says_in_itself_that_it_is_not_evidence` <sub>fn</sub> | [1769](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1769) | Roadmap item 164. |
-| `a_question_about_the_program_is_answered_wherever_it_is_asked` <sub>fn</sub> | [1795](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1795) | F-228. |
-| `verify_install_goes_through_the_one_routine_that_stages_and_renames` <sub>fn</sub> | [1881](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1881) | verify install puts binaries in place through the one routine that stages. |
+| `the_embedded_key_carries_only_the_project_address` <sub>fn</sub> | [36](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L36) |  |
+| `PROJECT_ADDRESS_UID` <sub>const</sub> | [64](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L64) | The one user ID with an address that the published key carries, beside the bare pseudonym tilas01. |
+| `the_fingerprint_constant_is_written_out_not_computed` <sub>fn</sub> | [67](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L67) |  |
+| `a_hash_is_found_by_its_file_name` <sub>fn</sub> | [80](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L80) |  |
+| `a_binary_mode_star_is_not_part_of_the_name` <sub>fn</sub> | [92](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L92) |  |
+| `a_file_that_is_not_listed_is_not_found` <sub>fn</sub> | [104](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L104) |  |
+| `a_name_that_merely_contains_the_wanted_one_does_not_match` <sub>fn</sub> | [110](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L110) |  |
+| `blank_and_comment_lines_are_skipped` <sub>fn</sub> | [117](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L117) |  |
+| `a_malformed_line_is_skipped_rather_than_panicking` <sub>fn</sub> | [126](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L126) |  |
+| `digests_compare_case_insensitively_and_ignore_surrounding_space` <sub>fn</sub> | [137](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L137) |  |
+| `a_signature_that_is_not_openpgp_is_refused` <sub>fn</sub> | [146](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L146) |  |
+| `an_empty_signature_is_refused` <sub>fn</sub> | [153](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L153) |  |
+| `an_armoured_block_that_is_not_a_signature_is_refused` <sub>fn</sub> | [159](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L159) |  |
+| `every_line_printed_by_a_check_goes_through_the_level` <sub>fn</sub> | [189](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L189) | Nothing may print without asking the level first. |
+| `nothing_exits_with_an_undocumented_status` <sub>fn</sub> | [264](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L264) | Every exit this program can take is one of the documented statuses. |
+| `every_test_that_reads_source_normalises_its_line_endings` <sub>fn</sub> | [301](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L301) | F-72. |
+| `searching_for_a_brace_on_its_own_line_fails_against_crlf` <sub>fn</sub> | [333](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L333) | The failure mode itself, so it is on record as reachable rather than theoretical. |
+| `the_repository_pins_its_line_endings` <sub>fn</sub> | [352](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L352) | .gitattributes exists and pins text to LF. |
+| `the_contents_list_is_verified_before_it_is_parsed` <sub>fn</sub> | [385](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L385) | Roadmap item 97. |
+| `a_release_without_a_contents_list_is_not_a_failure` <sub>fn</sub> | [408](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L408) | A release that published no contents list is still checkable. |
+| `a_contents_list_with_nothing_to_check_it_against_is_unusable` <sub>fn</sub> | [422](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L422) | A contents list with no signed hash list beside it cannot be used, and "cannot be used" is reported rather than quietly skipped. |
+| `matches_name` <sub>fn</sub> | [437](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L437) | A name for a Manifest, for a failing assertion to print. |
+| `a_gnupg_that_cannot_run_is_never_counted_against_the_release` <sub>fn</sub> | [452](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L452) | Roadmap item 97. |
+| `a_named_directory_that_is_not_there_is_refused_before_anything_is_searched` <sub>fn</sub> | [488](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L488) | F-108. |
+| `no_interface_string_has_a_gap_where_a_line_continuation_belongs` <sub>fn</sub> | [538](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L538) | No interface string carries a run of spaces left behind by its own source indentation. |
+| `every_command_line_drawing_is_shown_in_the_readme` <sub>fn</sub> | [652](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L652) | Nothing a reader is meant to type still names a veilvoice-verify program. |
+| `every_tab_has_a_picture_in_the_readme_and_on_the_website` <sub>fn</sub> | [700](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L700) | Every tab the window shows has a picture in the README and on the website. |
+| `the_readme_counts_the_window_tabs_the_window_actually_has` <sub>fn</sub> | [748](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L748) | The README's count of the window's tabs is the number of tabs there are. |
+| `no_page_tells_a_reader_to_run_a_program_that_no_longer_exists` <sub>fn</sub> | [801](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L801) |  |
+| `no_desktop_test_opens_a_device_a_dialog_or_a_window` <sub>fn</sub> | [956](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L956) | No test in the desktop crate may open a device, a dialog or a window. |
+| `only_the_session_builds_a_recorder` <sub>fn</sub> | [1080](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1080) | F-166. |
+| `the_desktop_starts_a_live_session_in_exactly_one_place` <sub>fn</sub> | [1154](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1154) | Roadmap item 130. |
+| `no_audio_callback_allocates_or_blocks` <sub>fn</sub> | [1262](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1262) | Roadmap item 126. |
+| `the_key_a_download_carries_is_never_used_to_check_anything` <sub>fn</sub> | [1420](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1420) | Roadmap item 164. |
+| `the_carried_key_is_looked_at_before_anything_is_checked` <sub>fn</sub> | [1456](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1456) | Roadmap item 164. |
+| `an_archive_is_checked_against_the_signed_list_before_it_is_opened` <sub>fn</sub> | [1495](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1495) | Roadmap item 164. |
+| `nothing_that_reads_an_archive_ever_writes_one_out` <sub>fn</sub> | [1530](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1530) | Roadmap item 164. |
+| `what_is_inside_an_archive_is_counted_rather_than_glanced_at` <sub>fn</sub> | [1585](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1585) | Roadmap item 164. |
+| `an_installer_is_checked_whole_and_not_counted_against_the_contents_list` <sub>fn</sub> | [1680](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1680) | The installers a release publishes beside its archives, the two MSIs, the AppImage and the RPMs, are found, checked whole and never opened. |
+| `tar_on_this_machine` <sub>fn</sub> | [1723](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1723) | A tar to run, if this machine has one. |
+| `the_machine_pass_never_runs_a_program_it_finds` <sub>fn</sub> | [1744](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1744) | Roadmap item 164. |
+| `the_remembered_record_says_in_itself_that_it_is_not_evidence` <sub>fn</sub> | [1785](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1785) | Roadmap item 164. |
+| `a_question_about_the_program_is_answered_wherever_it_is_asked` <sub>fn</sub> | [1811](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1811) | F-228. |
+| `verify_install_goes_through_the_one_routine_that_stages_and_renames` <sub>fn</sub> | [1897](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/tests.rs#L1897) | verify install puts binaries in place through the one routine that stages. |

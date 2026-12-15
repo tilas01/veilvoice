@@ -88,6 +88,33 @@ the package. The fuzz targets stay outside, as F-331 explains.
 the workspace setting is removed or weakened to `deny`, or if any member,
 including one added later, does not opt in. Its `--self-test` proves each case.
 
+### F-353: the published signing key did not name the address commits are signed from
+
+**Where:** `shared-assets/veilvoice-signing-key.asc`, which the verifier and the
+window compile in and the website publishes.
+
+**What happened:** commits have been signed as `tilas01
+<maintainer@veilvoice.dev>` since that address was added to the key, but the
+copy published here was exported before then and carried only the user ID
+`tilas01`. The integrity protection service's copy had three, the GitHub
+noreply address among them. A reader
+checking a commit against the key published here could not match its address.
+The primary key and the signing subkey were the same in both, so no signature
+check was affected.
+
+**Fix:** the key is exported again with two user IDs, `tilas01` and `tilas01
+<maintainer@veilvoice.dev>`, and that one file is now published here, by the
+website and by the integrity protection service. The verifier's pseudonym test
+allowed no address at all; it now allows exactly those two user IDs and refuses
+anything else. The fingerprint is unchanged.
+
+**Regression test:** `tools/audit/published_key.py`, in the check list, reads
+the user IDs from the key's packets without GnuPG and fails unless they are
+exactly `tilas01` and the commit address, and
+`the_embedded_key_carries_only_the_project_address` refuses anything else
+in the compiled-in copy. The script's `--self-test` covers both packet header
+formats, every length form a key uses and five kinds of broken key.
+
 ## The forty-second round: the open pull requests, branches and scanning alerts
 
 Every open pull request, every branch but `main` and every code scanning and
@@ -13248,7 +13275,7 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and fifty-two defects found and fixed (F-1 to F-352), across
+**Three hundred and fifty-three defects found and fixed (F-1 to F-353), across
 forty-three rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the
