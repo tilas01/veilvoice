@@ -1,13 +1,16 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# VeilVoice
+<div align="center">
+  <a href="https://veilvoice.dev/"><img src="https://github.com/tilas01/veilvoice/raw/main/shared-assets/icon-animated.gif" width="128" height="128" alt="VeilVoice icon"></a>
+  <h1>VeilVoice</h1>
+  <p><strong>Irreversible voice de-identification, fully offline.</strong></p>
+  <p><a href="https://veilvoice.dev/">veilvoice.dev</a></p>
+</div>
 
 <!-- A GIF because every client that shows a README can draw one; a client
      that will not animate it shows the first frame. assets/generate.py
      draws it, and CI fails if the file and the generator disagree. -->
 ![VeilVoice: irreversible voice de-identification](shared-assets/banner.gif)
-
-**Irreversible voice de-identification, fully offline.**
 
 ### → [veilvoice.dev](https://veilvoice.dev/)
 
