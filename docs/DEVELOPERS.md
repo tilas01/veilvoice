@@ -251,6 +251,7 @@ And what it then checks:
 - **the Store and package icons are the right sizes**: `python tools/package/icons.py --self-test`
 - **the winget manifests are written from the signed hash list**: `python tools/package/winget.py --self-test`
 - **artwork matches its generator**: `python assets/generate.py --check`
+- **verify.py refuses an argument it does not know**: `python tools/verify.py --self-test`
 - **the release cards match CHANGELOG.md**: `python tools/release/card.py --check`
 - **no screenshot has a capture border**: `python tools/shots/crop.py --check`
 - **no screenshot has empty space below its content**: `python tools/shots/fit.py --check`

@@ -4,6 +4,11 @@
 
     python tools/verify.py            # regenerate, then check
     python tools/verify.py --check    # check only, exactly as CI does
+    python tools/verify.py --quick    # as either, without the three cargo steps
+
+Any other argument is refused with a usage line and exit status 2, before
+anything runs. A mistyped `--chek` used to be ignored, so the run regenerated
+and staged the whole tree when the person had asked only to check it (F-351).
 
 # Why this exists
 
@@ -28,6 +33,7 @@ The website, its search index and its pages are built and checked in
 tilas01/veilvoice-website, against a checkout of this repository.
 """
 
+import argparse
 import os
 import subprocess
 import sys
@@ -462,6 +468,10 @@ CHECKS = [
     ("the winget manifests are written from the signed hash list",
      [sys.executable, "tools/package/winget.py", "--self-test"]),
     ("artwork matches its generator", [sys.executable, "assets/generate.py", "--check"]),
+    # F-351. A mistyped option used to be ignored, and the run regenerated and
+    # staged the tree when only a check had been asked for.
+    ("verify.py refuses an argument it does not know",
+     [sys.executable, "tools/verify.py", "--self-test"]),
     # Roadmap item 183. The card is the release's own entry drawn as a
     # picture, so it goes stale the moment the entry is edited, and a picture
     # of the wrong release is worse than no picture.
@@ -561,7 +571,64 @@ CARGO = [
 ]
 
 
+def parse_args(argv):
+    """The options, or a usage line and exit status 2 for anything else.
+
+    `allow_abbrev=False` because a prefix is a guess: `--che` reading as
+    `--check` is harmless today and would not be once a second option starts
+    with the same letters. `--self-test` is for the check list below and runs
+    nothing but this function.
+    """
+    parser = argparse.ArgumentParser(
+        prog="tools/verify.py", allow_abbrev=False,
+        description="Regenerate everything generated, then run every check.")
+    parser.add_argument("--check", action="store_true",
+                        help="check only, exactly as CI does; writes nothing")
+    parser.add_argument("--quick", action="store_true",
+                        help="leave out the three cargo steps")
+    parser.add_argument("--self-test", action="store_true",
+                        help="prove this argument parsing, then stop")
+    return parser.parse_args(argv)
+
+
+def self_test():
+    """F-351: an argument this file does not know stops it before it starts."""
+    def status(argv):
+        try:
+            parse_args(argv)
+        except SystemExit as stop:
+            return stop.code
+        return 0
+
+    with open(os.devnull, "w") as quiet:
+        saved = sys.stdout, sys.stderr
+        sys.stdout = sys.stderr = quiet
+        try:
+            results = {
+                "--check": status(["--check"]),
+                "--quick --check": status(["--quick", "--check"]),
+                "--chek": status(["--chek"]),
+                "--che": status(["--che"]),
+                "check": status(["check"]),
+                "--help": status(["--help"]),
+            }
+        finally:
+            sys.stdout, sys.stderr = saved
+    expected = {"--check": 0, "--quick --check": 0, "--chek": 2, "--che": 2,
+                "check": 2, "--help": 0}
+    wrong = [name for name in expected if results[name] != expected[name]]
+    for name in wrong:
+        print("tools/verify.py %s exited %s, expected %s"
+              % (name, results[name], expected[name]))
+    if not wrong:
+        print("unknown arguments are refused before anything runs")
+    return 1 if wrong else 0
+
+
 def main():
+    args = parse_args(sys.argv[1:])
+    if args.self_test:
+        return self_test()
     root = repo_root()
 
     # Before anything runs, because a generator order that is wrong wastes the
@@ -578,7 +645,7 @@ def main():
               "dependency it describes is no longer real.")
         return 1
 
-    check_only = "--check" in sys.argv
+    check_only = args.check
     # `--quick` runs everything except the three cargo steps. Those are most of
     # the wall time and almost none of the failures: what actually reaches CI
     # red, twice in one afternoon, is a generated file left behind by a commit
@@ -586,7 +653,7 @@ def main():
     # tree, so adding one and not regenerating is enough. This is the check to
     # run before a push that touches no Rust; `tools/verify.py` whole is still
     # the one to run before a release.
-    quick = "--quick" in sys.argv
+    quick = args.quick
     failed = []
 
     touched = []

@@ -38,6 +38,34 @@ recorded as such rather than as a promise to be redeemed later. An outside
 reviewer would still be worth having. The difference is that their absence is no
 longer offered as the explanation for anything.
 
+## The forty-third round: a second reader's audit of main
+
+An audit of main at 8e9f814 from outside this repository, on 2026-12-15. It
+found main's CI red because the forty-second round was written up without
+regenerating `docs/MEASURED.md`, which d5a3ff80 put right, and three stale
+paths left by the website's move, fixed in the same commit. The finding below
+is the one that needed code.
+
+### F-351: `tools/verify.py` ran in full on an argument it did not know
+
+**Where:** `tools/verify.py`.
+
+**What happened:** the options were read with `"--check" in sys.argv`, so
+anything else on the command line was ignored. `python tools/verify.py --chek`,
+or `--help`, regenerated every generated file and ran `git add -A` over the
+tree, when the person had asked for a check that writes nothing or for the
+usage text.
+
+**Fix:** the options go through `argparse` with prefixes turned off, so an
+unknown argument or a shortened one stops the run with a usage line and exit
+status 2 before anything is written, and `--help` prints the options and
+stops.
+
+**Regression test:** `tools/verify.py --self-test`, which the check list runs
+as "verify.py refuses an argument it does not know". It passes `--check`,
+`--quick --check` and `--help`, and requires `--chek`, `--che` and a bare
+`check` to be refused.
+
 ## The forty-second round: the open pull requests, branches and scanning alerts
 
 Every open pull request, every branch but `main` and every code scanning and
@@ -13198,8 +13226,8 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and fifty defects found and fixed (F-1 to F-350), across
-forty-two rounds.** Sixty of them, from the earliest rounds, are written up together in
+**Three hundred and fifty-one defects found and fixed (F-1 to F-351), across
+forty-three rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the
 breakdown that used to stand in this place was written when there were seven
