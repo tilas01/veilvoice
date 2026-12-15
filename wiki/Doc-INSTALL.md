@@ -39,7 +39,7 @@ Everything below rests on one value:
 ```
 
 That is the OpenPGP key VeilVoice releases are signed with. It is published in
-[`README.md`](Doc-README), on
+[`README.md`](Doc-README.md), on
 [the website](https://veilvoice.dev/), in the wiki, and in every
 release's notes, and it is **hardcoded in the install scripts** rather than
 fetched, because a fingerprint you download alongside the thing it is meant to
@@ -425,12 +425,12 @@ server or a container often does not. On Debian and Ubuntu the package is
 ### If you want to compare your build against the published one
 
 A build from the same source is not automatically byte-for-byte identical to
-the release, and [REPRODUCIBLE_BUILDS.md](Doc-REPRODUCIBLE-BUILDS) explains what
+the release, and [REPRODUCIBLE_BUILDS.md](Doc-REPRODUCIBLE-BUILDS.md) explains what
 has to match for it to be and how to check.
 
 ### If you want to work on it
 
-[CONTRIBUTING.md](Doc-CONTRIBUTING) covers the test suite, the checks that run
+[CONTRIBUTING.md](Doc-CONTRIBUTING.md) covers the test suite, the checks that run
 before a push, and the house rules. The build above is the same one, so nothing
 here has to be undone first.
 
@@ -573,7 +573,7 @@ Recorded here rather than left for you to discover:
   Running it found one defect, F-79, in what it says rather than in what it
   checks. macOS is still unrun, and its `sh` is not Linux's.
 - **The packaged installers are at different stages.** The `.deb` and `.rpm`
-  packages have been built, and [`PACKAGING.md`](Doc-PACKAGING) keeps a table of
+  packages have been built, and [`PACKAGING.md`](Doc-PACKAGING.md) keeps a table of
   which formats have been built and which installed. FreeBSD, OpenBSD and
   NetBSD archives are built with each release. macOS Intel and Apple Silicon
   are separate builds, and a single Windows executable covers 10 and 11.

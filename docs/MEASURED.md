@@ -34,7 +34,7 @@ it beside the workspace members for the same reason.
 | Tests, measured by running them | 2000 |
 | Crates in the workspace | 13 |
 | Functional lines of Rust | 79258 |
-| Findings written up in the audit | 353 |
-| Highest finding number used | 353 |
+| Findings written up in the audit | 355 |
+| Highest finding number used | 355 |
 | Audit rounds, as the verdict states them | forty-three |
 | Measured on | `x86_64-unknown-linux-gnu` |

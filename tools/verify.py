@@ -479,6 +479,12 @@ CHECKS = [
     ("that guard catches each way of losing it",
      [sys.executable, "tools/audit/unsafe_lints.py", "--self-test"]),
     # F-353. The published key had fallen behind the address commits are made from.
+    # F-354. A link between documents breaks quietly when a file is renamed
+    # or moved to another repository, and nothing that builds the code sees it.
+    ("every link between the Markdown files leads somewhere",
+     [sys.executable, "tools/audit/md_links.py"]),
+    ("the link reader catches each kind of broken link",
+     [sys.executable, "tools/audit/md_links.py", "--self-test"]),
     ("the published key names the commit address",
      [sys.executable, "tools/audit/published_key.py"]),
     ("the key reader finds what is there and nothing else",

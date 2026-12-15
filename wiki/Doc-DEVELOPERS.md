@@ -11,13 +11,13 @@
 
 # Working on VeilVoice: the shape of the repository
 
-This is the developer's way in. It is not the user guide ([`docs/USER_GUIDE.md`](Doc-USER-GUIDE)) and not the reference (a page for every crate and every file, in the wiki and on the website). It is the part in between: what is where, what the build will refuse to let you do, and which file to open for the change you came to make.
+This is the developer's way in. It is not the user guide ([`docs/USER_GUIDE.md`](Doc-USER-GUIDE.md)) and not the reference (a page for every crate and every file, in the wiki and on the website). It is the part in between: what is where, what the build will refuse to let you do, and which file to open for the change you came to make.
 
 If you are reading this to work out whether you can understand this codebase without asking anybody: that is what it is for, and so is the rest of the documentation. Every claim below is generated from the tree, so it cannot describe a repository that no longer exists.
 
 ## Two programs, one engine
 
-`veilvoice` is the command line and `veilvoice-gui` is the window. They are the only two binaries, and both are built from the same crates: the window is not a wrapper around the command line, and neither shells out to the other. What each one has that the other does not, and why, is [`docs/COMMANDS.md`](Doc-COMMANDS).
+`veilvoice` is the command line and `veilvoice-gui` is the window. They are the only two binaries, and both are built from the same crates: the window is not a wrapper around the command line, and neither shells out to the other. What each one has that the other does not, and why, is [`docs/COMMANDS.md`](Doc-COMMANDS.md).
 
 The verifier is folded into both rather than shipped as a third binary, so a release is checked by the program it ships beside. `crates/veilvoice-verify/src/lib.rs` says what that cost and why it was worth it.
 
@@ -90,7 +90,7 @@ Six observers behind one interface, each of which says what it cannot see on the
 
 ### Change the website or the documentation
 
-[`docs/WEBSITE.md`](Doc-WEBSITE), [`tools/verify.py`](https://github.com/tilas01/veilvoice/blob/main/tools/verify.py)
+[`docs/WEBSITE.md`](Doc-WEBSITE.md), [`tools/verify.py`](https://github.com/tilas01/veilvoice/blob/main/tools/verify.py)
 
 Nothing in `docs/files/` is written by hand. The first says where the website is built, which is tilas01/veilvoice-website; the second runs every generator here in dependency order and then checks the result.
 
@@ -102,7 +102,7 @@ Nothing in `docs/files/` is written by hand. The first says where the website is
 
 ## The rules, and why they are rules
 
-The long version is [`docs/CONTRIBUTING.md`](Doc-CONTRIBUTING). These are the ones that will stop a change getting in.
+The long version is [`docs/CONTRIBUTING.md`](Doc-CONTRIBUTING.md). These are the ones that will stop a change getting in.
 
 **No `unsafe`, anywhere.** Every crate carries `#![forbid(unsafe_code)]`. It is a publicly stated promise and it is load bearing: it is why a memory-safety claim about this program is checkable rather than a matter of trust. A feature that needs `unsafe` is a feature this project does not have, and two of them are named on the roadmap for exactly that reason.
 
@@ -136,6 +136,7 @@ Each of these is a script that fails a build and names the line. They are listed
 | [`tools/audit/fixtures.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/fixtures.py) | A file the build needs is in the commit, not merely on the machine that wrote it |
 | [`tools/audit/hidden_text.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/hidden_text.py) | No tracked file carries text a reader cannot see |
 | [`tools/audit/job_limits.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/job_limits.py) | Every job in every workflow says how long it is allowed to take |
+| [`tools/audit/md_links.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/md_links.py) | Every link inside the repository's Markdown leads somewhere |
 | [`tools/audit/network_claims.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/network_claims.py) | The manual names every command that reaches the network |
 | [`tools/audit/network_wording.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/network_wording.py) | No sentence a reader sees may claim more about the network than is true |
 | [`tools/audit/old_address.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/old_address.py) | Nothing in the repository points at the website's old GitHub Pages address |
@@ -155,7 +156,7 @@ Each of these is a script that fails a build and names the line. They are listed
 | [`tools/audit/wording.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/wording.py) | Every sentence a person reads is spelt, built and pitched the way a careful |
 | [`tools/audit/workflows.py`](https://github.com/tilas01/veilvoice/blob/main/tools/audit/workflows.py) | The workflows and the Dependabot configuration pass zizmor, and stay hardened |
 
-Every one of them was written after something got through. The reasoning is in [`docs/AUDIT.md`](Doc-AUDIT) under a finding number, which is worth reading before deciding a guard is unnecessary.
+Every one of them was written after something got through. The reasoning is in [`docs/AUDIT.md`](Doc-AUDIT.md) under a finding number, which is worth reading before deciding a guard is unnecessary.
 
 ## Running the checks
 
@@ -259,6 +260,8 @@ And what it then checks:
 - **verify.py refuses an argument it does not know**: `python tools/verify.py --self-test`
 - **every package forbids unsafe code in every target**: `python tools/audit/unsafe_lints.py`
 - **that guard catches each way of losing it**: `python tools/audit/unsafe_lints.py --self-test`
+- **every link between the Markdown files leads somewhere**: `python tools/audit/md_links.py`
+- **the link reader catches each kind of broken link**: `python tools/audit/md_links.py --self-test`
 - **the published key names the commit address**: `python tools/audit/published_key.py`
 - **the key reader finds what is there and nothing else**: `python tools/audit/published_key.py --self-test`
 - **the release cards match CHANGELOG.md**: `python tools/release/card.py --check`
@@ -296,9 +299,9 @@ Add to them rather than replacing them. If a comment has become wrong, the fix i
 
 ## Where to read next
 
-- [`docs/CONTRIBUTING.md`](Doc-CONTRIBUTING): building, the house style, and what a change has to pass.
-- [`docs/COMMANDS.md`](Doc-COMMANDS): every command, and the same job in the window.
-- [`docs/WEBSITE.md`](Doc-WEBSITE): both editions of the site and the script that writes each page.
-- [`docs/AUDIT.md`](Doc-AUDIT): every defect found and fixed, in order, which is the fastest way to learn what this code is careful about.
-- [`docs/USING_THE_CRATES.md`](Doc-USING-THE-CRATES): depending on one of these crates from your own project.
-- [`ROADMAP.md`](Doc-ROADMAP): what is done, what is next, and what is deliberately not being done.
+- [`docs/CONTRIBUTING.md`](Doc-CONTRIBUTING.md): building, the house style, and what a change has to pass.
+- [`docs/COMMANDS.md`](Doc-COMMANDS.md): every command, and the same job in the window.
+- [`docs/WEBSITE.md`](Doc-WEBSITE.md): both editions of the site and the script that writes each page.
+- [`docs/AUDIT.md`](Doc-AUDIT.md): every defect found and fixed, in order, which is the fastest way to learn what this code is careful about.
+- [`docs/USING_THE_CRATES.md`](Doc-USING-THE-CRATES.md): depending on one of these crates from your own project.
+- [`ROADMAP.md`](Doc-ROADMAP.md): what is done, what is next, and what is deliberately not being done.

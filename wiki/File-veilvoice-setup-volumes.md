@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-setup/src/volumes.rs`
 
-[veilvoice-setup](Crate-veilvoice-setup) &middot; 642 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-setup/src/volumes.rs)
+[veilvoice-setup](Crate-veilvoice-setup.md) &middot; 642 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-setup/src/volumes.rs)
 
 ## Contents
 

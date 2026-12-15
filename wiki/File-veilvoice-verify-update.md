@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-verify/src/update.rs`
 
-[veilvoice-verify](Crate-veilvoice-verify) &middot; 1651 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/update.rs)
+[veilvoice-verify](Crate-veilvoice-verify.md) &middot; 1651 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/update.rs)
 
 ## Contents
 

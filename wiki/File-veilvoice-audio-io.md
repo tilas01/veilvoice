@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-audio/src/io.rs`
 
-[veilvoice-audio](Crate-veilvoice-audio) &middot; 610 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-audio/src/io.rs)
+[veilvoice-audio](Crate-veilvoice-audio.md) &middot; 610 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-audio/src/io.rs)
 
 ## Contents
 

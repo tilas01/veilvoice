@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-crypto/src/tape.rs`
 
-[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 400 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs)
+[veilvoice-crypto](Crate-veilvoice-crypto.md) &middot; 400 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/tape.rs)
 
 ## Contents
 

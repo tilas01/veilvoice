@@ -267,6 +267,9 @@ jobs:
           # fresh `git init`, because the history is worth keeping.
           find wiki-repo -maxdepth 1 -name '*.md' -delete
           cp wiki/*.md wiki-repo/
+          # The pages link to each other as `Page.md` so they work in the
+          # repository too; the wiki gets the bare `Page` form (F-354).
+          python tools/docs/wiki.py --for-github-wiki wiki-repo
           echo "pages now in the wiki: $(ls wiki-repo/*.md | wc -l)"
 
       - name: Commit and push, if anything changed

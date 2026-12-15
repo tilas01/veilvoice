@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-verify/src/fetch.rs`
 
-[veilvoice-verify](Crate-veilvoice-verify) &middot; 447 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/fetch.rs)
+[veilvoice-verify](Crate-veilvoice-verify.md) &middot; 447 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-verify/src/fetch.rs)
 
 ## Contents
 

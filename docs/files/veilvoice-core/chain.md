@@ -17,7 +17,7 @@
 
 - [The signal path](#the-signal-path)
 - [Why it is one-way, in one paragraph](#why-it-is-one-way-in-one-paragraph)
-- [Forward secrecy, and what reseedsecs is really for](#forward-secrecy-and-what-reseedsecs-is-really-for)
+- [Forward secrecy, and what reseed_secs is really for](#forward-secrecy-and-what-reseed_secs-is-really-for)
 - [A roll cannot happen faster than a frame, and the interface must say so](#a-roll-cannot-happen-faster-than-a-frame-and-the-interface-must-say-so)
 - [Real-time constraints](#real-time-constraints)
 - [Configuration is validated in one place](#configuration-is-validated-in-one-place)

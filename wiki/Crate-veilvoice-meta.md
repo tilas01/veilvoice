@@ -5,7 +5,7 @@
 
 > Strip or spoof identifying metadata: audio tags, and image EXIF/GPS.
 
-[Reference](Reference) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-meta/README.md)
+[Reference](Reference.md) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-meta/README.md)
 
 ## Contents
 
@@ -91,11 +91,11 @@ flowchart TD
 
 | File | Lines | What it is |
 |---|---:|---|
-| [`audio.rs`](File-veilvoice-meta-audio) | 337 | Audio tag removal and replacement. |
-| [`image.rs`](File-veilvoice-meta-image) | 210 | Image EXIF/GPS removal. |
-| [`lib.rs`](File-veilvoice-meta-lib) | 230 | Strip or spoof the identifying metadata that rides along with media files. |
-| [`wav.rs`](File-veilvoice-meta-wav) | 432 | Chunk-level RIFF/WAVE metadata removal. |
-| [`wav_fuzz.rs`](File-veilvoice-meta-tests-wav_fuzz) | 299 | Randomised robustness testing for the RIFF chunk walker. |
+| [`audio.rs`](File-veilvoice-meta-audio.md) | 337 | Audio tag removal and replacement. |
+| [`image.rs`](File-veilvoice-meta-image.md) | 210 | Image EXIF/GPS removal. |
+| [`lib.rs`](File-veilvoice-meta-lib.md) | 230 | Strip or spoof the identifying metadata that rides along with media files. |
+| [`wav.rs`](File-veilvoice-meta-wav.md) | 432 | Chunk-level RIFF/WAVE metadata removal. |
+| [`wav_fuzz.rs`](File-veilvoice-meta-tests-wav_fuzz.md) | 299 | Randomised robustness testing for the RIFF chunk walker. |
 
 **814 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,

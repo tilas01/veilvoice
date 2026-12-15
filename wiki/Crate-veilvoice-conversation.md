@@ -5,7 +5,7 @@
 
 > Several speakers in one recording: who spoke when, a distinct voice for each, names, and subtitles.
 
-[Reference](Reference) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-conversation/README.md)
+[Reference](Reference.md) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-conversation/README.md)
 
 ## Contents
 
@@ -118,12 +118,12 @@ flowchart TD
 
 | File | Lines | What it is |
 |---|---:|---|
-| [`edit.rs`](File-veilvoice-conversation-edit) | 649 | Correcting a plan: who is speaking when, what they are called, and in what colour. |
-| [`lib.rs`](File-veilvoice-conversation-lib) | 182 | Several people in one recording: a plan of who spoke when, a distinct destination voice for each of them, and subtitles that carry their names. |
-| [`mode.rs`](File-veilvoice-conversation-mode) | 592 | How many voices a group gets, and the trade between the two answers. |
-| [`plan.rs`](File-veilvoice-conversation-plan) | 1245 | Who is in the recording, and who is speaking when. |
-| [`render.rs`](File-veilvoice-conversation-render) | 1111 | Turning a plan and a recording into veiled audio, one engine per speaker. |
-| [`subtitles.rs`](File-veilvoice-conversation-subtitles) | 276 | Subtitles, from the same plan the audio is rendered from. |
+| [`edit.rs`](File-veilvoice-conversation-edit.md) | 649 | Correcting a plan: who is speaking when, what they are called, and in what colour. |
+| [`lib.rs`](File-veilvoice-conversation-lib.md) | 182 | Several people in one recording: a plan of who spoke when, a distinct destination voice for each of them, and subtitles that carry their names. |
+| [`mode.rs`](File-veilvoice-conversation-mode.md) | 592 | How many voices a group gets, and the trade between the two answers. |
+| [`plan.rs`](File-veilvoice-conversation-plan.md) | 1245 | Who is in the recording, and who is speaking when. |
+| [`render.rs`](File-veilvoice-conversation-render.md) | 1111 | Turning a plan and a recording into veiled audio, one engine per speaker. |
+| [`subtitles.rs`](File-veilvoice-conversation-subtitles.md) | 276 | Subtitles, from the same plan the audio is rendered from. |
 
 **2,676 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,

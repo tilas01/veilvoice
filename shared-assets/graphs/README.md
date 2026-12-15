@@ -575,6 +575,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`fixtures.py`](files/tools/audit/fixtures.py.svg): A file the build needs is in the commit, not merely on the machine that wrote it.
 - [`hidden_text.py`](files/tools/audit/hidden_text.py.svg): No tracked file carries text a reader cannot see.
 - [`job_limits.py`](files/tools/audit/job_limits.py.svg): Every job in every workflow says how long it is allowed to take.
+- [`md_links.py`](files/tools/audit/md_links.py.svg): Every link inside the repository's Markdown leads somewhere.
 - [`network_claims.py`](files/tools/audit/network_claims.py.svg): The manual names every command that reaches the network.
 - [`network_wording.py`](files/tools/audit/network_wording.py.svg): No sentence a reader sees may claim more about the network than is true.
 - [`old_address.py`](files/tools/audit/old_address.py.svg): Nothing in the repository points at the website's old GitHub Pages address.

@@ -7,7 +7,7 @@
 ## Before anything else
 
 **A security problem does not go here.** Report it privately, the way
-[`docs/SECURITY.md`](Doc-SECURITY) describes. The ordinary issue tracker is
+[`docs/SECURITY.md`](Doc-SECURITY.md) describes. The ordinary issue tracker is
 right for everything else, including a bug that is merely embarrassing.
 
 ## Getting it building
@@ -17,7 +17,7 @@ needs the toolchain `rust-toolchain.toml` pins, 1.96.0, which rustup fetches
 for you on the first build, and on Linux the ALSA headers and `pkg-config`.
 Running the desktop application on Linux also needs `libxkbcommon-x11-0`, which
 is loaded at startup rather than linked against;
-[INSTALL.md](Doc-INSTALL) has the whole from-source walkthrough, including the
+[INSTALL.md](Doc-INSTALL.md) has the whole from-source walkthrough, including the
 package names on Fedora and Arch.
 
 ```bash
@@ -243,7 +243,7 @@ only if the wiki repository exists. It tries to create that repository itself.
 Where GitHub refuses, the publish is skipped with a warning rather than failed,
 so the run stays green, and the GitHub wiki stays on whatever it last held
 until the one-time step in the web interface is done. That step is written out
-in [`WEBSITE.md`](Doc-WEBSITE) under *The wiki, in two places, from one source*.
+in [`WEBSITE.md`](Doc-WEBSITE.md) under *The wiki, in two places, from one source*.
 It is named here so the warning is not where it is discovered.
 
 ## Commits

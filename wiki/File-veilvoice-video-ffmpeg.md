@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-video/src/ffmpeg.rs`
 
-[veilvoice-video](Crate-veilvoice-video) &middot; 818 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/ffmpeg.rs)
+[veilvoice-video](Crate-veilvoice-video.md) &middot; 818 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-video/src/ffmpeg.rs)
 
 ## Contents
 

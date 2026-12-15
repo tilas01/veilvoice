@@ -133,6 +133,7 @@ Each of these is a script that fails a build and names the line. They are listed
 | [`tools/audit/fixtures.py`](../tools/audit/fixtures.py) | A file the build needs is in the commit, not merely on the machine that wrote it |
 | [`tools/audit/hidden_text.py`](../tools/audit/hidden_text.py) | No tracked file carries text a reader cannot see |
 | [`tools/audit/job_limits.py`](../tools/audit/job_limits.py) | Every job in every workflow says how long it is allowed to take |
+| [`tools/audit/md_links.py`](../tools/audit/md_links.py) | Every link inside the repository's Markdown leads somewhere |
 | [`tools/audit/network_claims.py`](../tools/audit/network_claims.py) | The manual names every command that reaches the network |
 | [`tools/audit/network_wording.py`](../tools/audit/network_wording.py) | No sentence a reader sees may claim more about the network than is true |
 | [`tools/audit/old_address.py`](../tools/audit/old_address.py) | Nothing in the repository points at the website's old GitHub Pages address |
@@ -256,6 +257,8 @@ And what it then checks:
 - **verify.py refuses an argument it does not know**: `python tools/verify.py --self-test`
 - **every package forbids unsafe code in every target**: `python tools/audit/unsafe_lints.py`
 - **that guard catches each way of losing it**: `python tools/audit/unsafe_lints.py --self-test`
+- **every link between the Markdown files leads somewhere**: `python tools/audit/md_links.py`
+- **the link reader catches each kind of broken link**: `python tools/audit/md_links.py --self-test`
 - **the published key names the commit address**: `python tools/audit/published_key.py`
 - **the key reader finds what is there and nothing else**: `python tools/audit/published_key.py --self-test`
 - **the release cards match CHANGELOG.md**: `python tools/release/card.py --check`

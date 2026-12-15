@@ -112,6 +112,50 @@ exactly `tilas01` and the commit address, and
 in the compiled-in copy. The script's `--self-test` covers both packet header
 formats, every length form a key uses and five kinds of broken key.
 
+### F-354: every link between the wiki pages in the repository was a 404
+
+**Where:** `tools/docs/wiki.py` and `tools/docs/generate.py`, which write
+`wiki/`, and `.github/workflows/wiki.yml`, which publishes it.
+
+**What happened:** I clicked "installing in detail" in the README and reached
+nothing. The README's own link works, but the wiki copy of it is a
+tracked file too, and its pages linked to each other as `[text](Doc-INSTALL)`.
+A GitHub wiki resolves that to the page, but the wiki has not been published
+yet. Anyone browsing `wiki/` on GitHub got `wiki/Doc-INSTALL`, which is not a
+file, so all 686 links between the pages led nowhere. Nothing checked links
+outside the wiki either, so a renamed document or a reworded heading could
+break a link in the README without any check noticing.
+
+**Fix:** the pages link to each other as `[text](Doc-INSTALL.md)`, which works
+in the repository. `wiki.py --for-github-wiki` takes the `.md` off when the
+publish job copies the pages into the wiki, where the bare name is the form
+GitHub documents. The wiki's own check and the website's wiki reader accept
+both forms.
+
+**Regression test:** `tools/audit/md_links.py`, in the check list, reads every
+tracked Markdown file, wiki pages included, and fails on a link to a file
+that is not tracked or to a heading that is not there. It skips links to
+other sites, code, and the changelog and audit, which record files as they
+were. The same file runs in veilvoice-website and the integrity protection
+service. Its `--self-test` covers each kind of broken link, and
+`wiki.py --self-test` now covers the `.md` form and the rewrite for the wiki.
+
+### F-355: a contents link to a heading with an underscore in it went to the top of the page
+
+**Where:** `tools/docs/generate.py`, `doc_headings`.
+
+**What happened:** the generator dropped every underscore from a heading
+before making its anchor, to remove emphasis marks. GitHub keeps an underscore
+that sits inside a word, so the contents entry for "Forward secrecy, and what
+`reseed_secs` is really for" in `docs/files/veilvoice-core/chain.md` pointed at
+`#forward-secrecy-and-what-reseedsecs-is-really-for`, and GitHub's anchor is
+`...reseed_secs...`. The new link guard found it.
+
+**Fix:** only underscores at the edge of a word are dropped, as emphasis.
+
+**Regression test:** `md_links.py` follows every `#part` in the generated
+pages, so an anchor that disagrees with GitHub's fails the check list.
+
 ## The forty-second round: the open pull requests, branches and scanning alerts
 
 Every open pull request, every branch but `main` and every code scanning and
@@ -13272,7 +13316,7 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and fifty-three defects found and fixed (F-1 to F-353), across
+**Three hundred and fifty-five defects found and fixed (F-1 to F-355), across
 forty-three rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the

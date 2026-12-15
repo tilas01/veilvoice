@@ -495,7 +495,7 @@ veilvoice volumes
 
 ## Where to read next
 
-- [`docs/USER_GUIDE.md`](Doc-USER-GUIDE) walks through the window screen by screen and the command line in order.
+- [`docs/USER_GUIDE.md`](Doc-USER-GUIDE.md) walks through the window screen by screen and the command line in order.
 - [`docs/GUIDE_CLI.md`](https://github.com/tilas01/veilvoice/blob/main/docs/GUIDE_CLI.md) is the same guide with the window's half left out, for somebody at a terminal.
 - [`docs/GUIDE_GUI.md`](https://github.com/tilas01/veilvoice/blob/main/docs/GUIDE_GUI.md) is the other half.
-- [`docs/DEVELOPERS.md`](Doc-DEVELOPERS) is where the code that answers each of these commands lives.
+- [`docs/DEVELOPERS.md`](Doc-DEVELOPERS.md) is where the code that answers each of these commands lives.

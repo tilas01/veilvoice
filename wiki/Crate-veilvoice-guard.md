@@ -5,7 +5,7 @@
 
 > Integrity manifest and tamper detection for VeilVoice's own files, with best-effort attribution of what changed them.
 
-[Reference](Reference) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-guard/README.md)
+[Reference](Reference.md) &middot; [the same page in the repository](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-guard/README.md)
 
 ## Contents
 
@@ -114,10 +114,10 @@ flowchart TD
 
 | File | Lines | What it is |
 |---|---:|---|
-| [`blame.rs`](File-veilvoice-guard-blame) | 433 | Best-effort attribution: which program changed a file. |
-| [`lib.rs`](File-veilvoice-guard-lib) | 165 | Tamper detection for VeilVoice's own files: a manifest of what they should be, a check of what they are, and a best-effort answer to "what changed them". |
-| [`manifest.rs`](File-veilvoice-guard-manifest) | 814 | The integrity manifest: what the files were, and what they are now. |
-| [`record.rs`](File-veilvoice-guard-record) | 94 | Where the integrity record is kept. |
+| [`blame.rs`](File-veilvoice-guard-blame.md) | 433 | Best-effort attribution: which program changed a file. |
+| [`lib.rs`](File-veilvoice-guard-lib.md) | 165 | Tamper detection for VeilVoice's own files: a manifest of what they should be, a check of what they are, and a best-effort answer to "what changed them". |
+| [`manifest.rs`](File-veilvoice-guard-manifest.md) | 814 | The integrity manifest: what the files were, and what they are now. |
+| [`record.rs`](File-veilvoice-guard-record.md) | 94 | Where the integrity record is kept. |
 
 **3,003 functional lines of Rust** in this crate. A functional line is a line
 holding code: blank lines and lines holding only a comment are not counted,

@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-gui/src/crashlog.rs`
 
-[veilvoice-gui](Crate-veilvoice-gui) &middot; 466 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/crashlog.rs)
+[veilvoice-gui](Crate-veilvoice-gui.md) &middot; 466 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-gui/src/crashlog.rs)
 
 ## Contents
 

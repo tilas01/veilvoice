@@ -783,8 +783,8 @@ def link_targets(known):
 
     def wiki(label, crate, stem):
         if stem:
-            return "[%s](%s)" % (label, wiki_file_page(crate, stem))
-        return "[%s](%s)" % (label, wiki_crate_page(crate))
+            return "[%s](%s.md)" % (label, wiki_file_page(crate, stem))
+        return "[%s](%s.md)" % (label, wiki_crate_page(crate))
 
     return {"readme": readme, "filepage": filepage, "site_crate": site_crate,
             "site_file": site_file, "wiki": wiki}
@@ -836,7 +836,11 @@ def doc_headings(lines):
             continue
         heading = re.match(r"^(#{1,6})\s+(.*)$", stripped)
         if heading:
-            title = re.sub(r"[*`_]", "", heading.group(2)).strip()
+            # Emphasis marks go, but an underscore inside a word stays:
+            # GitHub keeps it in the anchor, so `reseed_secs` in a heading is
+            # `reseed_secs` in the link too (F-355).
+            title = re.sub(r"[*`]", "", heading.group(2))
+            title = re.sub(r"(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])", "", title).strip()
             out.append((len(heading.group(1)), title))
     return out
 
@@ -2642,7 +2646,11 @@ def doc_html(lines, anchors=None):
             flush_paragraph()
             flush_list()
             level = min(len(heading.group(1)) + 1, 6)
-            title = re.sub(r"[*`_]", "", heading.group(2)).strip()
+            # Emphasis marks go, but an underscore inside a word stays:
+            # GitHub keeps it in the anchor, so `reseed_secs` in a heading is
+            # `reseed_secs` in the link too (F-355).
+            title = re.sub(r"[*`]", "", heading.group(2))
+            title = re.sub(r"(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])", "", title).strip()
             anchor = anchors.pop(0) if anchors else slug(title)
             out.append('<h%d id="%s">%s</h%d>'
                        % (level, anchor, inline_html(heading.group(2)),
@@ -3014,7 +3022,7 @@ def wiki_crate(colours, model, links):
     out.append("# %s\n" % crate)
     if model["description"]:
         out.append("> %s\n" % model["description"])
-    out.append("[Reference](Reference) &middot; "
+    out.append("[Reference](Reference.md) &middot; "
                "[the same page in the repository]"
                "(https://github.com/%s/blob/%s/%s/README.md)\n"
                % (REPO, REF, crate_dir(crate)))
@@ -3047,7 +3055,7 @@ def wiki_crate(colours, model, links):
         # on the cell whose text comes from a doc comment and not on the one
         # this line writes itself. A wiki resolves a relative link to the page
         # of that name, so this needs no escaping and cannot break again.
-        out.append("| [`%s`](%s) | %d | %s |"
+        out.append("| [`%s`](%s.md) | %d | %s |"
                    % (entry["name"], wiki_file_page(crate, entry["stem"]),
                       entry["lines"], summary))
     out.append("")
@@ -3065,7 +3073,7 @@ def wiki_file(colours, model, entry, links):
     out.append("![%s](%sshared-assets/banners/%s/%s.svg)\n"
                % (entry["name"], RAW, crate, entry["stem"]))
     out.append("# `%s`\n" % entry["rel"])
-    out.append("[%s](%s) &middot; %d lines &middot; "
+    out.append("[%s](%s.md) &middot; %d lines &middot; "
                "[read the source](https://github.com/%s/blob/%s/%s)\n"
                % (crate, wiki_crate_page(crate), entry["lines"], REPO, REF,
                   entry["rel"]))
@@ -3122,10 +3130,10 @@ def wiki_index(models):
                "out of one generator, so they cannot disagree.\n")
     for model in models:
         crate = model["crate"]
-        out.append("## [%s](%s)\n" % (crate, wiki_crate_page(crate)))
+        out.append("## [%s](%s.md)\n" % (crate, wiki_crate_page(crate)))
         out.append("%s\n" % model["description"])
         for entry in model["files"]:
-            out.append("- [`%s`](%s) &middot; %s"
+            out.append("- [`%s`](%s.md) &middot; %s"
                        % (entry["name"], wiki_file_page(crate, entry["stem"]),
                           entry["summary"] or "no module documentation yet"))
         out.append("")

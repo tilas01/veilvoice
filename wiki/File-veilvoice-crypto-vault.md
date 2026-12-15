@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-crypto/src/vault.rs`
 
-[veilvoice-crypto](Crate-veilvoice-crypto) &middot; 942 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/vault.rs)
+[veilvoice-crypto](Crate-veilvoice-crypto.md) &middot; 942 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-crypto/src/vault.rs)
 
 ## Contents
 

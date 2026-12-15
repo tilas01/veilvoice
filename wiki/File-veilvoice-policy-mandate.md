@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-policy/src/mandate.rs`
 
-[veilvoice-policy](Crate-veilvoice-policy) &middot; 540 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-policy/src/mandate.rs)
+[veilvoice-policy](Crate-veilvoice-policy.md) &middot; 540 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-policy/src/mandate.rs)
 
 ## Contents
 

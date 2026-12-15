@@ -3,7 +3,7 @@
 
 # `crates/veilvoice-cli/src/appctl.rs`
 
-[veilvoice-cli](Crate-veilvoice-cli) &middot; 296 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-cli/src/appctl.rs)
+[veilvoice-cli](Crate-veilvoice-cli.md) &middot; 296 lines &middot; [read the source](https://github.com/tilas01/veilvoice/blob/main/crates/veilvoice-cli/src/appctl.rs)
 
 ## Contents
 
