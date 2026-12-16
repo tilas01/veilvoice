@@ -65,7 +65,11 @@ def prose_lines(text: str):
 def slug(heading: str) -> str:
     """The anchor GitHub gives a heading."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    text = re.sub(r"<[^>]+>", "", text).replace("`", "").lower()
+    # Tags are dropped from the heading's own text, but not from inside a code
+    # span, where `<a id="x">` is shown rather than used.
+    pieces = re.split(r"(`+[^`]*`+)", text)
+    text = "".join(piece if piece.startswith("`") else re.sub(r"<[^>]+>", "", piece)
+                   for piece in pieces).replace("`", "").lower()
     kept = []
     for ch in text:
         if ch in " -_" or unicodedata.category(ch)[0] in "LN":
@@ -83,7 +87,8 @@ def anchors(text: str) -> set[str]:
             continue
         if fenced:
             continue
-        found.update(HTML_ID.findall(line))
+        # An `id` quoted in a code span is text, not an anchor GitHub makes.
+        found.update(HTML_ID.findall(CODE_SPAN.sub("", line)))
         match = HEADING.match(line)
         if match:
             base = slug(match.group(2))
@@ -198,6 +203,8 @@ def self_test() -> int:
     failures = [name for name in expected if not any(name in line for line in wrong)]
     if len(wrong) != len(expected):
         failures.append("%d faults, expected %d: %s" % (len(wrong), len(expected), wrong))
+    if anchors("# Quoting `<a id=\"x\">` in templates\n") != {"quoting-a-idx-in-templates"}:
+        failures.append("an id inside a code span was counted as an anchor")
     if slug("Install it, now!") != "install-it-now" or slug("`a_b` and [c](d)") != "a_b-and-c":
         failures.append("headings are not turned into anchors the way GitHub does")
     for line in failures:

@@ -265,11 +265,10 @@ jobs:
           # than merged into: a page deleted here must not survive there. The
           # `.git` directory is what makes this a delete-and-copy rather than a
           # fresh `git init`, because the history is worth keeping.
-          find wiki-repo -maxdepth 1 -name '*.md' -delete
-          cp wiki/*.md wiki-repo/
-          # The pages link to each other as `Page.md` so they work in the
-          # repository too; the wiki gets the bare `Page` form (F-354).
-          python tools/docs/wiki.py --for-github-wiki wiki-repo
+          # Replaces the wiki's pages with the ones in `wiki/`. They link to
+          # each other as `Page.md` so they work in the repository too; the
+          # publisher gives the wiki the bare `Page` form (F-354, F-357).
+          python tools/docs/publish_wiki.py wiki wiki-repo
           echo "pages now in the wiki: $(ls wiki-repo/*.md | wc -l)"
 
       - name: Commit and push, if anything changed

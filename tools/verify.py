@@ -485,6 +485,8 @@ CHECKS = [
      [sys.executable, "tools/audit/md_links.py"]),
     ("the link reader catches each kind of broken link",
      [sys.executable, "tools/audit/md_links.py", "--self-test"]),
+    ("the wiki publisher rewrites page links and refuses the wrong folder",
+     [sys.executable, "tools/docs/publish_wiki.py", "--self-test"]),
     ("the published key names the commit address",
      [sys.executable, "tools/audit/published_key.py"]),
     ("the key reader finds what is there and nothing else",

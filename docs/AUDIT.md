@@ -156,6 +156,52 @@ that sits inside a word, so the contents entry for "Forward secrecy, and what
 **Regression test:** `md_links.py` follows every `#part` in the generated
 pages, so an anchor that disagrees with GitHub's fails the check list.
 
+### F-356: the FAQ gave an audit count nine rounds old
+
+**Where:** `docs/FAQ.md`, "Has it been audited?", and the website page built from it.
+
+**What happened:** the answer said "Nine rounds, eighty-three defects found and
+fixed". `docs/MEASURED.md` already said forty-three rounds and 355 findings, so
+the FAQ was out of date by thirty-four rounds, and the website's FAQ copied it.
+A second reader found it. The same answer was written about me in the third
+person ("by the author"), which is not how I write in my own project.
+
+**Fix:** the answer no longer carries a number. It says I found and fixed a few
+hundred defects, wrote each one up, and points to `docs/MEASURED.md` for the
+running count, which is regenerated from the audit. It is in the first person.
+The FAQ's other number, eleven platforms, is right: the latest release has
+eleven archives. It was the website that said ten, and I corrected that there.
+
+**Regression test:** none. A number in prose that nothing regenerates will
+drift again, so the answer stops quoting one, which is the fix.
+
+### F-357: nothing ran the step that makes wiki links work in the wiki
+
+**Where:** `.github/workflows/wiki.yml`, `tools/docs/wiki.py` and
+`tools/audit/md_links.py`.
+
+**What happened:** F-354 made the pages link to each other as `Page.md` so they
+work in the repository, and put the step that takes the extension off for the
+wiki inside `wiki.py`. The integrity protection service got a copy of that step
+and the website got none, so three repositories had two different ways to do one
+thing, and a wiki published from the website's pages would open every link as
+raw Markdown. A second reader also found that the link guard counted an `id`
+quoted inside a code span as an anchor, so a link to a heading that does not
+exist could pass.
+
+**Fix:** one script, `tools/docs/publish_wiki.py`, the same file in all three
+repositories, copies the pages into a wiki checkout and rewrites only the links
+to pages it is copying. It refuses a destination that is the folder it reads
+from or that is not a git checkout, so it cannot rewrite `wiki/` in place.
+`wiki.yml` calls it, and the step in `wiki.py` is gone. The link guard now
+ignores code spans when it looks for anchors, and when it makes an anchor from a
+heading that quotes a tag.
+
+**Regression test:** `publish_wiki.py --self-test` covers the rewrite, the
+pages it must leave alone, quoted code, an old page being replaced and both
+refusals, and it is in the check list. `md_links.py --self-test` now has a
+heading that quotes an `id`.
+
 ## The forty-second round: the open pull requests, branches and scanning alerts
 
 Every open pull request, every branch but `main` and every code scanning and
@@ -13316,7 +13362,7 @@ the top of this document now says.
 
 ## 6. Verdict
 
-**Three hundred and fifty-five defects found and fixed (F-1 to F-355), across
+**Three hundred and fifty-seven defects found and fixed (F-1 to F-357), across
 forty-three rounds.** Sixty of them, from the earliest rounds, are written up together in
 §2 rather than each under a round of its own, which is why no per-round
 breakdown is kept here: the document's structure cannot support one, and the

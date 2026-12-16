@@ -604,6 +604,7 @@ The changes come from the commit history, recorded through 10 Nov 2026 by `pytho
 - [`generate.py`](files/tools/docs/generate.py.svg): Generate a README for every crate, a page for every source file, and the website mirror of both.
 - [`guides.py`](files/tools/docs/guides.py.svg): One guide per program, assembled from the one guide that describes them all.
 - [`how_it_works.py`](files/tools/docs/how_it_works.py.svg): Draw the README's "How it works" picture.
+- [`publish_wiki.py`](files/tools/docs/publish_wiki.py.svg): Copy the generated wiki pages into a checkout of the GitHub wiki.
 - [`roadmap_pictures.py`](files/tools/docs/roadmap_pictures.py.svg): Read ROADMAP.md and draw its two pictures.
 - [`wiki.py`](files/tools/docs/wiki.py.svg): The wiki's landing page, its sidebar, and a page for every prose document.
 

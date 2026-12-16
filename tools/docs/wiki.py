@@ -369,9 +369,9 @@ WIKI_LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 # The `.md` is there because the same pages are tracked in the repository and
 # read there too. On GitHub's file view `[text](Page)` resolves to
 # `wiki/Page`, which is not a file, so every link between pages was a 404
-# for anyone browsing `wiki/` (F-354). `for_github_wiki` takes the `.md` off
-# again when the pages are copied into the wiki itself, where `Page` is the
-# form GitHub documents. The bare form is still read, so a page or a quoted
+# for anyone browsing `wiki/` (F-354). `tools/docs/publish_wiki.py` takes the
+# `.md` off again when the pages are copied into the wiki itself, where `Page`
+# is the form GitHub documents. The bare form is still read, so a page or a quoted
 # document written the old way is checked rather than missed.
 PAGE_LINK = re.compile(r"\]\((?!https?:|#|/)([A-Za-z0-9_-]+)(?:\.md)?(#[^)]*)?\)")
 
@@ -410,39 +410,6 @@ def links_in(text):
             continue
         out.append(found.group(1))
     return out
-
-
-def for_github_wiki(text):
-    """The same page, with each link to another page in the form a wiki uses.
-
-    Only links outside code are changed, for the reason `links_in` skips
-    quoted ones: a page describing the link syntax is quoting it.
-    """
-    spans = quoted_spans(text)
-
-    def bare(found):
-        start, end = found.span()
-        if any(a <= start and end <= b for a, b in spans):
-            return found.group(0)
-        return "](%s%s)" % (found.group(1), found.group(2) or "")
-
-    return PAGE_LINK.sub(bare, text)
-
-
-def publish_to(directory):
-    """Rewrite every page copied into a checkout of the GitHub wiki."""
-    count = 0
-    for name in sorted(os.listdir(directory)):
-        if not name.endswith(".md"):
-            continue
-        path = os.path.join(directory, name)
-        with io.open(path, encoding="utf-8") as handle:
-            text = handle.read()
-        with io.open(path, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(for_github_wiki(text))
-        count += 1
-    print("  %d page(s) ready for the GitHub wiki" % count)
-    return 0
 
 
 def dead_links():
@@ -617,33 +584,16 @@ def self_test():
         if found != sorted(expected):
             print("  FAIL %r: found %r, expected %r" % (text, found, expected))
             failed += 1
-    wiki_cases = [
-        ("[a](Doc-B.md) [b](Doc-C.md#part) [c](Reference)",
-         "[a](Doc-B) [b](Doc-C#part) [c](Reference)"),
-        ("Write `[a](Page.md)` for a link.", "Write `[a](Page.md)` for a link."),
-        ("[a](https://example.org/x.md) [b](docs/A.md)",
-         "[a](https://example.org/x.md) [b](docs/A.md)"),
-    ]
-    for text, expected in wiki_cases:
-        if for_github_wiki(text) != expected:
-            print("  FAIL for_github_wiki(%r) gave %r" % (text, for_github_wiki(text)))
-            failed += 1
     if failed:
         return 1
-    print("  links_in reads all %d cases as it should, and for_github_wiki "
-          "rewrites all %d" % (len(cases), len(wiki_cases)))
+    print("  links_in reads all %d cases as it should" % len(cases))
     return 0
 
 
 def main():
     if "--self-test" in sys.argv[1:]:
         return self_test()
-    if sys.argv[1:2] == ["--for-github-wiki"]:
-        if len(sys.argv) != 3:
-            print("usage: tools/docs/wiki.py --for-github-wiki DIRECTORY",
-                  file=sys.stderr)
-            return 2
-        return publish_to(sys.argv[2])
+
     check = "--check" in sys.argv[1:]
 
     problems = misgrouped()

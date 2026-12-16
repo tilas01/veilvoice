@@ -271,13 +271,15 @@ zero.
 
 ## Has it been audited?
 
-Nine rounds, eighty-three defects found and fixed, all written up individually
-in `docs/AUDIT.md` with what each one was and how it was found.
+I have found and fixed a few hundred defects over many audit rounds, and I wrote
+up every one individually in `docs/AUDIT.md` with what it was and how I found
+it. The running count is in [`docs/MEASURED.md`](https://github.com/tilas01/veilvoice/blob/main/docs/MEASURED.md), which I regenerate
+from the audit, so this answer does not go out of date.
 
-**By the author.** There has been no outside review, and that is recorded at
-the top of the audit rather than left for you to wonder about. Three rounds of
-wider tools and wider scope have each found real defects in code a previous
-round called clean, which is a measurement of what author-only review is worth.
+**By me.** Nobody outside has reviewed it, and the top of the audit says so
+rather than leaving you to wonder. Three rounds with wider tools and wider
+scope each found real defects in code an earlier round called clean, which shows
+what review by one person is worth.
 
 ## What does it not protect against?
 

@@ -259,6 +259,7 @@ And what it then checks:
 - **that guard catches each way of losing it**: `python tools/audit/unsafe_lints.py --self-test`
 - **every link between the Markdown files leads somewhere**: `python tools/audit/md_links.py`
 - **the link reader catches each kind of broken link**: `python tools/audit/md_links.py --self-test`
+- **the wiki publisher rewrites page links and refuses the wrong folder**: `python tools/docs/publish_wiki.py --self-test`
 - **the published key names the commit address**: `python tools/audit/published_key.py`
 - **the key reader finds what is there and nothing else**: `python tools/audit/published_key.py --self-test`
 - **the release cards match CHANGELOG.md**: `python tools/release/card.py --check`
