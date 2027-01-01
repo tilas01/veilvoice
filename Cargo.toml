@@ -86,7 +86,7 @@ rustfft = "6"
 # makes the same system call it always did, so no shipped binary changes.
 # Roadmap item 177, the window compiled to WebAssembly so the site can run the
 # real interface, is the only reason that target is built at all.
-getrandom = { version = "0.2", features = ["js"] }
+getrandom = { version = "0.4", features = ["js"] }
 # The `Rng` traits the modulation stream is driven through. The randomness
 # itself is `rand_chacha`, seeded from `getrandom`; this is the interface, not
 # the source.
